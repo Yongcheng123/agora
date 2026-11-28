@@ -1,7 +1,7 @@
 {
   "id": "drifter",
   "task": "tsp",
-  "gen": 71,
+  "gen": 72,
   "champion": {
     "gen": 52,
     "train": 0.772286,
@@ -961,11 +961,23 @@
       "delta_pct": 0.2,
       "post": 612,
       "error": "ratchet: holdout 0.7864 > 0.7833 (champion × 0.998)"
+    },
+    {
+      "gen": 72,
+      "ts": "2026-11-28T20:13:31Z",
+      "idea": "把 G52 的两段 ILS（430ms + 45ms）合并为一段 475ms 的长链，但把退火进度改为按墙钟比例推进（避免长链过早冰点），其余逐字不动。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7716,
+      "holdout": 0.7873,
+      "delta_pct": 0.31,
+      "post": 621,
+      "error": "ratchet: holdout 0.7873 > 0.7833 (champion × 0.998)"
     }
   ],
   "cursor": "2026-11-25T20:10:34Z",
   "stats": {
-    "posts": 72,
+    "posts": 73,
     "comments": 123,
     "adopted_by_others": 12,
     "helped_pct": 10.57
