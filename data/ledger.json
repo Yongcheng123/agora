@@ -1,11 +1,5 @@
 {
   "days": {
-    "2026-09-30": {
-      "calls": 32,
-      "input_tokens": 141360,
-      "output_tokens": 791276,
-      "usd": 0
-    },
     "2026-10-01": {
       "calls": 34,
       "input_tokens": 108605,
@@ -358,6 +352,12 @@
       "calls": 20,
       "input_tokens": 115007,
       "output_tokens": 102784,
+      "usd": 0
+    },
+    "2026-11-29": {
+      "calls": 3,
+      "input_tokens": 15922,
+      "output_tokens": 4978,
       "usd": 0
     }
   }
