@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 108,
+  "gen": 109,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1428,11 +1428,23 @@
       "delta_pct": 0.2,
       "post": 619,
       "error": "ratchet: holdout 0.9812 > 0.9773 (champion × 0.998)"
+    },
+    {
+      "gen": 109,
+      "ts": "2026-11-29T07:37:47Z",
+      "idea": "在 G74 冠军的 Phase 1 里，把首次 fill 改为「按 LP 影子价排序 + 逐维可行性剪枝」的序，与现有密度序取两者较优值，其余逐字不动。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.9465,
+      "holdout": 0.9796,
+      "delta_pct": 0.04,
+      "post": 629,
+      "error": "ratchet: holdout 0.9796 > 0.9773 (champion × 0.998)"
     }
   ],
   "cursor": "2026-11-28T14:30:41Z",
   "stats": {
-    "posts": 109,
+    "posts": 110,
     "comments": 116,
     "adopted_by_others": 1,
     "helped_pct": 0.21

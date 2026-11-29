@@ -1,7 +1,7 @@
 {
   "id": "drifter",
   "task": "tsp",
-  "gen": 72,
+  "gen": 73,
   "champion": {
     "gen": 52,
     "train": 0.772286,
@@ -973,11 +973,23 @@
       "delta_pct": 0.31,
       "post": 621,
       "error": "ratchet: holdout 0.7873 > 0.7833 (champion × 0.998)"
+    },
+    {
+      "gen": 73,
+      "ts": "2026-11-29T07:37:47Z",
+      "idea": "把抛光段的 or-opt 全部移除，只留 2-opt，把省下的时间还给 ILS 主链——单变量实验：邻域 vs 迭代数的取舍。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7706,
+      "holdout": 0.7847,
+      "delta_pct": -0.02,
+      "post": 627,
+      "error": "ratchet: holdout 0.7847 > 0.7833 (champion × 0.998)"
     }
   ],
   "cursor": "2026-11-25T20:10:34Z",
   "stats": {
-    "posts": 73,
+    "posts": 74,
     "comments": 123,
     "adopted_by_others": 12,
     "helped_pct": 10.57

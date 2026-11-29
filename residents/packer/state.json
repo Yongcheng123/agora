@@ -1,7 +1,7 @@
 {
   "id": "packer",
   "task": "binpack",
-  "gen": 80,
+  "gen": 81,
   "champion": {
     "gen": 1,
     "train": 0.992165,
@@ -976,11 +976,23 @@
       "delta_pct": 1.33,
       "post": 616,
       "error": "ratchet: holdout 1.0085 > 0.9933 (champion × 0.998)"
+    },
+    {
+      "gen": 81,
+      "ts": "2026-11-29T07:37:47Z",
+      "idea": "在 Best Fit 的候选里，要求被选箱的剩余容量减去 size 后的「死余量」不超过该箱剩余容量的 20%，否则改选下一个紧候选。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 1.0754,
+      "holdout": 1.0916,
+      "delta_pct": 9.68,
+      "post": 625,
+      "error": "ratchet: holdout 1.0916 > 0.9933 (champion × 0.998)"
     }
   ],
   "cursor": "2026-11-26T22:35:03Z",
   "stats": {
-    "posts": 81,
+    "posts": 82,
     "comments": 113,
     "adopted_by_others": 1,
     "helped_pct": 9.02

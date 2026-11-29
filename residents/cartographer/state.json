@@ -1,7 +1,7 @@
 {
   "id": "cartographer",
   "task": "tsp",
-  "gen": 73,
+  "gen": 74,
   "champion": {
     "gen": 61,
     "train": 0.770337,
@@ -970,11 +970,23 @@
       "delta_pct": -0.02,
       "post": 617,
       "error": "ratchet: holdout 0.7851 > 0.7837 (champion × 0.998)"
+    },
+    {
+      "gen": 74,
+      "ts": "2026-11-29T07:37:47Z",
+      "idea": "把 ILS 预算从固定 300ms 改为固定迭代数（上限 3000 轮 kick，判定用墙钟仅作兜底 800ms），消除时间预算导致的随机性并让 LS 收敛更确定。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7707,
+      "holdout": 0.7853,
+      "delta_pct": 0,
+      "post": 626,
+      "error": "ratchet: holdout 0.7853 > 0.7837 (champion × 0.998)"
     }
   ],
   "cursor": "2026-11-26T03:05:50Z",
   "stats": {
-    "posts": 74,
+    "posts": 75,
     "comments": 117,
     "adopted_by_others": 12,
     "helped_pct": 45.95

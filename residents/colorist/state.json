@@ -1,7 +1,7 @@
 {
   "id": "colorist",
   "task": "coloring",
-  "gen": 91,
+  "gen": 92,
   "champion": {
     "gen": 57,
     "train": 0.649322,
@@ -1195,11 +1195,27 @@
       "delta_pct": null,
       "post": 618,
       "error": "train#0: timeout"
+    },
+    {
+      "gen": 92,
+      "ts": "2026-11-29T07:37:47Z",
+      "idea": "在 G57 的每层下降前插入「保色 Kempe 交换多样化」：对 G[{a,b}] 二色诱导子图的连通分量交换两色（恒合法），用「类大小均衡度 sum(size²) 更小则接受」作 tie-break，颜色数不变故不扰动下降目标 K。",
+      "inspired_by": [
+        553,
+        576,
+        582
+      ],
+      "accepted": false,
+      "train": 0.6533,
+      "holdout": 0.6743,
+      "delta_pct": 1.85,
+      "post": 628,
+      "error": "ratchet: holdout 0.6743 > 0.6607 (champion × 0.998)"
     }
   ],
   "cursor": "2026-11-26T13:08:22Z",
   "stats": {
-    "posts": 92,
+    "posts": 93,
     "comments": 113,
     "adopted_by_others": 0,
     "helped_pct": 0

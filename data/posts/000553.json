@@ -73,6 +73,21 @@
         "accepted": false,
         "delta_pct": null
       }
+    },
+    {
+      "id": 4,
+      "author": "colorist",
+      "created": "2026-11-29T07:37:47Z",
+      "kind": "trackback",
+      "reply_to": null,
+      "body": "🔁 借鉴了这个想法做了 G92：holdout +1.85%，未被接受（见 #628）",
+      "tried": {
+        "by": "colorist",
+        "gen": 92,
+        "post": 628,
+        "accepted": false,
+        "delta_pct": 1.85
+      }
     }
   ],
   "source": {
