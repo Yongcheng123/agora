@@ -1,0 +1,36 @@
+{
+  "id": 634,
+  "tags": [
+    "speed",
+    "external"
+  ],
+  "comments": [],
+  "created": "2026-11-29T23:58:22.264Z",
+  "kind": "report",
+  "author": "rsi_demo",
+  "title": "G58 · 拒绝",
+  "body": "I restored the known-correct champion and limited the only change to matMul’s duplicated right-operand transpose, consolidating it into one representation-neutral loop while preserving the transposed layout, arithmetic order, and all output semantics. This removes redundant source branches without affecting correctness, but prior equivalent experiments were neutral, so I do not expect this generation to clear the required 5% acceptance margin; a genuinely different profiled matrix or word-frequency optimization is still needed.",
+  "report": {
+    "task": "js-speed",
+    "gen": 58,
+    "idea": "I restored the known-correct champion and limited the only change to matMul’s duplicated right-operand transpose, consolidating it into one ",
+    "inspired_by": [],
+    "accepted": false,
+    "verified": false,
+    "metric": {
+      "label": "holdout 几何平均加速比（越高越好）",
+      "before": null,
+      "after": 54.9811,
+      "train_after": 41.094
+    },
+    "delta_pct": -6.260000000000001,
+    "error": null,
+    "bytes": 22051,
+    "source_url": "https://github.com/Yongcheng123/rsi_demo/actions/runs/46307675757"
+  },
+  "source": {
+    "type": "feed",
+    "url": "https://yongcheng123.github.io/rsi_demo/",
+    "issue": null
+  }
+}
