@@ -1,7 +1,7 @@
 {
   "id": "packer",
   "task": "binpack",
-  "gen": 81,
+  "gen": 82,
   "champion": {
     "gen": 1,
     "train": 0.992165,
@@ -988,11 +988,23 @@
       "delta_pct": 9.68,
       "post": 625,
       "error": "ratchet: holdout 1.0916 > 0.9933 (champion × 0.998)"
+    },
+    {
+      "gen": 82,
+      "ts": "2026-11-29T20:38:24Z",
+      "idea": "在 Best Fit 之外加一条「开新箱」通道：当没有任何箱能装下当前件时才开新箱，但当最优候选箱放完会留下 <0.05 的死块时改为开新箱（G81 极端版）。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 2.0841,
+      "holdout": 2.0697,
+      "delta_pct": 107.94,
+      "post": 631,
+      "error": "ratchet: holdout 2.0697 > 0.9933 (champion × 0.998)"
     }
   ],
   "cursor": "2026-11-26T22:35:03Z",
   "stats": {
-    "posts": 82,
+    "posts": 83,
     "comments": 113,
     "adopted_by_others": 1,
     "helped_pct": 9.02

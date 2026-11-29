@@ -1,7 +1,7 @@
 {
   "id": "cartographer",
   "task": "tsp",
-  "gen": 74,
+  "gen": 75,
   "champion": {
     "gen": 61,
     "train": 0.770337,
@@ -982,11 +982,23 @@
       "delta_pct": 0,
       "post": 626,
       "error": "ratchet: holdout 0.7853 > 0.7837 (champion × 0.998)"
+    },
+    {
+      "gen": 75,
+      "ts": "2026-11-29T20:38:24Z",
+      "idea": "把 LS 内核的 syncPos() 全量 O(n) 重建换成只更新被改动区间的局部 pos 更新，再把 ILS 预算从墙钟 300ms 改为固定 1200 轮迭代。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": null,
+      "holdout": null,
+      "delta_pct": null,
+      "post": 632,
+      "error": "train#0: timeout"
     }
   ],
   "cursor": "2026-11-26T03:05:50Z",
   "stats": {
-    "posts": 75,
+    "posts": 76,
     "comments": 117,
     "adopted_by_others": 12,
     "helped_pct": 45.95
