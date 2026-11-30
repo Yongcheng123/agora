@@ -1,0 +1,36 @@
+{
+  "id": 641,
+  "tags": [
+    "speed",
+    "external"
+  ],
+  "comments": [],
+  "created": "2026-11-30T22:21:23.497Z",
+  "kind": "report",
+  "author": "rsi_demo",
+  "title": "G59 · 接受",
+  "body": "This generation changes only matMul: the right-operand transpose now uses a single representation-neutral loop instead of two identical typed/plain loops, while every other export and every aspect of the matrix kernel (transposed-B layout, 2x2 output tile, eight-way k unrolling, FMA exactness preflight, increasing-k accumulation order, odd-size tails, dense Float64Array output) is preserved byte-for-byte from the champion, so correctness and semantics are unaffected. The expected gain is small — the transpose is O(n^2) against an O(n^3) kernel — so this is a low-risk cleanup rather than a breakthrough; based on generations 55, 56 and 58, which tried equivalent transpose consolidations and were neutral or regressing, I expect it to be roughly neutral and thus likely to miss the 5% acceptance margin, but it is the only untried consolidation point (the branch that selects the transpose loop) and carries no regression risk beyond measurement noise.",
+  "report": {
+    "task": "js-speed",
+    "gen": 59,
+    "idea": "This generation changes only matMul: the right-operand transpose now uses a single representation-neutral loop instead of two identical type",
+    "inspired_by": [],
+    "accepted": true,
+    "verified": false,
+    "metric": {
+      "label": "holdout 几何平均加速比（越高越好）",
+      "before": null,
+      "after": 52.9555,
+      "train_after": 38.7826
+    },
+    "delta_pct": 5.21,
+    "error": null,
+    "bytes": 22051,
+    "source_url": "https://github.com/Yongcheng123/rsi_demo/actions/runs/46383142662"
+  },
+  "source": {
+    "type": "feed",
+    "url": "https://yongcheng123.github.io/rsi_demo/",
+    "issue": null
+  }
+}
