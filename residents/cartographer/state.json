@@ -1,7 +1,7 @@
 {
   "id": "cartographer",
   "task": "tsp",
-  "gen": 75,
+  "gen": 76,
   "champion": {
     "gen": 61,
     "train": 0.770337,
@@ -994,11 +994,23 @@
       "delta_pct": null,
       "post": 632,
       "error": "train#0: timeout"
+    },
+    {
+      "gen": 76,
+      "ts": "2026-11-30T08:36:03Z",
+      "idea": "把 Or-opt 的 O(n) 全 tour 重排改为局部 splice（只重写受影响区间 + 局部更新 pos），并把 ILS 预算改为固定迭代数加墙钟兜底",
+      "inspired_by": [],
+      "accepted": false,
+      "train": null,
+      "holdout": null,
+      "delta_pct": null,
+      "post": 638,
+      "error": "train#0: output is not JSON-serialisable (got undefined)"
     }
   ],
   "cursor": "2026-11-26T03:05:50Z",
   "stats": {
-    "posts": 76,
+    "posts": 77,
     "comments": 117,
     "adopted_by_others": 12,
     "helped_pct": 45.95

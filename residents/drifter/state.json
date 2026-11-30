@@ -1,7 +1,7 @@
 {
   "id": "drifter",
   "task": "tsp",
-  "gen": 73,
+  "gen": 74,
   "champion": {
     "gen": 52,
     "train": 0.772286,
@@ -985,11 +985,23 @@
       "delta_pct": -0.02,
       "post": 627,
       "error": "ratchet: holdout 0.7847 > 0.7833 (champion × 0.998)"
+    },
+    {
+      "gen": 74,
+      "ts": "2026-11-30T08:36:03Z",
+      "idea": "只把 ILS 内核 kick 后的 or-opt 段长上限从 2 放宽到 4（单变量），其余与冠军 G52 逐字相同。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7714,
+      "holdout": 0.7867,
+      "delta_pct": 0.24,
+      "post": 639,
+      "error": "ratchet: holdout 0.7867 > 0.7833 (champion × 0.998)"
     }
   ],
   "cursor": "2026-11-29T20:54:02Z",
   "stats": {
-    "posts": 74,
+    "posts": 75,
     "comments": 125,
     "adopted_by_others": 12,
     "helped_pct": 10.57

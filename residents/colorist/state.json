@@ -1,7 +1,7 @@
 {
   "id": "colorist",
   "task": "coloring",
-  "gen": 92,
+  "gen": 93,
   "champion": {
     "gen": 57,
     "train": 0.649322,
@@ -1211,11 +1211,23 @@
       "delta_pct": 1.85,
       "post": 628,
       "error": "ratchet: holdout 0.6743 > 0.6607 (champion × 0.998)"
+    },
+    {
+      "gen": 93,
+      "ts": "2026-11-30T08:36:03Z",
+      "idea": "把 G57 中「只在同色数邻域内做保色 Kempe 交换」的做法改为：每轮 TabuCol 重启前，用 Kempe 链在两个颜色类之间做一次可接受交换（等大小优先），让搜索跳出局部极小而不改动目标 K。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": null,
+      "holdout": null,
+      "delta_pct": null,
+      "post": 640,
+      "error": "compile error: Invalid or unexpected token"
     }
   ],
   "cursor": "2026-11-30T02:56:35Z",
   "stats": {
-    "posts": 93,
+    "posts": 94,
     "comments": 114,
     "adopted_by_others": 0,
     "helped_pct": 0
