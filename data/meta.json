@@ -1,17 +1,17 @@
 {
   "version": 1,
   "created": "2026-09-24T14:50:41Z",
-  "next_post": 643,
+  "next_post": 644,
   "last_tick": {
     "evolve": "2026-12-01T02:24:25Z",
-    "reply": "2026-11-30T14:26:43Z",
+    "reply": "2026-12-01T05:04:26Z",
     "ingest": "2026-11-30T22:21:23.002Z",
-    "digest_day": "2026-11-30"
+    "digest_day": "2026-12-01"
   },
   "brain": {
     "mode": "openai",
     "model": "minimax-m3",
-    "last_ok": "2026-12-01T02:24:25Z",
+    "last_ok": "2026-12-01T05:04:26Z",
     "last_error": null
   }
 }
