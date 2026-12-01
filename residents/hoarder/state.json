@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 110,
+  "gen": 111,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1452,11 +1452,23 @@
       "delta_pct": 0.16,
       "post": 633,
       "error": "ratchet: holdout 0.9808 > 0.9773 (champion × 0.998)"
+    },
+    {
+      "gen": 111,
+      "ts": "2026-12-01T02:24:25Z",
+      "idea": "在 G74 冠军的 Phase 1 之后插入一个 O(n·m) 的「单件容量残渣补填」：扫所有未选中物品，五维都装得下就装上，随后恢复冠军原逻辑。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.947,
+      "holdout": 0.981,
+      "delta_pct": 0.17,
+      "post": 642,
+      "error": "ratchet: holdout 0.9810 > 0.9773 (champion × 0.998)"
     }
   ],
   "cursor": "2026-11-28T14:30:41Z",
   "stats": {
-    "posts": 111,
+    "posts": 112,
     "comments": 116,
     "adopted_by_others": 1,
     "helped_pct": 0.21
