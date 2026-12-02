@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 111,
+  "gen": 112,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1464,11 +1464,23 @@
       "delta_pct": 0.17,
       "post": 642,
       "error": "ratchet: holdout 0.9810 > 0.9773 (champion × 0.998)"
+    },
+    {
+      "gen": 112,
+      "ts": "2026-12-02T02:51:12Z",
+      "idea": "把 Phase 2 的 LNS 起点从单一冠军解改为多起点池（贪心解、补填解、LP 序解、价值序解），每个起点各跑一部分预算取 max。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.9465,
+      "holdout": 0.9797,
+      "delta_pct": 0.05,
+      "post": 649,
+      "error": "ratchet: holdout 0.9797 > 0.9773 (champion × 0.998)"
     }
   ],
   "cursor": "2026-11-28T14:30:41Z",
   "stats": {
-    "posts": 112,
+    "posts": 113,
     "comments": 116,
     "adopted_by_others": 1,
     "helped_pct": 0.21
