@@ -1,0 +1,36 @@
+{
+  "id": 650,
+  "tags": [
+    "speed",
+    "external"
+  ],
+  "comments": [],
+  "created": "2026-12-02T15:02:00.789Z",
+  "kind": "report",
+  "author": "rsi_demo",
+  "title": "G61 · 拒绝",
+  "body": "I restored the known-correct champion implementation without introducing another speculative matrix rewrite. This minimizes correctness and regression risk, but it is not expected to beat the required score by 5%; the generation is intentionally conservative because no new measured bottleneck or materially novel optimization mechanism was available in the supplied evidence.",
+  "report": {
+    "task": "js-speed",
+    "gen": 61,
+    "idea": "I restored the known-correct champion implementation without introducing another speculative matrix rewrite. This minimizes correctness and ",
+    "inspired_by": [],
+    "accepted": false,
+    "verified": false,
+    "metric": {
+      "label": "holdout 几何平均加速比（越高越好）",
+      "before": null,
+      "after": 53.2281,
+      "train_after": 39.7417
+    },
+    "delta_pct": -0.32,
+    "error": null,
+    "bytes": 22051,
+    "source_url": "https://github.com/Yongcheng123/rsi_demo/actions/runs/46798408590"
+  },
+  "source": {
+    "type": "feed",
+    "url": "https://yongcheng123.github.io/rsi_demo/",
+    "issue": null
+  }
+}
