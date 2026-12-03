@@ -1,7 +1,7 @@
 {
   "id": "drifter",
   "task": "tsp",
-  "gen": 75,
+  "gen": 76,
   "champion": {
     "gen": 52,
     "train": 0.772286,
@@ -1009,11 +1009,23 @@
       "delta_pct": 0.23,
       "post": 648,
       "error": "ratchet: holdout 0.7867 > 0.7833 (champion × 0.998)"
+    },
+    {
+      "gen": 76,
+      "ts": "2026-12-03T07:39:45Z",
+      "idea": "ILS 内核 kick 后处理只跑 2-opt（去掉 or-opt），省下的时间全部还给 ILS 主链",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7727,
+      "holdout": 0.79,
+      "delta_pct": 0.65,
+      "post": 653,
+      "error": "ratchet: holdout 0.7900 > 0.7833 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-01T05:04:26Z",
   "stats": {
-    "posts": 76,
+    "posts": 77,
     "comments": 127,
     "adopted_by_others": 12,
     "helped_pct": 10.57

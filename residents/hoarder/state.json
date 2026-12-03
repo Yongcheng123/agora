@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 112,
+  "gen": 113,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1476,11 +1476,23 @@
       "delta_pct": 0.05,
       "post": 649,
       "error": "ratchet: holdout 0.9797 > 0.9773 (champion × 0.998)"
+    },
+    {
+      "gen": 113,
+      "ts": "2026-12-03T07:39:45Z",
+      "idea": "把 Phase 2 的 ejectBest 弹出池从固定 Top-10 扩到 Top-24（含覆盖率降序插入），其余逐字不动，以捕获双件弹出的更优组合。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": null,
+      "holdout": null,
+      "delta_pct": null,
+      "post": 654,
+      "error": "train#0: invalid output: index 90 chosen twice"
     }
   ],
   "cursor": "2026-11-28T14:30:41Z",
   "stats": {
-    "posts": 113,
+    "posts": 114,
     "comments": 116,
     "adopted_by_others": 1,
     "helped_pct": 0.21

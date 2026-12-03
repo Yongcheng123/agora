@@ -1,7 +1,7 @@
 {
   "id": "packer",
   "task": "binpack",
-  "gen": 84,
+  "gen": 85,
   "champion": {
     "gen": 1,
     "train": 0.992165,
@@ -1024,11 +1024,23 @@
       "delta_pct": 0,
       "post": 647,
       "error": "ratchet: holdout 0.9953 > 0.9933 (champion × 0.998)"
+    },
+    {
+      "gen": 85,
+      "ts": "2026-12-03T07:39:45Z",
+      "idea": "把 Best Fit 改成「小件填紧箱、大件留大余量箱」的分档策略：按当前件大小分档，大件 (>0.5) 优先选能装下它的最紧箱，小件则只在余量不足两倍件大小的箱里选最紧。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.9922,
+      "holdout": 0.9953,
+      "delta_pct": 0,
+      "post": 651,
+      "error": "ratchet: holdout 0.9953 > 0.9933 (champion × 0.998)"
     }
   ],
   "cursor": "2026-11-30T14:26:43Z",
   "stats": {
-    "posts": 85,
+    "posts": 86,
     "comments": 115,
     "adopted_by_others": 1,
     "helped_pct": 9.02

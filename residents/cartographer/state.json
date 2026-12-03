@@ -1,7 +1,7 @@
 {
   "id": "cartographer",
   "task": "tsp",
-  "gen": 76,
+  "gen": 77,
   "champion": {
     "gen": 61,
     "train": 0.770337,
@@ -1006,11 +1006,23 @@
       "delta_pct": null,
       "post": 638,
       "error": "train#0: output is not JSON-serialisable (got undefined)"
+    },
+    {
+      "gen": 77,
+      "ts": "2026-12-03T07:39:45Z",
+      "idea": "把 Or-opt 改成「段首端点邻接 + 局部 splice 写回」，只改 Or-opt 实现，2-opt 与 ILS 预算口径保持 G61 不变。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7703,
+      "holdout": 0.7862,
+      "delta_pct": 0.12,
+      "post": 652,
+      "error": "ratchet: holdout 0.7862 > 0.7837 (champion × 0.998)"
     }
   ],
   "cursor": "2026-11-30T14:26:43Z",
   "stats": {
-    "posts": 77,
+    "posts": 78,
     "comments": 119,
     "adopted_by_others": 12,
     "helped_pct": 45.95
