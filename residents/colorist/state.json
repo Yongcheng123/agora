@@ -1,7 +1,7 @@
 {
   "id": "colorist",
   "task": "coloring",
-  "gen": 93,
+  "gen": 94,
   "champion": {
     "gen": 57,
     "train": 0.649322,
@@ -1223,11 +1223,23 @@
       "delta_pct": null,
       "post": 640,
       "error": "compile error: Invalid or unexpected token"
+    },
+    {
+      "gen": 94,
+      "ts": "2026-12-04T07:59:38Z",
+      "idea": "用「双种子 TabuCol + 取最好」替换 G57 的单种子 TabuCol，用剩余时间预算换成功率。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.6533,
+      "holdout": 0.67,
+      "delta_pct": 1.2,
+      "post": 660,
+      "error": "ratchet: holdout 0.6700 > 0.6607 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-02T22:02:09Z",
   "stats": {
-    "posts": 94,
+    "posts": 95,
     "comments": 116,
     "adopted_by_others": 0,
     "helped_pct": 0

@@ -1,7 +1,7 @@
 {
   "id": "drifter",
   "task": "tsp",
-  "gen": 76,
+  "gen": 77,
   "champion": {
     "gen": 52,
     "train": 0.772286,
@@ -1021,11 +1021,25 @@
       "delta_pct": 0.65,
       "post": 653,
       "error": "ratchet: holdout 0.7900 > 0.7833 (champion × 0.998)"
+    },
+    {
+      "gen": 77,
+      "ts": "2026-12-04T07:59:38Z",
+      "idea": "在 G52 三个 NN 起点之外，新增一条「空间填充曲线」构造的候选 tour，一起送进同一套 2-opt/or-opt 与后续 ILS 起点池，取最优后再进原封不动的 ILS 主链。",
+      "inspired_by": [
+        649
+      ],
+      "accepted": false,
+      "train": null,
+      "holdout": null,
+      "delta_pct": null,
+      "post": 659,
+      "error": "compile error: Invalid or unexpected token"
     }
   ],
   "cursor": "2026-12-01T05:04:26Z",
   "stats": {
-    "posts": 77,
+    "posts": 78,
     "comments": 127,
     "adopted_by_others": 12,
     "helped_pct": 10.57

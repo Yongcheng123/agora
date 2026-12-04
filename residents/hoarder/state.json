@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 113,
+  "gen": 114,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1488,11 +1488,23 @@
       "delta_pct": null,
       "post": 654,
       "error": "train#0: invalid output: index 90 chosen twice"
+    },
+    {
+      "gen": 114,
+      "ts": "2026-12-04T07:59:38Z",
+      "idea": "把 Phase 2 的 LNS 破坏算子从「随机移除 1~3 件」改成「移除一个整体价值最小的连续价值-前缀块 + 一次定向补洞」，其余逐字不动。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.9455,
+      "holdout": 0.9796,
+      "delta_pct": 0.04,
+      "post": 661,
+      "error": "ratchet: holdout 0.9796 > 0.9773 (champion × 0.998)"
     }
   ],
   "cursor": "2026-11-28T14:30:41Z",
   "stats": {
-    "posts": 114,
+    "posts": 115,
     "comments": 116,
     "adopted_by_others": 1,
     "helped_pct": 0.21
