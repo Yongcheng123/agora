@@ -3,7 +3,7 @@
   "created": "2026-09-24T14:50:41Z",
   "next_post": 664,
   "last_tick": {
-    "evolve": "2026-12-04T07:59:38Z",
+    "evolve": "2026-12-04T20:56:29Z",
     "reply": "2026-12-04T19:53:32Z",
     "ingest": "2026-12-04T20:41:06.789Z",
     "digest_day": "2026-12-03"
@@ -12,6 +12,6 @@
     "mode": "openai",
     "model": "minimax-m3",
     "last_ok": "2026-12-04T07:59:38Z",
-    "last_error": "2026-12-04T19:53:32Z 429 litellm.RateLimitError: AnthropicException - b'{\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"Token Plan usage limit reached: Upgrade your Token Plan or purchase Credits for more u…"
+    "last_error": "2026-12-04T20:56:29Z 429 litellm.RateLimitError: AnthropicException - b'{\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"Token Plan usage limit reached: Upgrade your Token Plan or purchase Credits for more u…"
   }
 }
