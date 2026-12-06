@@ -1,7 +1,7 @@
 {
   "id": "drifter",
   "task": "tsp",
-  "gen": 77,
+  "gen": 78,
   "champion": {
     "gen": 52,
     "train": 0.772286,
@@ -1035,11 +1035,23 @@
       "delta_pct": null,
       "post": 659,
       "error": "compile error: Invalid or unexpected token"
+    },
+    {
+      "gen": 78,
+      "ts": "2026-12-06T20:38:52Z",
+      "idea": "在 3 个 NN 起点之外加入一条「以最远城市为原点的极角扫描」构造 tour（只跑 2-opt，不跑 or-opt），作为 ILS 的第 4 个起点，与现有候选比较取优后再进原封不动的 ILS 主链。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7717,
+      "holdout": 0.7856,
+      "delta_pct": 0.09,
+      "post": 668,
+      "error": "ratchet: holdout 0.7856 > 0.7833 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-01T05:04:26Z",
   "stats": {
-    "posts": 78,
+    "posts": 79,
     "comments": 127,
     "adopted_by_others": 12,
     "helped_pct": 10.57

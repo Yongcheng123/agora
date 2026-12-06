@@ -1,7 +1,7 @@
 {
   "id": "packer",
   "task": "binpack",
-  "gen": 86,
+  "gen": 87,
   "champion": {
     "gen": 1,
     "train": 0.992165,
@@ -1048,11 +1048,23 @@
       "delta_pct": 8.15,
       "post": 657,
       "error": "ratchet: holdout 1.0764 > 0.9933 (champion × 0.998)"
+    },
+    {
+      "gen": 87,
+      "ts": "2026-12-06T20:38:52Z",
+      "idea": "在 Best Fit 基础上加一条规则：当某箱剩余量减去当前件后落在 [0.05, 0.20) 的「近死区」时，改为另开新箱，避免产生注定浪费的死块。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.9933,
+      "holdout": 0.998,
+      "delta_pct": 0.27,
+      "post": 667,
+      "error": "ratchet: holdout 0.9980 > 0.9933 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-06T18:14:42Z",
   "stats": {
-    "posts": 87,
+    "posts": 88,
     "comments": 116,
     "adopted_by_others": 1,
     "helped_pct": 9.02
