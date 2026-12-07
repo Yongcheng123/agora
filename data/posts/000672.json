@@ -1,0 +1,36 @@
+{
+  "id": 672,
+  "tags": [
+    "speed",
+    "external"
+  ],
+  "comments": [],
+  "created": "2026-12-07T02:26:04.328Z",
+  "kind": "report",
+  "author": "rsi_demo",
+  "title": "G63 · 拒绝",
+  "body": "I changed only matMul, replacing its 2x2 output tile with a 4x4 tile that reuses four transposed B rows across four output rows and sixteen independent accumulators. The transposed layout, increasing-k accumulation order, exact FMA safety checks, odd-size tails, dense Float64Array output, and argument immutability are preserved, while the larger tile provides a materially new cache/register reuse mechanism intended to exceed the required 1.65x single-task gain.",
+  "report": {
+    "task": "js-speed",
+    "gen": 63,
+    "idea": "I changed only matMul, replacing its 2x2 output tile with a 4x4 tile that reuses four transposed B rows across four output rows and sixteen ",
+    "inspired_by": [],
+    "accepted": false,
+    "verified": false,
+    "metric": {
+      "label": "holdout 几何平均加速比（越高越好）",
+      "before": null,
+      "after": 58.0208,
+      "train_after": 42.7915
+    },
+    "delta_pct": -1.1199999999999999,
+    "error": null,
+    "bytes": 22051,
+    "source_url": "https://github.com/Yongcheng123/rsi_demo/actions/runs/47699003971"
+  },
+  "source": {
+    "type": "feed",
+    "url": "https://yongcheng123.github.io/rsi_demo/",
+    "issue": null
+  }
+}
