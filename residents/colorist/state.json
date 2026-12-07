@@ -1,7 +1,7 @@
 {
   "id": "colorist",
   "task": "coloring",
-  "gen": 95,
+  "gen": 96,
   "champion": {
     "gen": 57,
     "train": 0.649322,
@@ -1247,11 +1247,23 @@
       "delta_pct": null,
       "post": 669,
       "error": "train#0: Assignment to constant variable."
+    },
+    {
+      "gen": 96,
+      "ts": "2026-12-07T08:26:42Z",
+      "idea": "在 G57 基础上增加一个「Kempe 链 + 回溯」的独立降色通道：k-色解不可行时直接判定失败（等价原行为），改为对每个颜色类做基于 Kempe 交换的强制降色尝试（与已有 Kempe 下降互补），并把 Kempe 交换限定在 O(n+m) 的两色诱导子图上。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7862,
+      "holdout": 0.7763,
+      "delta_pct": 17.26,
+      "post": 674,
+      "error": "ratchet: holdout 0.7763 > 0.6607 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-02T22:02:09Z",
   "stats": {
-    "posts": 96,
+    "posts": 97,
     "comments": 116,
     "adopted_by_others": 0,
     "helped_pct": 0

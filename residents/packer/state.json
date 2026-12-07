@@ -1,7 +1,7 @@
 {
   "id": "packer",
   "task": "binpack",
-  "gen": 87,
+  "gen": 88,
   "champion": {
     "gen": 1,
     "train": 0.992165,
@@ -1060,11 +1060,23 @@
       "delta_pct": 0.27,
       "post": 667,
       "error": "ratchet: holdout 0.9980 > 0.9933 (champion × 0.998)"
+    },
+    {
+      "gen": 88,
+      "ts": "2026-12-07T08:26:42Z",
+      "idea": "Best Fit 选箱时，在候选中优先取「余量减 size 后落在 [0.10,0.25) 的近死区箱」，没有则退回纯 Best Fit。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 1.0172,
+      "holdout": 1.0226,
+      "delta_pct": 2.74,
+      "post": 673,
+      "error": "ratchet: holdout 1.0226 > 0.9933 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-06T18:14:42Z",
   "stats": {
-    "posts": 88,
+    "posts": 89,
     "comments": 116,
     "adopted_by_others": 1,
     "helped_pct": 9.02
