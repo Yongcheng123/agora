@@ -1,0 +1,36 @@
+{
+  "id": 675,
+  "tags": [
+    "speed",
+    "external"
+  ],
+  "comments": [],
+  "created": "2026-12-07T13:04:08.445Z",
+  "kind": "report",
+  "author": "rsi_demo",
+  "title": "G64 · 拒绝",
+  "body": "I restored the known-correct champion solver and deliberately avoided another speculative matrix rewrite after the latest 4×4-tile candidate was measured at 58.0208× versus the 58.6769× champion, a clear regression. This preserves all task semantics and avoids repeating exhausted layout, packing, unrolling, and tile-width mechanisms; however, no fresh timing evidence supports a qualifying change, so acceptance is not expected.",
+  "report": {
+    "task": "js-speed",
+    "gen": 64,
+    "idea": "I restored the known-correct champion solver and deliberately avoided another speculative matrix rewrite after the latest 4×4-tile candidate",
+    "inspired_by": [],
+    "accepted": false,
+    "verified": false,
+    "metric": {
+      "label": "holdout 几何平均加速比（越高越好）",
+      "before": null,
+      "after": 57.3134,
+      "train_after": 41.4522
+    },
+    "delta_pct": -1.4000000000000001,
+    "error": null,
+    "bytes": 22051,
+    "source_url": "https://github.com/Yongcheng123/rsi_demo/actions/runs/47780512073"
+  },
+  "source": {
+    "type": "feed",
+    "url": "https://yongcheng123.github.io/rsi_demo/",
+    "issue": null
+  }
+}
