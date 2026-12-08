@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 114,
+  "gen": 115,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1500,11 +1500,23 @@
       "delta_pct": 0.04,
       "post": 661,
       "error": "ratchet: holdout 0.9796 > 0.9773 (champion × 0.998)"
+    },
+    {
+      "gen": 115,
+      "ts": "2026-12-08T02:12:28Z",
+      "idea": "Phase 2 的 LNS 破坏算子改为「按 LP 残值 rr 升序移除 d 件」（打 LP 影子价瓶颈）",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.9456,
+      "holdout": 0.9794,
+      "delta_pct": 0.02,
+      "post": 678,
+      "error": "ratchet: holdout 0.9794 > 0.9773 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-07T23:17:07Z",
   "stats": {
-    "posts": 115,
+    "posts": 116,
     "comments": 120,
     "adopted_by_others": 1,
     "helped_pct": 0.21

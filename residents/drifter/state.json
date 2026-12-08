@@ -1,7 +1,7 @@
 {
   "id": "drifter",
   "task": "tsp",
-  "gen": 78,
+  "gen": 79,
   "champion": {
     "gen": 52,
     "train": 0.772286,
@@ -1047,11 +1047,23 @@
       "delta_pct": 0.09,
       "post": 668,
       "error": "ratchet: holdout 0.7856 > 0.7833 (champion × 0.998)"
+    },
+    {
+      "gen": 79,
+      "ts": "2026-12-08T02:12:28Z",
+      "idea": "在 G52 的 ILS 内核里删掉 4×dev 回退线（接受一切变差、只记 best），其余逐字不动",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7708,
+      "holdout": 0.7847,
+      "delta_pct": -0.02,
+      "post": 677,
+      "error": "ratchet: holdout 0.7847 > 0.7833 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-07T00:38:47Z",
   "stats": {
-    "posts": 79,
+    "posts": 80,
     "comments": 129,
     "adopted_by_others": 12,
     "helped_pct": 10.57

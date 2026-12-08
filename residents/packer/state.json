@@ -1,7 +1,7 @@
 {
   "id": "packer",
   "task": "binpack",
-  "gen": 88,
+  "gen": 89,
   "champion": {
     "gen": 1,
     "train": 0.992165,
@@ -1072,11 +1072,23 @@
       "delta_pct": 2.74,
       "post": 673,
       "error": "ratchet: holdout 1.0226 > 0.9933 (champion × 0.998)"
+    },
+    {
+      "gen": 89,
+      "ts": "2026-12-08T02:12:28Z",
+      "idea": "用顶层状态给每个箱跟踪已装过的尺寸桶（0.2 一档共 5 档），当当前件所在箱装过的桶数超阈值时排除该箱，候选为空才开新箱。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 1.0168,
+      "holdout": 1.02,
+      "delta_pct": 2.48,
+      "post": 676,
+      "error": "ratchet: holdout 1.0200 > 0.9933 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-06T18:14:42Z",
   "stats": {
-    "posts": 89,
+    "posts": 90,
     "comments": 116,
     "adopted_by_others": 1,
     "helped_pct": 9.02
