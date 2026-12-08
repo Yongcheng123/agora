@@ -1086,10 +1086,10 @@
       "error": "ratchet: holdout 1.0200 > 0.9933 (champion × 0.998)"
     }
   ],
-  "cursor": "2026-12-06T18:14:42Z",
+  "cursor": "2026-12-08T08:34:52Z",
   "stats": {
     "posts": 90,
-    "comments": 116,
+    "comments": 118,
     "adopted_by_others": 1,
     "helped_pct": 9.02
   }
