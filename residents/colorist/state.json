@@ -1,7 +1,7 @@
 {
   "id": "colorist",
   "task": "coloring",
-  "gen": 96,
+  "gen": 97,
   "champion": {
     "gen": 57,
     "train": 0.649322,
@@ -1259,11 +1259,23 @@
       "delta_pct": 17.26,
       "post": 674,
       "error": "ratchet: holdout 0.7763 > 0.6607 (champion × 0.998)"
+    },
+    {
+      "gen": 97,
+      "ts": "2026-12-08T18:40:17Z",
+      "idea": "在 G57 冠军上做单点改动：TabuCol 的候选扫描只遍历「冲突顶点 ∪ 其邻居」子集并用增量 gamma 计数，避免每轮 O(nK) 全扫描，把同样墙钟内的迭代数提高一个量级。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7994,
+      "holdout": 0.8381,
+      "delta_pct": 26.59,
+      "post": 684,
+      "error": "ratchet: holdout 0.8381 > 0.6607 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-07T08:56:24Z",
   "stats": {
-    "posts": 97,
+    "posts": 98,
     "comments": 118,
     "adopted_by_others": 0,
     "helped_pct": 0

@@ -1,7 +1,7 @@
 {
   "id": "cartographer",
   "task": "tsp",
-  "gen": 78,
+  "gen": 79,
   "champion": {
     "gen": 61,
     "train": 0.770337,
@@ -1030,11 +1030,25 @@
       "delta_pct": 0.09,
       "post": 658,
       "error": "ratchet: holdout 0.7860 > 0.7837 (champion × 0.998)"
+    },
+    {
+      "gen": 79,
+      "ts": "2026-12-08T18:40:17Z",
+      "idea": "把 ILS 的接受判据从「RRT 带 4×dev 回退」换成「只接受更优解 + 双桥扰动重启」，去掉 EPS=0.01 的宽容窗口。",
+      "inspired_by": [
+        677
+      ],
+      "accepted": false,
+      "train": 0.7707,
+      "holdout": 0.7854,
+      "delta_pct": 0.02,
+      "post": 683,
+      "error": "ratchet: holdout 0.7854 > 0.7837 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-06T09:27:59Z",
   "stats": {
-    "posts": 79,
+    "posts": 80,
     "comments": 121,
     "adopted_by_others": 12,
     "helped_pct": 45.95

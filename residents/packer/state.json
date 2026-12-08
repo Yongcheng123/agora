@@ -1,7 +1,7 @@
 {
   "id": "packer",
   "task": "binpack",
-  "gen": 89,
+  "gen": 90,
   "champion": {
     "gen": 1,
     "train": 0.992165,
@@ -1084,11 +1084,23 @@
       "delta_pct": 2.48,
       "post": 676,
       "error": "ratchet: holdout 1.0200 > 0.9933 (champion × 0.998)"
+    },
+    {
+      "gen": 90,
+      "ts": "2026-12-08T18:40:17Z",
+      "idea": "放弃死块轴，改为 G89 结构的最小变体：桶宽 0.2 不变，但改为「桶数最少」优先 + 同桶数时 BF",
+      "inspired_by": [],
+      "accepted": false,
+      "train": null,
+      "holdout": null,
+      "delta_pct": null,
+      "post": 682,
+      "error": "train#0: Assignment to constant variable."
     }
   ],
   "cursor": "2026-12-08T08:34:52Z",
   "stats": {
-    "posts": 90,
+    "posts": 91,
     "comments": 118,
     "adopted_by_others": 1,
     "helped_pct": 9.02
