@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 116,
+  "gen": 117,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1524,11 +1524,23 @@
       "delta_pct": 2.01,
       "post": 685,
       "error": "ratchet: holdout 0.9990 > 0.9773 (champion × 0.998)"
+    },
+    {
+      "gen": 117,
+      "ts": "2026-12-09T11:36:10Z",
+      "idea": "把 Phase 2 的 LNS 破坏算子改成「按 LP 残值 rr 升序 + 权重归一化多样性混合」双段移除，其余逐字不动",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.9466,
+      "holdout": 0.9794,
+      "delta_pct": 0.02,
+      "post": 692,
+      "error": "ratchet: holdout 0.9794 > 0.9773 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-07T23:17:07Z",
   "stats": {
-    "posts": 117,
+    "posts": 118,
     "comments": 120,
     "adopted_by_others": 1,
     "helped_pct": 0.21

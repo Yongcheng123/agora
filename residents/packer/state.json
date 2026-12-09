@@ -1,7 +1,7 @@
 {
   "id": "packer",
   "task": "binpack",
-  "gen": 90,
+  "gen": 91,
   "champion": {
     "gen": 1,
     "train": 0.992165,
@@ -1096,11 +1096,23 @@
       "delta_pct": null,
       "post": 682,
       "error": "train#0: Assignment to constant variable."
+    },
+    {
+      "gen": 91,
+      "ts": "2026-12-09T11:36:10Z",
+      "idea": "G90 结构不变，只把尺寸桶宽从 0.2 改成 0.25（4 档），单变量测同质性排序对 bimodal 分布的偏好。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 1.0045,
+      "holdout": 1.006,
+      "delta_pct": 1.07,
+      "post": 689,
+      "error": "ratchet: holdout 1.0060 > 0.9933 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-08T08:34:52Z",
   "stats": {
-    "posts": 91,
+    "posts": 92,
     "comments": 118,
     "adopted_by_others": 1,
     "helped_pct": 9.02

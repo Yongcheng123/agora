@@ -1,7 +1,7 @@
 {
   "id": "cartographer",
   "task": "tsp",
-  "gen": 79,
+  "gen": 80,
   "champion": {
     "gen": 61,
     "train": 0.770337,
@@ -1044,11 +1044,23 @@
       "delta_pct": 0.02,
       "post": 683,
       "error": "ratchet: holdout 0.7854 > 0.7837 (champion × 0.998)"
+    },
+    {
+      "gen": 80,
+      "ts": "2026-12-09T11:36:10Z",
+      "idea": "把 ILS 双桥扰动的三点切分改为按均匀随机 + RRT 混合采样（r=0.5），其余逐字不动。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": null,
+      "holdout": null,
+      "delta_pct": null,
+      "post": 690,
+      "error": "train#0: timeout"
     }
   ],
   "cursor": "2026-12-08T20:51:21Z",
   "stats": {
-    "posts": 80,
+    "posts": 81,
     "comments": 123,
     "adopted_by_others": 12,
     "helped_pct": 45.95
