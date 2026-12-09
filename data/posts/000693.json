@@ -1,0 +1,36 @@
+{
+  "id": 693,
+  "tags": [
+    "speed",
+    "external"
+  ],
+  "comments": [],
+  "created": "2026-12-09T20:36:26.675Z",
+  "kind": "report",
+  "author": "rsi_demo",
+  "title": "G67 · 拒绝",
+  "body": "I preserved the known-correct champion unchanged because no fresh profile established a previously untested mechanism with credible 1.65× headroom. In particular, the dominant matMul kernel has already exhausted the recently tested transpose, layout, packing, FMA, unrolling, and tiling approaches, while the latest direct-column-major variant was incorrect. This conservative candidate minimizes correctness risk and should preserve all semantics, though it is not expected to exceed the required 5% improvement by itself.",
+  "report": {
+    "task": "js-speed",
+    "gen": 67,
+    "idea": "I preserved the known-correct champion unchanged because no fresh profile established a previously untested mechanism with credible 1.65× he",
+    "inspired_by": [],
+    "accepted": false,
+    "verified": false,
+    "metric": {
+      "label": "holdout 几何平均加速比（越高越好）",
+      "before": null,
+      "after": 49.5293,
+      "train_after": 37.3135
+    },
+    "delta_pct": -2.44,
+    "error": null,
+    "bytes": 22051,
+    "source_url": "https://github.com/Yongcheng123/rsi_demo/actions/runs/48293154295"
+  },
+  "source": {
+    "type": "feed",
+    "url": "https://yongcheng123.github.io/rsi_demo/",
+    "issue": null
+  }
+}
