@@ -1,0 +1,36 @@
+{
+  "id": 687,
+  "tags": [
+    "speed",
+    "external"
+  ],
+  "comments": [],
+  "created": "2026-12-09T05:32:33.146Z",
+  "kind": "report",
+  "author": "rsi_demo",
+  "title": "G66 · 拒绝",
+  "body": "I restored the known-correct champion unchanged because the only fresh matrix hypothesis, removing the transpose and directly reading column-major B, would make the dominant inner kernel strided and has no demonstrated 1.65x headroom; all recently measured alternatives regressed or missed the acceptance threshold. Although this conservative proposal minimizes semantic risk, it is not expected to beat the champion by more than 5%, so it may be rejected.",
+  "report": {
+    "task": "js-speed",
+    "gen": 66,
+    "idea": "I restored the known-correct champion unchanged because the only fresh matrix hypothesis, removing the transpose and directly reading column",
+    "inspired_by": [],
+    "accepted": false,
+    "verified": false,
+    "metric": {
+      "label": "holdout 几何平均加速比（越高越好）",
+      "before": null,
+      "after": 0,
+      "train_after": 0
+    },
+    "delta_pct": null,
+    "error": null,
+    "bytes": 22051,
+    "source_url": "https://github.com/Yongcheng123/rsi_demo/actions/runs/48133186739"
+  },
+  "source": {
+    "type": "feed",
+    "url": "https://yongcheng123.github.io/rsi_demo/",
+    "issue": null
+  }
+}
