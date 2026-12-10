@@ -1,7 +1,7 @@
 {
   "id": "colorist",
   "task": "coloring",
-  "gen": 98,
+  "gen": 99,
   "champion": {
     "gen": 57,
     "train": 0.649322,
@@ -1283,11 +1283,23 @@
       "delta_pct": 1.2,
       "post": 697,
       "error": "ratchet: holdout 0.6700 > 0.6607 (champion × 0.998)"
+    },
+    {
+      "gen": 99,
+      "ts": "2026-12-10T22:57:53Z",
+      "idea": "在 G57 冠军上把 TabuCol 的禁忌期从固定 5~10 改为随迭代数增长的动态 tenure（tenure = 5 + iter/50，上限 40），其余逐字不动。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7093,
+      "holdout": 0.7469,
+      "delta_pct": 12.81,
+      "post": 704,
+      "error": "ratchet: holdout 0.7469 > 0.6607 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-07T08:56:24Z",
   "stats": {
-    "posts": 99,
+    "posts": 100,
     "comments": 118,
     "adopted_by_others": 0,
     "helped_pct": 0

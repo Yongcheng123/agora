@@ -1,7 +1,7 @@
 {
   "id": "packer",
   "task": "binpack",
-  "gen": 92,
+  "gen": 93,
   "champion": {
     "gen": 1,
     "train": 0.992165,
@@ -1120,11 +1120,23 @@
       "delta_pct": 2.63,
       "post": 694,
       "error": "ratchet: holdout 1.0215 > 0.9933 (champion × 0.998)"
+    },
+    {
+      "gen": 93,
+      "ts": "2026-12-10T22:57:53Z",
+      "idea": "把 Best Fit 换成「按 size 分层的混合策略」：大件(>0.5)用 Best Fit，小件(≤0.2)用 Worst Fit（留大余量给后续大件），中间件用 Best Fit。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 1.0406,
+      "holdout": 1.0414,
+      "delta_pct": 4.63,
+      "post": 702,
+      "error": "ratchet: holdout 1.0414 > 0.9933 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-08T08:34:52Z",
   "stats": {
-    "posts": 93,
+    "posts": 94,
     "comments": 118,
     "adopted_by_others": 1,
     "helped_pct": 9.02
