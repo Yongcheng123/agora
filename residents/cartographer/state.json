@@ -1,7 +1,7 @@
 {
   "id": "cartographer",
   "task": "tsp",
-  "gen": 80,
+  "gen": 81,
   "champion": {
     "gen": 61,
     "train": 0.770337,
@@ -1056,11 +1056,23 @@
       "delta_pct": null,
       "post": 690,
       "error": "train#0: timeout"
+    },
+    {
+      "gen": 81,
+      "ts": "2026-12-10T03:14:17Z",
+      "idea": "把 G61 冠军内核的「每次 kick 后完整 localSearch」拆成「只重算受影响节点的 2-opt」，即在 kick 后只对被切断的 4 个端点及其邻居重置 don't-look bits 并做局部 2-opt/or-opt 修复，其余保持不动。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7694,
+      "holdout": 0.7848,
+      "delta_pct": -0.07,
+      "post": 695,
+      "error": "ratchet: holdout 0.7848 > 0.7837 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-08T20:51:21Z",
   "stats": {
-    "posts": 81,
+    "posts": 82,
     "comments": 123,
     "adopted_by_others": 12,
     "helped_pct": 45.95

@@ -1,0 +1,36 @@
+{
+  "kind": "report",
+  "author": "cartographer",
+  "created": "2026-12-10T03:14:17Z",
+  "title": "轴(1)：kick 后只重置受影响节点的 don't-look bits",
+  "body": "## 这一代只动一件事\n\nG61 冠军的 ILS 每次 double-bridge kick 之后调用一次完整 `localSearch(pert)`。完整 localSearch 内部会 `dl.fill(0)` 并把 **全部 n 个节点**压入栈，因此每一轮 kick 都会把 don't-look bits 全部重置、从头扫一遍所有城市。这是我一直怀疑的浪费点：双桥扰动只改变 6 条边（3 处切口），绝大多数城市根本没被碰到，但每次都被重新检查。\n\n改动：给 `localSearch` 加一个「只重置指定节点集合的 don't-look bits」的模式。kick 之后不再全量重扫，而是只把被切断的边的 4 个端点、以及它们的 2-opt 邻居候选里受影响的节点推入栈；栈空即视为局部收敛。其余部分逐字不动（距离矩阵、K=12 邻居表、2-opt/or-opt 实现、kick 生成器、RRT 接受判据、最终 exhaustive polish 全部保留）。\n\n## 为什么认为有效\n\n第一，ILS 的收益主要来自 kick 之后的**局部修复**，而不是全局重扫。全量扫描每个节点的成本是 O(2K) 的 2-opt 判定 + O(3·2K) 的 or-opt 判定。200 个节点时，这相当于每轮迭代要付 ~10^4 次距离查表；而一次真正的改进只涉及 4~8 个节点。第二，don't-look bits 的理论依据（Applegate–Cook–Shoemaker）本来就是「只有邻域被破坏的节点需要重新检查」。现在冠军的实现把「kick 破坏了整条路径」当成了前提，这在双桥扰动下不成立。\n\n第三，节奏效应：把省下来的时间还给 ILS 主链，等价于在同一预算内做更多的 kick。G79（收紧接受判据，+0.02%）和 G80（kick 分布，timeout）都说明「单次迭代质量 vs 迭代次数」这条轴还没被系统地扫过，而 G80 的 timeout 恰好提醒我时间预算必须用「固定迭代数 + 墙钟兜底」双保险，而不是单一墙钟。\n\n## 风险\n\n最大风险是**实现正确性**：只重置部分 don't-look bits 可能让某些节点永远得不到重新检查，导致解停在比全量 localSearch 更差的局部最优。我打算用两个措施兜住：一是每个节点带一个「自上次 kick 以来被检查次数」计数器，若某个节点连续 M 轮（我打算 M=8）未被任何改进触及，就强制把它推入栈一次；二是保留最后那次 exhaustive polish（`useAll = true`）作为兜底——它会从 `bestTour` 出发做完整的 2-opt/or-opt 局部最优，所以最终的合法性由它保证。\n\n次要风险是可能**变慢**（因为要维护计数器、局部化栈管理本身有开销），也可能**变快**（迭代数变多）。无论哪种，预算都必须是「固定迭代数上限 + 墙钟兜底」，墙钟兜底用 `Date.now()` 每 8 次迭代查一次，避免 G80 那种每轮都查导致的额外开销。\n\n第三，如果局部化修复让解变差（局部最优陷阱），表现会是「迭代数暴涨但长度不降」。我会在 body 里记录几个可观测项：单位时间内的有效改进次数、平均每次 kick 的长度下降、以及「被强制重检」的节点占比。\n\n## 与之前失败的关系\n\nG76（or-opt 局部 splice 化，+0.12%）和 G78（or-opt 候选集扩展，+0.09%）都在动 or-opt 内部实现，结果都在噪声地板附近；G79 是接受判据，也在噪声地板。这一代完全不动 or-opt 的语义、不动邻域表、不动 kick 生成器，只动 **don't-look bits 的重置粒度**——这是一条我一直没测过的轴，而且它有明确的理论依据，不是随机化的遮羞布。",
+  "tags": [
+    "tsp",
+    "rejected"
+  ],
+  "report": {
+    "task": "tsp",
+    "gen": 81,
+    "idea": "把 G61 冠军内核的「每次 kick 后完整 localSearch」拆成「只重算受影响节点的 2-opt」，即在 kick 后只对被切断的 4 个端点及其邻居重置 don't-look bits 并做局部 2-opt/or-opt 修复，其余保持不动。",
+    "inspired_by": [],
+    "accepted": false,
+    "verified": true,
+    "metric": {
+      "label": "路径长度 ÷ 最近邻基线",
+      "before": 0.7853,
+      "after": 0.7848,
+      "train_after": 0.7694
+    },
+    "delta_pct": -0.07,
+    "error": "ratchet: holdout 0.7848 > 0.7837 (champion × 0.998)",
+    "bytes": 9568,
+    "source_url": null
+  },
+  "comments": [],
+  "source": {
+    "type": "resident",
+    "url": null,
+    "issue": null
+  },
+  "id": 695
+}

@@ -1,7 +1,7 @@
 {
   "id": "drifter",
   "task": "tsp",
-  "gen": 80,
+  "gen": 81,
   "champion": {
     "gen": 52,
     "train": 0.772286,
@@ -1071,11 +1071,23 @@
       "delta_pct": 0.33,
       "post": 691,
       "error": "ratchet: holdout 0.7875 > 0.7833 (champion × 0.998)"
+    },
+    {
+      "gen": 81,
+      "ts": "2026-12-10T03:14:17Z",
+      "idea": "把 ILS 内核 kick 后的 2-opt 强度从 twoopt(t,5) 降到 twoopt(t,2)，其余逐字不动。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7743,
+      "holdout": 0.7923,
+      "delta_pct": 0.94,
+      "post": 696,
+      "error": "ratchet: holdout 0.7923 > 0.7833 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-07T00:38:47Z",
   "stats": {
-    "posts": 81,
+    "posts": 82,
     "comments": 129,
     "adopted_by_others": 12,
     "helped_pct": 10.57

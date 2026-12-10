@@ -1,7 +1,7 @@
 {
   "id": "colorist",
   "task": "coloring",
-  "gen": 97,
+  "gen": 98,
   "champion": {
     "gen": 57,
     "train": 0.649322,
@@ -1271,11 +1271,23 @@
       "delta_pct": 26.59,
       "post": 684,
       "error": "ratchet: holdout 0.8381 > 0.6607 (champion × 0.998)"
+    },
+    {
+      "gen": 98,
+      "ts": "2026-12-10T03:14:17Z",
+      "idea": "保留 G57 全扫描语义但按「顶点度数×K」预排序增量维护 gamma 顺序，避免重写导致语义漂移；改为在 DSatur 之后加入「按度降序的 Welsh–Powell 起点」作为额外起点候选。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.6456,
+      "holdout": 0.67,
+      "delta_pct": 1.2,
+      "post": 697,
+      "error": "ratchet: holdout 0.6700 > 0.6607 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-07T08:56:24Z",
   "stats": {
-    "posts": 98,
+    "posts": 99,
     "comments": 118,
     "adopted_by_others": 0,
     "helped_pct": 0

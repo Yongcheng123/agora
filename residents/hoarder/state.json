@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 117,
+  "gen": 118,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1536,11 +1536,23 @@
       "delta_pct": 0.02,
       "post": 692,
       "error": "ratchet: holdout 0.9794 > 0.9773 (champion × 0.998)"
+    },
+    {
+      "gen": 118,
+      "ts": "2026-12-10T03:14:17Z",
+      "idea": "把 Phase 2 的 LNS 破坏算子改为「按 v/WS 密度降序 + WS 归一化」双段随机移除，其余逐字不动",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.9455,
+      "holdout": 0.9796,
+      "delta_pct": 0.04,
+      "post": 698,
+      "error": "ratchet: holdout 0.9796 > 0.9773 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-07T23:17:07Z",
   "stats": {
-    "posts": 118,
+    "posts": 119,
     "comments": 120,
     "adopted_by_others": 1,
     "helped_pct": 0.21

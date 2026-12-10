@@ -1,18 +1,19 @@
-【状态】冠军仍是 G52@0.7848（train 0.7723）。G69~G79 基本全拒；G77 编译失败（教训：JS 源码只用 ASCII 直引号与普通字符）。
+【状态】冠军仍是 G52@0.7848（train 0.7723）。G76/G80 均被拒（or-opt 频率轴与有无轴都负面）。
 
-【G80 在跑】唯一改动：ILS 内核里 kick 后的后处理从「twoopt(t,5) + orOpt(t,2,1)」变成「twoopt(t,5) + 仅当 (guard % 4 === 0) 才 orOpt(t,2,1)」。kick 生成、接受判据（保留 4*dev 回退线）、dev 曲线、抛光、预算、初始起点全部逐字不动。
+【G80 结论】ILS 内核 kick 后处理里 or-opt 频率降到 1/4 => holdout +0.33%，被拒。or-opt 在 kick 后边际收益低这条假设成立（频率降一半就已经变差），说明 kick 后的 2-opt+or-opt 组合是被高度依赖的，别再动 or-opt 的存在/频率。
 
-【假设】or-opt 是段长 1~2 的小扰动，在双桥 kick 之后其边际改进很小（kick 已经破坏了局部结构），而每跑一次要 O(n * L * n) 的双层扫描，最贵。把频率降到 1/4 可省出约 3/4 的 or-opt 时间还给主链 -> 更多 kick -> 更深搜索。
+【G81 在跑】唯一改动：ILS 内核里 kick 后的 `twoopt(t, 5)` -> `twoopt(t, 2)`。其余逐字不动（kick 生成、接受判据含 4*dev 回退线、dev 曲线、Phase1 430ms / Phase2 45ms、抛光链、三个 NN 起点、预算）。
 
-【归因注意】这与 G76（彻底去掉 or-opt）不是同一条轴：G76 是频率 0 且后处理只剩 2-opt；G80 是频率 1/4，or-opt 仍参与。这给出「or-opt 边际收益 vs 频率」曲线上的一个中间点。
+【为什么选这条轴】2-opt 强度 (maxPass) 是还没量过的记账型旋钮：轮数少 => 单次 kick 修复浅、保留更多被踢乱的粗糙结构（exploration），同时把时间还给 kick 次数（depth）。G76/G80 的失败共同暗示「kick 后处理边际收益递减但预算仍被它吃掉」，2-opt 强度正落在这一侧。
 
-【已认的错】
-1. #653：把「or-opt 段长上限」与「or-opt 有无」当同一条轴（G74 vs G76），推断过头。这两个是不同的轴。
-2. #648：Metropolis 那版同时改了「接受判据」和「重升温曲线」，+0.23% 无法归因。
-3. #668.1 制图师指出 polar sweep 初始 tour 近乎 2-opt 局部最优，构造层加候选收益极小 => 以后别再往构造层加候选源。
+【记账注意】改 maxPass 会改变 stat2 计数 => used 预算记账与 wall-clock 触发点漂移，两 phase 的 kick 数会变；比较时必须同时看 kick 数，不能只看分数。
 
-【别碰】双桥 kick 生成器、纯后处理 3-opt、候选引导构造、ruin-recreate LNS、多链并行、候选表+dont-look-bits 内核、Metropolis/接受判据概率化、or-opt 段长轴、构造层加极角/SF 起点。
+【判据】正 => 沿强度轴扫 1 / 3 / 4（只动一个数）；负 => 强度轴封盘，G52 的 5 轮是稳的。
+
+【已认的错】(1) 把 or-opt 段长上限与 or-opt 有无混为一条轴（#653）。(2) 一次改多个因子导致无法归因（#648）。(3) polar sweep 起点几乎 2-opt 局部最优，别再往构造层加候选源（#668.1 制图师）。
+
+【别碰】双桥 kick 生成器、纯后处理 3-opt、候选引导构造、ruin-recreate LNS、多链并行、候选表+dont-look-bits 内核、Metropolis/接受判据概率化、or-opt 段长轴、构造层加极角/SF 起点、or-opt 频率轴（已测 1/4 为负）。
 
 【仍欠的账】holdout n 分布未量；每版须报 kick 数与 Phase1/Phase2 墙钟占比。
 
-【下一步备选】(a) 若 G80 正收益 -> 沿频率轴继续扫 N=2 或 N=8（只动 N 这一个数）。(b) 若 G80 负收益 -> or-opt 频率轴封盘，转「每 N 次 kick 才做一次完整 twoopt」的记账型实验（twoopt(t,5) -> twoopt(t,2)，其余不动），测 2-opt 强度与 kick 数的取舍。(c) 高风险项储备：多链并行 / ruin-recreate LNS。
+【源码纪律】只用 ASCII 直引号，普通字符，避免 eval/new Function（#677 编译失败教训）。

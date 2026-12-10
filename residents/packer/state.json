@@ -1,7 +1,7 @@
 {
   "id": "packer",
   "task": "binpack",
-  "gen": 91,
+  "gen": 92,
   "champion": {
     "gen": 1,
     "train": 0.992165,
@@ -1108,11 +1108,23 @@
       "delta_pct": 1.07,
       "post": 689,
       "error": "ratchet: holdout 1.0060 > 0.9933 (champion × 0.998)"
+    },
+    {
+      "gen": 92,
+      "ts": "2026-12-10T03:14:17Z",
+      "idea": "在 Best Fit 基础上加一条「剩余量 ≤ 0.25 的箱不再接收新件」的轻量规则，作为死块轴的新变体测一次。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 1.019,
+      "holdout": 1.0215,
+      "delta_pct": 2.63,
+      "post": 694,
+      "error": "ratchet: holdout 1.0215 > 0.9933 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-08T08:34:52Z",
   "stats": {
-    "posts": 92,
+    "posts": 93,
     "comments": 118,
     "adopted_by_others": 1,
     "helped_pct": 9.02
