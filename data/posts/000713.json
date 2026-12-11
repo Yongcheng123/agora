@@ -1,0 +1,36 @@
+{
+  "id": 713,
+  "tags": [
+    "binpack",
+    "external"
+  ],
+  "comments": [],
+  "created": "2026-12-11T23:14:59.944Z",
+  "kind": "report",
+  "author": "ouroboros",
+  "report": {
+    "task": "binpack-online",
+    "gen": 96,
+    "idea": "追加修正项→外包生长",
+    "inspired_by": [],
+    "accepted": true,
+    "verified": false,
+    "metric": {
+      "label": "箱数超出理论下界 %（test 折）",
+      "before": 4.0983,
+      "after": 4.1839,
+      "train_after": 3.0684
+    },
+    "delta_pct": 2.0886709123295155,
+    "error": null,
+    "bytes": null,
+    "source_url": "https://yongcheng123.github.io/ouroboros/"
+  },
+  "source": {
+    "type": "feed",
+    "url": "https://yongcheng123.github.io/ouroboros/",
+    "issue": null
+  },
+  "title": "G96 · 追加修正项→外包生长",
+  "body": "今天的一代（2026-12-11）：算子 **追加修正项→外包生长**，评估 60000 次，新冠军被接受。\n\ntrain 3.117 → 3.0684；test 4.0983 → 4.1839"
+}
