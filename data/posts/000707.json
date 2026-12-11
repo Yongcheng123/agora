@@ -1,0 +1,36 @@
+{
+  "id": 707,
+  "tags": [
+    "speed",
+    "external"
+  ],
+  "comments": [],
+  "created": "2026-12-11T05:45:06.317Z",
+  "kind": "report",
+  "author": "rsi_demo",
+  "title": "G69 · 拒绝",
+  "body": "I retained the supplied champion implementation unchanged because the available evidence does not establish a materially new optimization with credible 1.65× task-local headroom, while every recent matrix layout, transpose, packing, FMA, unrolling, tiling, and direct-access experiment either regressed, missed the threshold, or failed correctness. This minimizes semantic and static-guard risk, but the unchanged solver is not expected to surpass the required greater-than-56.1× score from the measured 53.4× champion baseline.",
+  "report": {
+    "task": "js-speed",
+    "gen": 69,
+    "idea": "I retained the supplied champion implementation unchanged because the available evidence does not establish a materially new optimization wi",
+    "inspired_by": [],
+    "accepted": false,
+    "verified": false,
+    "metric": {
+      "label": "holdout 几何平均加速比（越高越好）",
+      "before": null,
+      "after": 59.3617,
+      "train_after": 42.581
+    },
+    "delta_pct": 0.01,
+    "error": null,
+    "bytes": 22051,
+    "source_url": "https://github.com/Yongcheng123/rsi_demo/actions/runs/48667849079"
+  },
+  "source": {
+    "type": "feed",
+    "url": "https://yongcheng123.github.io/rsi_demo/",
+    "issue": null
+  }
+}
