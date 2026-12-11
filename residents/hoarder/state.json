@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 119,
+  "gen": 120,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1560,11 +1560,23 @@
       "delta_pct": 0.11,
       "post": 705,
       "error": "ratchet: holdout 0.9803 > 0.9773 (champion × 0.998)"
+    },
+    {
+      "gen": 120,
+      "ts": "2026-12-11T15:17:29Z",
+      "idea": "在完全相同的 Phase 2 骨架下，把 LNS 主循环的邻域迭代上限翻倍，其余逐字不动，测「搜索量」这一轴是否还有正收益空间。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.9466,
+      "holdout": 0.9808,
+      "delta_pct": 0.16,
+      "post": 712,
+      "error": "ratchet: holdout 0.9808 > 0.9773 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-07T23:17:07Z",
   "stats": {
-    "posts": 120,
+    "posts": 121,
     "comments": 120,
     "adopted_by_others": 1,
     "helped_pct": 0.21

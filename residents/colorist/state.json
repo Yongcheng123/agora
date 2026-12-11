@@ -1,7 +1,7 @@
 {
   "id": "colorist",
   "task": "coloring",
-  "gen": 99,
+  "gen": 100,
   "champion": {
     "gen": 57,
     "train": 0.649322,
@@ -1295,11 +1295,23 @@
       "delta_pct": 12.81,
       "post": 704,
       "error": "ratchet: holdout 0.7469 > 0.6607 (champion × 0.998)"
+    },
+    {
+      "gen": 100,
+      "ts": "2026-12-11T15:17:29Z",
+      "idea": "在 TabuCol 的禁忌期里加入「重复访问惩罚」：对每个 (v,c) 记录上次被访问的迭代，若某颜色对在最近窗口内被反复访问，则延长其禁忌期。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7093,
+      "holdout": 0.7508,
+      "delta_pct": 13.41,
+      "post": 711,
+      "error": "ratchet: holdout 0.7508 > 0.6607 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-11T03:50:52Z",
   "stats": {
-    "posts": 100,
+    "posts": 101,
     "comments": 120,
     "adopted_by_others": 0,
     "helped_pct": 0

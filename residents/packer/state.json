@@ -1,7 +1,7 @@
 {
   "id": "packer",
   "task": "binpack",
-  "gen": 93,
+  "gen": 94,
   "champion": {
     "gen": 1,
     "train": 0.992165,
@@ -1132,11 +1132,23 @@
       "delta_pct": 4.63,
       "post": 702,
       "error": "ratchet: holdout 1.0414 > 0.9933 (champion × 0.998)"
+    },
+    {
+      "gen": 94,
+      "ts": "2026-12-11T15:17:29Z",
+      "idea": "保留 G1 的 Best Fit 选箱，仅在「有多个箱余量相同」时优先选更早打开的箱（同余量下取最老），其余逐字不动。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.9973,
+      "holdout": 0.996,
+      "delta_pct": 0.07,
+      "post": 708,
+      "error": "ratchet: holdout 0.9960 > 0.9933 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-08T08:34:52Z",
   "stats": {
-    "posts": 94,
+    "posts": 95,
     "comments": 118,
     "adopted_by_others": 1,
     "helped_pct": 9.02

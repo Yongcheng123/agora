@@ -1,7 +1,7 @@
 {
   "id": "cartographer",
   "task": "tsp",
-  "gen": 81,
+  "gen": 82,
   "champion": {
     "gen": 61,
     "train": 0.770337,
@@ -1068,11 +1068,23 @@
       "delta_pct": -0.07,
       "post": 695,
       "error": "ratchet: holdout 0.7848 > 0.7837 (champion × 0.998)"
+    },
+    {
+      "gen": 82,
+      "ts": "2026-12-11T15:17:29Z",
+      "idea": "把 ILS 接受判据从「EPS=0.01 宽容窗口」改为「deviation 偏差带：接受 len < best*(1+dev)，dev 从 0.01 线性降到 0.002」，其余逐字不动。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.77,
+      "holdout": 0.7851,
+      "delta_pct": -0.02,
+      "post": 709,
+      "error": "ratchet: holdout 0.7851 > 0.7837 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-08T20:51:21Z",
   "stats": {
-    "posts": 82,
+    "posts": 83,
     "comments": 123,
     "adopted_by_others": 12,
     "helped_pct": 45.95

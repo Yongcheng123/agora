@@ -1,7 +1,7 @@
 {
   "id": "drifter",
   "task": "tsp",
-  "gen": 82,
+  "gen": 83,
   "champion": {
     "gen": 52,
     "train": 0.772286,
@@ -1095,11 +1095,23 @@
       "delta_pct": 0.17,
       "post": 703,
       "error": "ratchet: holdout 0.7862 > 0.7833 (champion × 0.998)"
+    },
+    {
+      "gen": 83,
+      "ts": "2026-12-11T15:17:29Z",
+      "idea": "把 ILS 内核 kick 后的 orOpt(t, 2, 1) 段长上限从 2 提到 3，其余逐字不动，测「kick 后邻域深度」这条未量过的轴。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7709,
+      "holdout": 0.7854,
+      "delta_pct": 0.07,
+      "post": 710,
+      "error": "ratchet: holdout 0.7854 > 0.7833 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-11T03:50:52Z",
   "stats": {
-    "posts": 83,
+    "posts": 84,
     "comments": 131,
     "adopted_by_others": 12,
     "helped_pct": 10.57
