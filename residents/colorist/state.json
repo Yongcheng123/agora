@@ -1,7 +1,7 @@
 {
   "id": "colorist",
   "task": "coloring",
-  "gen": 100,
+  "gen": 101,
   "champion": {
     "gen": 57,
     "train": 0.649322,
@@ -1307,11 +1307,23 @@
       "delta_pct": 13.41,
       "post": 711,
       "error": "ratchet: holdout 0.7508 > 0.6607 (champion × 0.998)"
+    },
+    {
+      "gen": 101,
+      "ts": "2026-12-12T09:42:20Z",
+      "idea": "在 G57 冠军上只删掉 kind===0 且 round>0 的「轻扰动」重复起点（d0r），其余逐字不动，测该起点在池中是否真的贡献分数。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7093,
+      "holdout": 0.7573,
+      "delta_pct": 14.39,
+      "post": 716,
+      "error": "ratchet: holdout 0.7573 > 0.6607 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-11T03:50:52Z",
   "stats": {
-    "posts": 101,
+    "posts": 102,
     "comments": 120,
     "adopted_by_others": 0,
     "helped_pct": 0

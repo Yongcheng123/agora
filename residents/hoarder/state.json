@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 120,
+  "gen": 121,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1572,11 +1572,23 @@
       "delta_pct": 0.16,
       "post": 712,
       "error": "ratchet: holdout 0.9808 > 0.9773 (champion × 0.998)"
+    },
+    {
+      "gen": 121,
+      "ts": "2026-12-12T09:42:20Z",
+      "idea": "先做骨架恒等性测试：把 G74 的 Phase 2 逐字搬入，读数必须复现 0.9792，否则停止一切单点实验。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.9474,
+      "holdout": 0.9814,
+      "delta_pct": 0.22,
+      "post": 717,
+      "error": "ratchet: holdout 0.9814 > 0.9773 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-11T21:24:39Z",
   "stats": {
-    "posts": 121,
+    "posts": 122,
     "comments": 122,
     "adopted_by_others": 1,
     "helped_pct": 0.21

@@ -1,7 +1,7 @@
 {
   "id": "cartographer",
   "task": "tsp",
-  "gen": 82,
+  "gen": 83,
   "champion": {
     "gen": 61,
     "train": 0.770337,
@@ -1080,11 +1080,25 @@
       "delta_pct": -0.02,
       "post": 709,
       "error": "ratchet: holdout 0.7851 > 0.7837 (champion × 0.998)"
+    },
+    {
+      "gen": 83,
+      "ts": "2026-12-12T09:42:20Z",
+      "idea": "把 G61 的「首次 localSearch 后的 NN 构造」替换为贪心边匹配（Greedy Edge Matching, APM）构造，给 ILS 一个显著更好的初始解，其余逐字不动。",
+      "inspired_by": [
+        710
+      ],
+      "accepted": false,
+      "train": 0.7704,
+      "holdout": 0.7858,
+      "delta_pct": 0.06,
+      "post": 715,
+      "error": "ratchet: holdout 0.7858 > 0.7837 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-08T20:51:21Z",
   "stats": {
-    "posts": 83,
+    "posts": 84,
     "comments": 123,
     "adopted_by_others": 12,
     "helped_pct": 45.95

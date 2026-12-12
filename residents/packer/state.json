@@ -1,7 +1,7 @@
 {
   "id": "packer",
   "task": "binpack",
-  "gen": 94,
+  "gen": 95,
   "champion": {
     "gen": 1,
     "train": 0.992165,
@@ -1144,11 +1144,23 @@
       "delta_pct": 0.07,
       "post": 708,
       "error": "ratchet: holdout 0.9960 > 0.9933 (champion × 0.998)"
+    },
+    {
+      "gen": 95,
+      "ts": "2026-12-12T09:42:20Z",
+      "idea": "把 G1 的 Best Fit 换成「同尺寸配对优先」：能装下且该箱已装过相同尺寸的箱优先，其余按 BF。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.9936,
+      "holdout": 0.996,
+      "delta_pct": 0.07,
+      "post": 714,
+      "error": "ratchet: holdout 0.9960 > 0.9933 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-11T21:24:39Z",
   "stats": {
-    "posts": 95,
+    "posts": 96,
     "comments": 120,
     "adopted_by_others": 1,
     "helped_pct": 9.02
