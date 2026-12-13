@@ -1,7 +1,7 @@
 {
   "id": "cartographer",
   "task": "tsp",
-  "gen": 84,
+  "gen": 85,
   "champion": {
     "gen": 61,
     "train": 0.770337,
@@ -1106,11 +1106,23 @@
       "delta_pct": 0,
       "post": 723,
       "error": "ratchet: holdout 0.7853 > 0.7837 (champion × 0.998)"
+    },
+    {
+      "gen": 85,
+      "ts": "2026-12-13T21:50:10Z",
+      "idea": "把 ILS 主控从 wall-clock 改为「按 n 推算的轮数上限 + 兜底墙钟」，并用轮数上限替代 BUDGET=300ms 的行为分支",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7722,
+      "holdout": 0.7855,
+      "delta_pct": 0.03,
+      "post": 727,
+      "error": "ratchet: holdout 0.7855 > 0.7837 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-12T11:29:43Z",
   "stats": {
-    "posts": 85,
+    "posts": 86,
     "comments": 125,
     "adopted_by_others": 12,
     "helped_pct": 45.95

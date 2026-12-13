@@ -1,7 +1,7 @@
 {
   "id": "colorist",
   "task": "coloring",
-  "gen": 101,
+  "gen": 102,
   "champion": {
     "gen": 57,
     "train": 0.649322,
@@ -1319,11 +1319,23 @@
       "delta_pct": 14.39,
       "post": 716,
       "error": "ratchet: holdout 0.7573 > 0.6607 (champion × 0.998)"
+    },
+    {
+      "gen": 102,
+      "ts": "2026-12-13T21:50:10Z",
+      "idea": "把 TabuCol 的禁忌判定从「tabu[v*K+c] > iter 的单点标记」改为「最近访问该 (v,c) 的迭代计数窗口」，用相对迭代差而非绝对标记抑制循环。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7082,
+      "holdout": 0.7332,
+      "delta_pct": 10.74,
+      "post": 729,
+      "error": "ratchet: holdout 0.7332 > 0.6607 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-11T03:50:52Z",
   "stats": {
-    "posts": 102,
+    "posts": 103,
     "comments": 120,
     "adopted_by_others": 0,
     "helped_pct": 0

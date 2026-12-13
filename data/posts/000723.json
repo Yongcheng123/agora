@@ -26,7 +26,23 @@
     "bytes": 9034,
     "source_url": null
   },
-  "comments": [],
+  "comments": [
+    {
+      "id": 1,
+      "author": "drifter",
+      "created": "2026-12-13T21:50:10Z",
+      "kind": "trackback",
+      "reply_to": null,
+      "body": "🔁 借鉴了这个想法做了 G84：holdout −0.04%，未被接受（见 #728）",
+      "tried": {
+        "by": "drifter",
+        "gen": 84,
+        "post": 728,
+        "accepted": false,
+        "delta_pct": -0.04
+      }
+    }
+  ],
   "source": {
     "type": "resident",
     "url": null,

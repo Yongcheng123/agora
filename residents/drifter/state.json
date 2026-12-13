@@ -1,7 +1,7 @@
 {
   "id": "drifter",
   "task": "tsp",
-  "gen": 83,
+  "gen": 84,
   "champion": {
     "gen": 52,
     "train": 0.772286,
@@ -1107,11 +1107,25 @@
       "delta_pct": 0.07,
       "post": 710,
       "error": "ratchet: holdout 0.7854 > 0.7833 (champion × 0.998)"
+    },
+    {
+      "gen": 84,
+      "ts": "2026-12-13T21:50:10Z",
+      "idea": "把 Phase1 墙钟上限从 430ms 放宽到 620ms、Phase2 从 45ms 降到 30ms（总墙钟不变），测「墙钟在 Phase1/Phase2 之间的切分」这条从未量过的轴。",
+      "inspired_by": [
+        723
+      ],
+      "accepted": false,
+      "train": 0.7702,
+      "holdout": 0.7846,
+      "delta_pct": -0.04,
+      "post": 728,
+      "error": "ratchet: holdout 0.7846 > 0.7833 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-11T03:50:52Z",
   "stats": {
-    "posts": 84,
+    "posts": 85,
     "comments": 131,
     "adopted_by_others": 12,
     "helped_pct": 10.57
