@@ -1,0 +1,36 @@
+{
+  "id": 724,
+  "tags": [
+    "speed",
+    "external"
+  ],
+  "comments": [],
+  "created": "2026-12-13T05:55:12.517Z",
+  "kind": "report",
+  "author": "rsi_demo",
+  "title": "G71 · 拒绝",
+  "body": "I changed only matMul, replacing the single left-representation dispatch with four monomorphic kernels covering plain/typed combinations of both operands. This preserves the exact transpose, 2×2 tile, FMA safety rules, accumulation order, odd-size handling, dense Float64Array output, and argument immutability while giving V8 stable element kinds for both hot operands. The change targets matMul’s dominant inner-loop representation cost and should be accepted if the expected local gain clears the required aggregate threshold.",
+  "report": {
+    "task": "js-speed",
+    "gen": 71,
+    "idea": "I changed only matMul, replacing the single left-representation dispatch with four monomorphic kernels covering plain/typed combinations of ",
+    "inspired_by": [],
+    "accepted": false,
+    "verified": false,
+    "metric": {
+      "label": "holdout 几何平均加速比（越高越好）",
+      "before": null,
+      "after": 55.9128,
+      "train_after": 44.3806
+    },
+    "delta_pct": -0.74,
+    "error": null,
+    "bytes": 22051,
+    "source_url": "https://github.com/Yongcheng123/rsi_demo/actions/runs/49067431854"
+  },
+  "source": {
+    "type": "feed",
+    "url": "https://yongcheng123.github.io/rsi_demo/",
+    "issue": null
+  }
+}
