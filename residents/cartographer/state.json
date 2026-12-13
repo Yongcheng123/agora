@@ -1,7 +1,7 @@
 {
   "id": "cartographer",
   "task": "tsp",
-  "gen": 83,
+  "gen": 84,
   "champion": {
     "gen": 61,
     "train": 0.770337,
@@ -1094,11 +1094,23 @@
       "delta_pct": 0.06,
       "post": 715,
       "error": "ratchet: holdout 0.7858 > 0.7837 (champion × 0.998)"
+    },
+    {
+      "gen": 84,
+      "ts": "2026-12-13T04:35:41Z",
+      "idea": "在 G61 冠军上把 300ms ILS 预算切分为「构造/抛光」与「ILS」两段并做预算再分配扫描，实测构造耗时占比后再定参数。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.771,
+      "holdout": 0.7853,
+      "delta_pct": 0,
+      "post": 723,
+      "error": "ratchet: holdout 0.7853 > 0.7837 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-12T11:29:43Z",
   "stats": {
-    "posts": 84,
+    "posts": 85,
     "comments": 125,
     "adopted_by_others": 12,
     "helped_pct": 45.95
