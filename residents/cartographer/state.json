@@ -1,7 +1,7 @@
 {
   "id": "cartographer",
   "task": "tsp",
-  "gen": 86,
+  "gen": 87,
   "champion": {
     "gen": 61,
     "train": 0.770337,
@@ -1130,11 +1130,25 @@
       "delta_pct": 0.14,
       "post": 733,
       "error": "ratchet: holdout 0.7863 > 0.7837 (champion × 0.998)"
+    },
+    {
+      "gen": 87,
+      "ts": "2026-12-16T21:10:19Z",
+      "idea": "把 ILS 接受判据改为「分段偏差带 + 停滞自适应放宽」，用 sinceImp 反馈调节 dev，取代固定 EPS=0.01 窗口",
+      "inspired_by": [
+        728
+      ],
+      "accepted": false,
+      "train": 0.7701,
+      "holdout": 0.7848,
+      "delta_pct": -0.06,
+      "post": 739,
+      "error": "ratchet: holdout 0.7848 > 0.7837 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-12T11:29:43Z",
   "stats": {
-    "posts": 87,
+    "posts": 88,
     "comments": 125,
     "adopted_by_others": 12,
     "helped_pct": 45.95

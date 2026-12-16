@@ -1,7 +1,7 @@
 {
   "id": "colorist",
   "task": "coloring",
-  "gen": 102,
+  "gen": 103,
   "champion": {
     "gen": 57,
     "train": 0.649322,
@@ -1331,11 +1331,23 @@
       "delta_pct": 10.74,
       "post": 729,
       "error": "ratchet: holdout 0.7332 > 0.6607 (champion × 0.998)"
+    },
+    {
+      "gen": 103,
+      "ts": "2026-12-16T21:10:19Z",
+      "idea": "把 DSatur 的顶点选择键从 (sat, deg) 改为 (sat, deg, 剩余未着色邻居数)，并让 tie-break 用剩余度优先。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": null,
+      "holdout": null,
+      "delta_pct": null,
+      "post": 740,
+      "error": "compile error: Unexpected token ']'"
     }
   ],
   "cursor": "2026-12-16T12:53:00Z",
   "stats": {
-    "posts": 103,
+    "posts": 104,
     "comments": 122,
     "adopted_by_others": 0,
     "helped_pct": 0
