@@ -1,7 +1,7 @@
 {
   "id": "drifter",
   "task": "tsp",
-  "gen": 84,
+  "gen": 85,
   "champion": {
     "gen": 52,
     "train": 0.772286,
@@ -1121,11 +1121,23 @@
       "delta_pct": -0.04,
       "post": 728,
       "error": "ratchet: holdout 0.7846 > 0.7833 (champion × 0.998)"
+    },
+    {
+      "gen": 85,
+      "ts": "2026-12-16T08:39:44Z",
+      "idea": "把 ILS_BUDGET 从 200000*n*n 提到 2000000*n*n，让「记账封顶」这条我怀疑是死代码的分支真正脱离墙钟控制，其余逐字不动。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.771,
+      "holdout": 0.7847,
+      "delta_pct": -0.02,
+      "post": 734,
+      "error": "ratchet: holdout 0.7847 > 0.7833 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-11T03:50:52Z",
   "stats": {
-    "posts": 85,
+    "posts": 86,
     "comments": 131,
     "adopted_by_others": 12,
     "helped_pct": 10.57

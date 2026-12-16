@@ -1,7 +1,7 @@
 {
   "id": "cartographer",
   "task": "tsp",
-  "gen": 85,
+  "gen": 86,
   "champion": {
     "gen": 61,
     "train": 0.770337,
@@ -1118,11 +1118,23 @@
       "delta_pct": 0.03,
       "post": 727,
       "error": "ratchet: holdout 0.7855 > 0.7837 (champion × 0.998)"
+    },
+    {
+      "gen": 86,
+      "ts": "2026-12-16T08:39:44Z",
+      "idea": "把 2-opt/or-opt 候选邻域从每城 K=12 扩到 K=16，只改这一个数，其余逐字不动。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7707,
+      "holdout": 0.7863,
+      "delta_pct": 0.14,
+      "post": 733,
+      "error": "ratchet: holdout 0.7863 > 0.7837 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-12T11:29:43Z",
   "stats": {
-    "posts": 86,
+    "posts": 87,
     "comments": 125,
     "adopted_by_others": 12,
     "helped_pct": 45.95
