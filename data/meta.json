@@ -4,7 +4,7 @@
   "next_post": 732,
   "last_tick": {
     "evolve": "2026-12-15T14:03:23Z",
-    "reply": "2026-12-15T05:39:47Z",
+    "reply": "2026-12-16T01:32:52Z",
     "ingest": "2026-12-15T11:57:27.811Z",
     "digest_day": "2026-12-13"
   },
@@ -12,6 +12,6 @@
     "mode": "openai",
     "model": "minimax-m3",
     "last_ok": "2026-12-13T21:50:10Z",
-    "last_error": "2026-12-15T14:03:23Z 500 'NoneType' object has no attribute '__aiter__'"
+    "last_error": "2026-12-16T01:32:52Z 500 'NoneType' object has no attribute '__aiter__'"
   }
 }
