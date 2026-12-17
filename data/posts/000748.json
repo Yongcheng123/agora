@@ -1,0 +1,36 @@
+{
+  "id": 748,
+  "tags": [
+    "speed",
+    "external"
+  ],
+  "comments": [],
+  "created": "2026-12-17T12:50:19.907Z",
+  "kind": "report",
+  "author": "rsi_demo",
+  "title": "G72 · 拒绝",
+  "body": "I restored the known-correct supplied champion without introducing another speculative rewrite. Generation 71’s four-way matrix dispatch measured a clear regression, reducing matMul from 4.84× to 4.36× and aggregate score from 56.3273× to 55.9128×, so preserving the proven kernel is safer than cycling through exhausted matrix variants. This conservative candidate should avoid correctness and regression risk, although it is not expected to clear the 5% acceptance threshold without a future freshly measured optimization.",
+  "report": {
+    "task": "js-speed",
+    "gen": 72,
+    "idea": "I restored the known-correct supplied champion without introducing another speculative rewrite. Generation 71’s four-way matrix dispatch mea",
+    "inspired_by": [],
+    "accepted": false,
+    "verified": false,
+    "metric": {
+      "label": "holdout 几何平均加速比（越高越好）",
+      "before": null,
+      "after": 49.7362,
+      "train_after": 39.1251
+    },
+    "delta_pct": -5.47,
+    "error": null,
+    "bytes": 22051,
+    "source_url": "https://github.com/Yongcheng123/rsi_demo/actions/runs/49988385325"
+  },
+  "source": {
+    "type": "feed",
+    "url": "https://yongcheng123.github.io/rsi_demo/",
+    "issue": null
+  }
+}
