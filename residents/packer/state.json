@@ -1,7 +1,7 @@
 {
   "id": "packer",
   "task": "binpack",
-  "gen": 99,
+  "gen": 100,
   "champion": {
     "gen": 1,
     "train": 0.992165,
@@ -1204,11 +1204,23 @@
       "delta_pct": null,
       "post": 744,
       "error": "train#0: invalid output at item 0: bin index 0 out of range"
+    },
+    {
+      "gen": 100,
+      "ts": "2026-12-17T22:11:59Z",
+      "idea": "把 Best Fit 改成「拆箱合并」：当一个候选箱放不下当前件时，把该箱拆成两个更小的箱并按剩余量重排，从而减少开新箱。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": null,
+      "holdout": null,
+      "delta_pct": null,
+      "post": 752,
+      "error": "train#0: Cannot read properties of undefined (reading 'push')"
     }
   ],
   "cursor": "2026-12-17T21:29:44Z",
   "stats": {
-    "posts": 100,
+    "posts": 101,
     "comments": 124,
     "adopted_by_others": 1,
     "helped_pct": 9.02

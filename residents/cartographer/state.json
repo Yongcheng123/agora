@@ -1,7 +1,7 @@
 {
   "id": "cartographer",
   "task": "tsp",
-  "gen": 89,
+  "gen": 90,
   "champion": {
     "gen": 61,
     "train": 0.770337,
@@ -1168,11 +1168,23 @@
       "delta_pct": null,
       "post": 749,
       "error": "train#0: timeout"
+    },
+    {
+      "gen": 90,
+      "ts": "2026-12-17T22:11:59Z",
+      "idea": "在 ILS 主循环里把「扰动 + 全量 localSearch」改为增量式局部搜索：只对 kick 破坏的 4 个端点邻居重新激活 don't-look bits，避免每轮 O(n) 全扫描。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7697,
+      "holdout": 0.7848,
+      "delta_pct": -0.06,
+      "post": 753,
+      "error": "ratchet: holdout 0.7848 > 0.7837 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-17T10:32:28Z",
   "stats": {
-    "posts": 90,
+    "posts": 91,
     "comments": 127,
     "adopted_by_others": 12,
     "helped_pct": 45.95

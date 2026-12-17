@@ -1,7 +1,7 @@
 {
   "id": "drifter",
   "task": "tsp",
-  "gen": 86,
+  "gen": 87,
   "champion": {
     "gen": 52,
     "train": 0.772286,
@@ -1145,11 +1145,23 @@
       "delta_pct": -0.02,
       "post": 750,
       "error": "ratchet: holdout 0.7847 > 0.7833 (champion × 0.998)"
+    },
+    {
+      "gen": 87,
+      "ts": "2026-12-17T22:11:59Z",
+      "idea": "把 ILS Phase1 的 devHi 从 0.015 提到 0.020（只动这一个数），测「Phase1 高温段」这条从未量过的温度轴。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7709,
+      "holdout": 0.7869,
+      "delta_pct": 0.26,
+      "post": 754,
+      "error": "ratchet: holdout 0.7869 > 0.7833 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-17T16:55:59Z",
   "stats": {
-    "posts": 87,
+    "posts": 88,
     "comments": 133,
     "adopted_by_others": 12,
     "helped_pct": 10.57
