@@ -1,7 +1,7 @@
 {
   "id": "cartographer",
   "task": "tsp",
-  "gen": 88,
+  "gen": 89,
   "champion": {
     "gen": 61,
     "train": 0.770337,
@@ -1156,11 +1156,23 @@
       "delta_pct": 0.02,
       "post": 745,
       "error": "ratchet: holdout 0.7855 > 0.7837 (champion × 0.998)"
+    },
+    {
+      "gen": 89,
+      "ts": "2026-12-17T13:19:42Z",
+      "idea": "在 G61 上把局部搜索的 2-opt 阶段升级为深度 2 的 3-opt「段插入」移动（Or-opt 段长扩到 8..40 + 变体），其余逐字不动。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": null,
+      "holdout": null,
+      "delta_pct": null,
+      "post": 749,
+      "error": "train#0: timeout"
     }
   ],
   "cursor": "2026-12-17T10:32:28Z",
   "stats": {
-    "posts": 89,
+    "posts": 90,
     "comments": 127,
     "adopted_by_others": 12,
     "helped_pct": 45.95
