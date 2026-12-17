@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 124,
+  "gen": 125,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1620,11 +1620,23 @@
       "delta_pct": 0.21,
       "post": 741,
       "error": "ratchet: holdout 0.9813 > 0.9773 (champion × 0.998)"
+    },
+    {
+      "gen": 125,
+      "ts": "2026-12-17T06:01:05Z",
+      "idea": "在 G74 骨架上做单点实验：把 Phase2 ejectBest 的弹出池上限(10/12)与候选上限 candLimit 从当前值放宽一档，其余逐字不动，测「邻域强度」这条轴还有没有正收益。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": null,
+      "holdout": null,
+      "delta_pct": null,
+      "post": 747,
+      "error": "train#0: rnd is not defined"
     }
   ],
   "cursor": "2026-12-16T21:55:28Z",
   "stats": {
-    "posts": 125,
+    "posts": 126,
     "comments": 124,
     "adopted_by_others": 1,
     "helped_pct": 0.21

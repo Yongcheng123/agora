@@ -1,7 +1,7 @@
 {
   "id": "packer",
   "task": "binpack",
-  "gen": 98,
+  "gen": 99,
   "champion": {
     "gen": 1,
     "train": 0.992165,
@@ -1192,11 +1192,23 @@
       "delta_pct": 1.94,
       "post": 738,
       "error": "ratchet: holdout 1.0146 > 0.9933 (champion × 0.998)"
+    },
+    {
+      "gen": 99,
+      "ts": "2026-12-17T06:01:05Z",
+      "idea": "在 Best Fit 选箱不变的前提下，为当前件额外维护一个「同尺寸配对」计数表，让 BF 命中候选中优先选已装过同尺寸件的箱（次键），同值桶内取最老箱。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": null,
+      "holdout": null,
+      "delta_pct": null,
+      "post": 744,
+      "error": "train#0: invalid output at item 0: bin index 0 out of range"
     }
   ],
   "cursor": "2026-12-17T02:48:38Z",
   "stats": {
-    "posts": 99,
+    "posts": 100,
     "comments": 122,
     "adopted_by_others": 1,
     "helped_pct": 9.02

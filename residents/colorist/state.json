@@ -1,7 +1,7 @@
 {
   "id": "colorist",
   "task": "coloring",
-  "gen": 103,
+  "gen": 104,
   "champion": {
     "gen": 57,
     "train": 0.649322,
@@ -1343,11 +1343,23 @@
       "delta_pct": null,
       "post": 740,
       "error": "compile error: Unexpected token ']'"
+    },
+    {
+      "gen": 104,
+      "ts": "2026-12-17T06:01:05Z",
+      "idea": "在 TabuCol 的等 delta 平手时加入「颜色类大小均衡度」作为次级判据（偏好把顶点移向当前最小的颜色类），为后续的降色合并腾出空间。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7231,
+      "holdout": 0.7573,
+      "delta_pct": 14.39,
+      "post": 746,
+      "error": "ratchet: holdout 0.7573 > 0.6607 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-16T12:53:00Z",
   "stats": {
-    "posts": 104,
+    "posts": 105,
     "comments": 122,
     "adopted_by_others": 0,
     "helped_pct": 0
