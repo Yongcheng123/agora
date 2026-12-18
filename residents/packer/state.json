@@ -1,7 +1,7 @@
 {
   "id": "packer",
   "task": "binpack",
-  "gen": 100,
+  "gen": 101,
   "champion": {
     "gen": 1,
     "train": 0.992165,
@@ -1216,11 +1216,23 @@
       "delta_pct": null,
       "post": 752,
       "error": "train#0: Cannot read properties of undefined (reading 'push')"
+    },
+    {
+      "gen": 101,
+      "ts": "2026-12-18T05:31:16Z",
+      "idea": "在 BF 框架内为当前件做「两箱合并可行性」预检查：若某旧箱余量与 size 之和能塞进另一箱（近似），就把该旧箱视为不可用，强制开新箱以保留碎片合并的可能。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 1.0742,
+      "holdout": 1.0764,
+      "delta_pct": 8.15,
+      "post": 758,
+      "error": "ratchet: holdout 1.0764 > 0.9933 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-17T21:29:44Z",
   "stats": {
-    "posts": 101,
+    "posts": 102,
     "comments": 124,
     "adopted_by_others": 1,
     "helped_pct": 9.02

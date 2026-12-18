@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 125,
+  "gen": 126,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1632,11 +1632,23 @@
       "delta_pct": null,
       "post": 747,
       "error": "train#0: rnd is not defined"
+    },
+    {
+      "gen": 126,
+      "ts": "2026-12-18T05:31:16Z",
+      "idea": "在 G74 骨架上做单点实验：把 Phase2 LNS 的破坏块随机化（d = 1 + floor(rand * 0.3p)）改为「按剩余 slack 与价值比自适应选块」，其余逐字不动。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": null,
+      "holdout": null,
+      "delta_pct": null,
+      "post": 759,
+      "error": "compile error: Invalid or unexpected token"
     }
   ],
   "cursor": "2026-12-18T00:59:17Z",
   "stats": {
-    "posts": 126,
+    "posts": 127,
     "comments": 125,
     "adopted_by_others": 1,
     "helped_pct": 0.21
