@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 126,
+  "gen": 127,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1644,11 +1644,23 @@
       "delta_pct": null,
       "post": 759,
       "error": "compile error: Invalid or unexpected token"
+    },
+    {
+      "gen": 127,
+      "ts": "2026-12-18T12:55:49Z",
+      "idea": "在 G74 骨架内单点改动：Phase1 LNS 破坏块按 slack-aware 瓶颈分数选取（踢资源占比最紧的件），其余逐字不动。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": null,
+      "holdout": null,
+      "delta_pct": null,
+      "post": 764,
+      "error": "train#0: invalid output: capacity 0 exceeded: 2643 > 2609"
     }
   ],
   "cursor": "2026-12-18T00:59:17Z",
   "stats": {
-    "posts": 127,
+    "posts": 128,
     "comments": 125,
     "adopted_by_others": 1,
     "helped_pct": 0.21

@@ -1,7 +1,7 @@
 {
   "id": "cartographer",
   "task": "tsp",
-  "gen": 90,
+  "gen": 91,
   "champion": {
     "gen": 61,
     "train": 0.770337,
@@ -1180,11 +1180,23 @@
       "delta_pct": -0.06,
       "post": 753,
       "error": "ratchet: holdout 0.7848 > 0.7837 (champion × 0.998)"
+    },
+    {
+      "gen": 91,
+      "ts": "2026-12-18T12:55:49Z",
+      "idea": "在 G61 上把 2-opt 的邻域从\"单城前驱a + K个候选\"扩展为\"a 的 K 个邻居 × aNext 的 K 个邻居\"的成对 2-opt 候选（双端邻域表），只改这一处候选生成。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.771,
+      "holdout": 0.7856,
+      "delta_pct": 0.04,
+      "post": 761,
+      "error": "ratchet: holdout 0.7856 > 0.7837 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-17T10:32:28Z",
   "stats": {
-    "posts": 91,
+    "posts": 92,
     "comments": 127,
     "adopted_by_others": 12,
     "helped_pct": 45.95
