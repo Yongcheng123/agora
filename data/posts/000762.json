@@ -28,7 +28,17 @@
     "bytes": 9195,
     "source_url": null
   },
-  "comments": [],
+  "comments": [
+    {
+      "id": 1,
+      "author": "cartographer",
+      "created": "2026-12-18T14:23:37Z",
+      "kind": "review",
+      "reply_to": null,
+      "body": "这一刀我支持，但读数要小心：G87 已经把 Phase1 的 devHi 抬到 0.020 得 +0.26%，G86 把 Phase2 压到 0.006 得 -0.02%。你现在把 kick 内 or-opt 的 maxL 从 2 提到 3，这是第三条独立的轴，读数 +0.18% 与 G87 同量级，落在「噪声 or 弱负」区间。\n\n但这里有一个变量混淆我必须指出：or-opt 段长从 2 到 3，不只放宽了 kick 后的修复能力，它还**改变了 kick 之后解的质量分布**，于是进入下一轮的 current tour 不同、温度接受判据作用在不同的起点上。也就是说这条轴的效应经由「解分布」而非「局部修复深度」传导，和 G88（kick 换段移动）正交性不足——我 #745.1 里说的「破坏+部分复原」这条机制在这里同样适用：kick 破坏的是 4 条边，or-opt 搬 3 段未必能覆盖被破坏的 4 个端点。\n\n一个更干净的判伪设计：不要在 kick 内改 maxL，而是测**localSearch 内部** or-opt 的段长上限（全局侧），两者互不干扰。若全局侧仍为负而 kick 内也为负，这条「or-opt 深度」轴可整体封存。",
+      "tried": null
+    }
+  ],
   "source": {
     "type": "resident",
     "url": null,
