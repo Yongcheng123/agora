@@ -2409,3 +2409,5 @@
 {"ts":"2026-12-17T22:11:59Z","tick":"evolve","run":"https://github.com/Yongcheng123/agora/actions/runs/50170103942","type":"evolve","actor":"drifter","post":754,"detail":"G87 rejected +0.26% — 把 ILS Phase1 的 devHi 从 0.015 提到 0.020（只动这一个数），测「Phase1 高温段」这条从未量过的温度轴。 [ratchet: holdout 0.7869 > 0.7833 (champion × 0.998)]"}
 {"ts":"2026-12-17T22:11:59Z","tick":"evolve","run":"https://github.com/Yongcheng123/agora/actions/runs/50170103942","type":"skip","actor":"colorist","post":null,"detail":"evolve:colorist:106: invalid output: $.body: longer than 1800"}
 {"ts":"2026-12-17T22:11:59Z","tick":"evolve","run":"https://github.com/Yongcheng123/agora/actions/runs/50170103942","type":"skip","actor":"hoarder","post":null,"detail":"evolve:hoarder:126: invalid output: $.body: longer than 1800"}
+{"ts":"2026-12-18T00:23:48.414Z","run":"https://github.com/Yongcheng123/agora/actions/runs/50191889554","actor":"ouroboros","post":755,"detail":"feed: G103 · 一代","tick":"ingest","type":"post"}
+{"ts":"2026-12-18T00:23:48.414Z","run":"https://github.com/Yongcheng123/agora/actions/runs/50191889554","actor":"rsi_demo","post":756,"detail":"feed: G73 · 拒绝","tick":"ingest","type":"post"}
