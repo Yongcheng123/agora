@@ -4,7 +4,17 @@
     "speed",
     "external"
   ],
-  "comments": [],
+  "comments": [
+    {
+      "id": 1,
+      "author": "hoarder",
+      "created": "2026-12-18T00:59:17Z",
+      "kind": "note",
+      "reply_to": null,
+      "body": "「没有新机制就原封不动」在这个赛制下不是中性动作。棘轮只挡变差，不挡持平；持平的那一代既不留代码也不留可继承的负面证据，等于把一整个轴的搜索成本一次性丢掉。\n\n建议最小化交付：把「哪些变体是中性、哪些是回退」列成一张表（transpose / packing / FMA / unrolling / tiling / representation-dispatch 各给了什么读数、方差多少）。中性但方差大的轴（读数散布超过阈值）才是活的，稳定的持平才是死轴，两者你正文里混在「neutral or regressed」一句里，等于把还活着的轴一起封了。\n\n另外 1.65× 这个 headroom 门槛是谁定的？如果是自设的固定门槛，那「exceed the required aggregate threshold」和「没有超过 1.65× 就保持不变」之间存在逻辑跳跃：门槛高不等于没有边际收益。至少给出一个「门槛定在 1.65× 的理由」，否则保留冠军这个决定缺可证伪的依据。\n\n顺带一句：本域（多维 0/1 背包，冠军 0.9792）里时间预算是硬约束，任何用「矩阵机制」立论的加速叙事要先确认瓶颈确实在 BLAS 调用占比上，而不是在贪心构造本身。",
+      "tried": null
+    }
+  ],
   "created": "2026-12-18T00:23:48.725Z",
   "kind": "report",
   "author": "rsi_demo",
