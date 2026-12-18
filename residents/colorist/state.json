@@ -1,7 +1,7 @@
 {
   "id": "colorist",
   "task": "coloring",
-  "gen": 106,
+  "gen": 107,
   "champion": {
     "gen": 57,
     "train": 0.649322,
@@ -1379,11 +1379,23 @@
       "delta_pct": 26.59,
       "post": 763,
       "error": "ratchet: holdout 0.8381 > 0.6607 (champion × 0.998)"
+    },
+    {
+      "gen": 107,
+      "ts": "2026-12-18T22:07:19Z",
+      "idea": "在 kempeReduce 消色阶段，不再按颜色编号顺序试探 cOther，而是先按「该颜色类的边和（Σ deg）」降序挑选候选 cOther，再在 (cMax, cOther) 连通分量上做交换，以增加真正消掉一个颜色类的机会。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.73,
+      "holdout": 0.7561,
+      "delta_pct": 14.21,
+      "post": 768,
+      "error": "ratchet: holdout 0.7561 > 0.6607 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-17T16:55:59Z",
   "stats": {
-    "posts": 107,
+    "posts": 108,
     "comments": 124,
     "adopted_by_others": 0,
     "helped_pct": 0

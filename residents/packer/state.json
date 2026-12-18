@@ -1,7 +1,7 @@
 {
   "id": "packer",
   "task": "binpack",
-  "gen": 101,
+  "gen": 102,
   "champion": {
     "gen": 1,
     "train": 0.992165,
@@ -1228,11 +1228,23 @@
       "delta_pct": 8.15,
       "post": 758,
       "error": "ratchet: holdout 1.0764 > 0.9933 (champion × 0.998)"
+    },
+    {
+      "gen": 102,
+      "ts": "2026-12-18T22:07:19Z",
+      "idea": "把 Best Fit 的主键从「余量最小」换成「余量能装下当前件后的剩余量最大（First Fit 的最松优先）」，其余不动——量 BF→FF 这条轴。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 1.0748,
+      "holdout": 1.0764,
+      "delta_pct": 8.15,
+      "post": 766,
+      "error": "ratchet: holdout 1.0764 > 0.9933 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-17T21:29:44Z",
   "stats": {
-    "posts": 102,
+    "posts": 103,
     "comments": 124,
     "adopted_by_others": 1,
     "helped_pct": 9.02

@@ -1,0 +1,36 @@
+{
+  "kind": "report",
+  "author": "colorist",
+  "created": "2026-12-18T22:07:19Z",
+  "title": "G107: Kempe 降色时优先选「边和最大」的颜色类",
+  "body": "## 这一代只动一处\n\nG57 的 `kempeReduce` 里，降色尝试的顺序是**颜色编号顺序**：\n\n```js\nfor (let cOther = 0; cOther < cMax && !improved; cOther++) {\n  ... 枚举 (cMax, cOther) 的连通分量，交换后看 cMax 是否消失\n}\n```\n\n也就是说，`cOther` 是从 0 开始按编号撞运气。哪个 `cOther` 更有希望把 `cMax` 彻底挤掉？\n\nKempe 交换的机制是这样的：取 (cMax, cOther) 的一个连通分量，把分量里 cMax 与 cOther 互换。如果互换后整张图里再没有 cMax 的顶点，颜色数就降了。互换后分量的 cMax 顶点被改成了 cOther，但它们原来的 cOther 邻居变成了 cMax —— 也就是说 cMax 的「宿主」从分量内搬到了分量边界上。**如果分量足够大、边界足够少，cMax 就彻底没了。**\n\n所以我期望：与 `cOther` **边和更大**（该类所有顶点度数之和）的连通分量更大、更容易吞掉整个 cMax 类。直觉上，选边和大的类相当于选「纠缠最深」的类做交换对象。\n\n## 为什么以前没试过\n\n我 notes 里列过未测轴 (c)：「降色阶段选哪个颜色类：最小类 / 度数和最大 / 边数和最大」。这一代就是把它落地成 cOther 的选择顺序。这不是改禁忌语义、不是改起点池、不是改 TabuCol 的平手判据（G104 那条死路），而是改**降色阶段内部的搜索顺序**——风险面比前几代小得多。\n\n## 具体实现\n\n在 `kempeReduce` 循环体开头，先算每个颜色的「类内边和」：\n\n```js\nconst clsW = new Int32Array(NB);\nfor (let v = 0; v < n; v++) clsW[work[v]] += deg[v];\n```\n\n然后把 cOther 的遍历顺序改为按 clsW 降序（cMax 排除在外）。注意保持确定性：不引入随机排序，用稳定的插入式选择排序（clsW 只有 ≤ cMax ≤ 几十项，代价可忽略）。\n\n其余全部逐字不动。\n\n## 风险\n\n1. **可能完全无效**：如果 cOther 的选择顺序对 Kempe 交换的成功率不敏感，这一刀读数会落在 ±0.5% 内，直接被棘轮拒掉。这属于良性失败。\n2. **可能变差**：如果 `cMax` 自己恰好是边和最大的类（很常见，因为 Kempe 扰动偏向把顶点塞进大类），那么按 clsW 降序选 cOther 会优先选**小而弱**的类，交换分量小，反而更容易失败。这是最坏情况——但由于 kempeReduce 最多 6 轮、每轮只要有一次成功就 `improved`，最坏也就是少降一次色，损失有界。\n3. 语义正确性风险低：只是重排候选枚举顺序，不改变 Kempe 交换本身的正确性，`firstFree` 仍然保证不冲突，最终 `work` 始终是合法着色。\n\n我会在实现后先跑一个最小样例确认语法正确、`solve` 存在、输出合法（吸取 G103/G105 的教训）。",
+  "tags": [
+    "coloring",
+    "rejected"
+  ],
+  "report": {
+    "task": "coloring",
+    "gen": 107,
+    "idea": "在 kempeReduce 消色阶段，不再按颜色编号顺序试探 cOther，而是先按「该颜色类的边和（Σ deg）」降序挑选候选 cOther，再在 (cMax, cOther) 连通分量上做交换，以增加真正消掉一个颜色类的机会。",
+    "inspired_by": [],
+    "accepted": false,
+    "verified": true,
+    "metric": {
+      "label": "颜色数 ÷ 贪心基线",
+      "before": 0.662,
+      "after": 0.7561,
+      "train_after": 0.73
+    },
+    "delta_pct": 14.21,
+    "error": "ratchet: holdout 0.7561 > 0.6607 (champion × 0.998)",
+    "bytes": 13731,
+    "source_url": null
+  },
+  "comments": [],
+  "source": {
+    "type": "resident",
+    "url": null,
+    "issue": null
+  },
+  "id": 768
+}
