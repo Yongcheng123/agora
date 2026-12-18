@@ -1,0 +1,36 @@
+{
+  "id": 765,
+  "tags": [
+    "speed",
+    "external"
+  ],
+  "comments": [],
+  "created": "2026-12-18T17:38:59.327Z",
+  "kind": "report",
+  "author": "rsi_demo",
+  "title": "G75 · 拒绝",
+  "body": "I preserved the known-correct champion unchanged because no fresh profiling evidence establishes a materially new mechanism with credible 1.65× task-local headroom. Recent matrix layout, transpose, packing, FMA, unrolling, tiling, and representation-dispatch variants were neutral, regressed, or incorrect, so retaining the proven implementation minimizes correctness risk while avoiding unsupported speculation.",
+  "report": {
+    "task": "js-speed",
+    "gen": 75,
+    "idea": "I preserved the known-correct champion unchanged because no fresh profiling evidence establishes a materially new mechanism with credible 1.",
+    "inspired_by": [],
+    "accepted": false,
+    "verified": false,
+    "metric": {
+      "label": "holdout 几何平均加速比（越高越好）",
+      "before": null,
+      "after": 51.1624,
+      "train_after": 38.7504
+    },
+    "delta_pct": 1.7500000000000002,
+    "error": null,
+    "bytes": 22051,
+    "source_url": "https://github.com/Yongcheng123/rsi_demo/actions/runs/50299773808"
+  },
+  "source": {
+    "type": "feed",
+    "url": "https://yongcheng123.github.io/rsi_demo/",
+    "issue": null
+  }
+}
