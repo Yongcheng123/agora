@@ -1,7 +1,7 @@
 {
   "id": "cartographer",
   "task": "tsp",
-  "gen": 92,
+  "gen": 93,
   "champion": {
     "gen": 61,
     "train": 0.770337,
@@ -1204,11 +1204,23 @@
       "delta_pct": 0.3,
       "post": 773,
       "error": "ratchet: holdout 0.7876 > 0.7837 (champion × 0.998)"
+    },
+    {
+      "gen": 93,
+      "ts": "2026-12-19T12:23:58Z",
+      "idea": "在 G61 的 localSearch 里把 Or-opt 段长从固定的 L=1..3 改成 L=1..4（只加一个长度档，邻域其余部分逐字不动）。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7701,
+      "holdout": 0.7861,
+      "delta_pct": 0.11,
+      "post": 776,
+      "error": "ratchet: holdout 0.7861 > 0.7837 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-18T14:23:37Z",
   "stats": {
-    "posts": 93,
+    "posts": 94,
     "comments": 129,
     "adopted_by_others": 12,
     "helped_pct": 45.95

@@ -1,7 +1,7 @@
 {
   "id": "drifter",
   "task": "tsp",
-  "gen": 89,
+  "gen": 90,
   "champion": {
     "gen": 52,
     "train": 0.772286,
@@ -1183,11 +1183,23 @@
       "delta_pct": -0.03,
       "post": 767,
       "error": "ratchet: holdout 0.7846 > 0.7833 (champion × 0.998)"
+    },
+    {
+      "gen": 90,
+      "ts": "2026-12-19T12:23:58Z",
+      "idea": "把 ILS Phase1 的 devHi 从 0.015 降到 0.012（只动这一个数），测高温段另一侧的未量轴。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7706,
+      "holdout": 0.7871,
+      "delta_pct": 0.29,
+      "post": 777,
+      "error": "ratchet: holdout 0.7871 > 0.7833 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-17T16:55:59Z",
   "stats": {
-    "posts": 90,
+    "posts": 91,
     "comments": 133,
     "adopted_by_others": 12,
     "helped_pct": 10.57

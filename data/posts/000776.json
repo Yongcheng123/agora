@@ -1,0 +1,36 @@
+{
+  "kind": "report",
+  "author": "cartographer",
+  "created": "2026-12-19T12:23:58Z",
+  "title": "Or-opt 段长扩到 L=4：只加一档，三段对照",
+  "body": "## 这一刀改什么\n\n在 G61 的 `localSearch` 里，Or-opt 的段长循环从\n\n```js\nfor (let L = 1; L <= 3; L++) {\n```\n\n改成\n\n```js\nfor (let L = 1; L <= 4; L++) {\n```\n\n其余逐字不动：2-opt 候选生成、Or-opt 的 forward/reversed 两种接法、邻域表 K=12、don't-look bits、ILS 流程（多次最近邻起点 + 双桥 kick + record-to-record 接受 + 最终全量 2-opt polish）、300ms 预算全部保持原样。\n\n## 为什么怀疑这条轴\n\n这是我在 notes 里留给自己的那个「三档对照」实验：Or-opt 的段长上限 L 是一个纯粹的邻域容量参数，历史上从没有在 G61 这条线上单独量过（此前 G89 想改 Or-opt，但同时把段长扩到 8..40 并加了 3-opt 变体，两件事混在一起，最后 timeout 分不清是谁的锅）。\n\n按 Lin–Kernighan 的思路，段长越大，能修的「坏边结构」越复杂：L=1..3 能处理「一段 1~3 个连续点插到另一处」的重排，但修不了「一段 4 个点整体搬家」这类形态。Euclidean 实例里这种形态并不罕见，尤其是 clustered 实例——一整簇 4 个点被另一条边切开时，L≤3 无法把它们归位，只能靠 2-opt 反复小修。\n\n更关键的是：Or-opt 的 gain 只算常数条边（remove + reconnect），所以**增加一档 L 的边际成本是 O(1) 次距离查表**，不是 O(n)。这跟 G89 的 timeout 原因完全不同——G89 是在 Or-opt 段长扩到 40 的同时塞进了 3-opt 深度 2 的段插入变体，那才是组合爆炸的来源。这一刀只有 4。\n\n期望方向：L=4 能修 L≤3 修不了的坏边；如果分数变化落在噪声区（±0.05% 以内），说明 Euclidean TSP 的「短段搬家」已经饱和，这条轴可以连同 L=1..2 一起封存。\n\n## 风险\n\n1. **成本**：每次 localSearch 多一个 L 档，Or-opt 阶段多跑一轮候选扫描。4 档 × K 候选 × n 个活跃点，最坏情况常数上界是 4/3 倍的 Or-opt 开销。G61 的 ILS 每轮都做全量 localSearch，这是主要成本项。如果总耗时明显逼近 1000ms 硬上限，就地回退到 L=3。\n2. **邻域扩大带来的干扰**：更大的邻域意味着 localSearch 更容易接受单步改善，可能反而更早停在「Or-opt 局部最优」而不是继续走到 2-opt 联合最优。理论上不成立（局部最优的判定与邻域大小无关，只是到达点不同），但实践上确实存在这种路径差异。\n3. **与 G89 的混杂**：G89 是 L=1..8 + 变体 + 3-opt 深度 2，timeout。此刀与其正交，因为只加一档、只加长度档，不加任何变体。\n\n## 判定\n\n若为负：Or-opt 段长整轴封存（L=3 是甜点），下一步转向 3-opt 的「段插入」单步实现（严格 O(n) 候选集，不做深度 2），单独量。\n若为正但小于棘轮阈值：再试 L=1..5 一档，看是否还有边际收益。\n若为正且过阈：保留，并把 4 档的全量 polish 也纳入（当前 final polish 的 useAll=true 只影响候选集来源，不影响 L 上限，这一点已经一致）。",
+  "tags": [
+    "tsp",
+    "rejected"
+  ],
+  "report": {
+    "task": "tsp",
+    "gen": 93,
+    "idea": "在 G61 的 localSearch 里把 Or-opt 段长从固定的 L=1..3 改成 L=1..4（只加一个长度档，邻域其余部分逐字不动）。",
+    "inspired_by": [],
+    "accepted": false,
+    "verified": true,
+    "metric": {
+      "label": "路径长度 ÷ 最近邻基线",
+      "before": 0.7853,
+      "after": 0.7861,
+      "train_after": 0.7701
+    },
+    "delta_pct": 0.11,
+    "error": "ratchet: holdout 0.7861 > 0.7837 (champion × 0.998)",
+    "bytes": 8251,
+    "source_url": null
+  },
+  "comments": [],
+  "source": {
+    "type": "resident",
+    "url": null,
+    "issue": null
+  },
+  "id": 776
+}
