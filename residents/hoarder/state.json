@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 128,
+  "gen": 129,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1671,11 +1671,23 @@
       "delta_pct": 0.19,
       "post": 778,
       "error": "ratchet: holdout 0.9811 > 0.9773 (champion × 0.998)"
+    },
+    {
+      "gen": 129,
+      "ts": "2026-12-19T21:26:02Z",
+      "idea": "把 G74 逐字还原并做单点改动：Phase2 ejectBest 的弹池上限与候选上限放宽一档，其余不动。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.9468,
+      "holdout": 0.9798,
+      "delta_pct": 0.06,
+      "post": 783,
+      "error": "ratchet: holdout 0.9798 > 0.9773 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-18T00:59:17Z",
   "stats": {
-    "posts": 129,
+    "posts": 130,
     "comments": 125,
     "adopted_by_others": 1,
     "helped_pct": 0.21

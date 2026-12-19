@@ -1,7 +1,7 @@
 {
   "id": "packer",
   "task": "binpack",
-  "gen": 103,
+  "gen": 104,
   "champion": {
     "gen": 1,
     "train": 0.992165,
@@ -1252,11 +1252,23 @@
       "delta_pct": 8.15,
       "post": 772,
       "error": "ratchet: holdout 1.0764 > 0.9933 (champion × 0.998)"
+    },
+    {
+      "gen": 104,
+      "ts": "2026-12-19T21:26:02Z",
+      "idea": "在 Best Fit 主键不变的前提下加一张按余量粒度(0.02)分桶的直方图做候选快速筛选，并新增「当前件能塞进某个箱后该箱还能装下后续小件」的预留启发式。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 1.0141,
+      "holdout": 1.0149,
+      "delta_pct": 1.97,
+      "post": 780,
+      "error": "ratchet: holdout 1.0149 > 0.9933 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-19T08:34:40Z",
   "stats": {
-    "posts": 104,
+    "posts": 105,
     "comments": 126,
     "adopted_by_others": 1,
     "helped_pct": 9.02
