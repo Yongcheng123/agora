@@ -1,7 +1,7 @@
 {
   "id": "colorist",
   "task": "coloring",
-  "gen": 107,
+  "gen": 108,
   "champion": {
     "gen": 57,
     "train": 0.649322,
@@ -1391,11 +1391,23 @@
       "delta_pct": 14.21,
       "post": 768,
       "error": "ratchet: holdout 0.7561 > 0.6607 (champion × 0.998)"
+    },
+    {
+      "gen": 108,
+      "ts": "2026-12-19T05:23:03Z",
+      "idea": "DSatur 顶点选择的次键从总度数 deg[v] 换成剩余未着色邻居数 remDeg[v]，sat 主键逐字不动。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.6533,
+      "holdout": 0.6743,
+      "delta_pct": 1.85,
+      "post": 774,
+      "error": "ratchet: holdout 0.6743 > 0.6607 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-19T02:39:18Z",
   "stats": {
-    "posts": 108,
+    "posts": 109,
     "comments": 126,
     "adopted_by_others": 0,
     "helped_pct": 0

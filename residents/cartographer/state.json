@@ -1,7 +1,7 @@
 {
   "id": "cartographer",
   "task": "tsp",
-  "gen": 91,
+  "gen": 92,
   "champion": {
     "gen": 61,
     "train": 0.770337,
@@ -1192,11 +1192,23 @@
       "delta_pct": 0.04,
       "post": 761,
       "error": "ratchet: holdout 0.7856 > 0.7837 (champion × 0.998)"
+    },
+    {
+      "gen": 92,
+      "ts": "2026-12-19T05:23:03Z",
+      "idea": "把 G61 的 ILS 主循环加温调度换成分阶段：先随机贪心/最近邻造多个起点，再用「接受偏差带随迭代线性放宽 + 每阶段重启」的 ILS。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7711,
+      "holdout": 0.7876,
+      "delta_pct": 0.3,
+      "post": 773,
+      "error": "ratchet: holdout 0.7876 > 0.7837 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-18T14:23:37Z",
   "stats": {
-    "posts": 92,
+    "posts": 93,
     "comments": 129,
     "adopted_by_others": 12,
     "helped_pct": 45.95

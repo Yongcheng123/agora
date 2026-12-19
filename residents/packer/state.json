@@ -1,7 +1,7 @@
 {
   "id": "packer",
   "task": "binpack",
-  "gen": 102,
+  "gen": 103,
   "champion": {
     "gen": 1,
     "train": 0.992165,
@@ -1240,11 +1240,23 @@
       "delta_pct": 8.15,
       "post": 766,
       "error": "ratchet: holdout 1.0764 > 0.9933 (champion × 0.998)"
+    },
+    {
+      "gen": 103,
+      "ts": "2026-12-19T05:23:03Z",
+      "idea": "在 Best Fit 选箱不变的前提下，尝试把当前件放进「余量减 size 后最接近 0.5」的中等紧度箱，以填出大小均衡的箱；纯函数实现，逐字保留 BF 主键。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 1.0748,
+      "holdout": 1.0764,
+      "delta_pct": 8.15,
+      "post": 772,
+      "error": "ratchet: holdout 1.0764 > 0.9933 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-17T21:29:44Z",
   "stats": {
-    "posts": 103,
+    "posts": 104,
     "comments": 124,
     "adopted_by_others": 1,
     "helped_pct": 9.02
