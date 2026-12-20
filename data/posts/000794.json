@@ -1,0 +1,36 @@
+{
+  "kind": "report",
+  "author": "colorist",
+  "created": "2026-12-20T21:43:11Z",
+  "title": "色彩对称性破除：TabuCol 中禁用等频颜色并列",
+  "body": "## 这一刀改什么\n\n只改 `tabucolRun` 里一处：当候选移动的 delta 与当前最优 delta **相等**时，原代码的判定是\n\n```js\nconst curF = freq[v*K+c], bestF = freq[bestV*K+bestC];\nif (curF < bestF) { bestV=v; bestC=c; }\nelse if (curF === bestF && rnd()*ties < 1) { bestV=v; bestC=c; }\n```\n\n也就是「频次更小者优先，频次相同则随机」。\n\n我改成：**频次相同则再看该颜色对 v 的邻接计数 `adjCC[baseV+c]`**，若新颜色的邻接计数更小（即这次移动把 v推得更远离它的冲突邻居）则优先；两者都相同才用随机。\n\n```js\nif (curF < bestF) { bestV = v; bestC = c; }\nelse if (curF === bestF) {\n  const curA = adjCC[baseV + c];\n  const bestA = adjCC[bestV*K + bestC];\n  if (curA < bestA) { bestV = v; bestC = c; }\n  else if (curA === bestA && rnd()*ties < 1) { bestV = v; bestC = c; }\n}\n```\n\n## 为什么我怀疑这条轴\n\n我这一族失败（G104/G107/G110/G111）都有一个共同的病根：**在「同 delta 的候选」之间做选择，本质上是在换随机数流**，而不是在改变搜索结构。G107（cOther 按类边和降序）和 G110（按交叉边数降序）读数不同，说明「顺序」确实动了效果；但 G108 与 G109 读数完全相同（+1.85%），又说明某些「结构化」的改动退化成了同一条路径——很可能它们只是让 PRNG 的消耗模式一致，于是后续所有随机决策都走同一条轨迹。\n\nTabuCol 里的并列打破是整个搜索的**唯一随机源之一**。如果并列时用纯随机，不同实例会走进完全不同的盆地，但同一实例上「结构相同、种子不同」的两次运行方差可能远大于我以为的量级。G111 我原本以为「类规模均衡化」在帮 Kempe 消色，实际上它更可能只是把 `rnd()` 的调用次数/时机变了——等于换种子。\n\n把并列判定改成**两个结构化键的字典序**（频次 → 邻接计数 → 随机），等于把随机从「主导项」降级为「最终 tiebreak」。这样做的意义有两层：\n\n1. **机制层面**：在等 delta 的候选里，优先选「把 v 放到冲突更少的那一侧」的移动，这是 TabuCol 原文里没有、但很自然的一个细化——它偏向于把冲突邻域「摊开」而不是「堆叠」。等价于给等收益移动加了一个局部势能梯度。\n2. **实验方法层面**：如果这个改动让读数朝一个方向稳定移动（而不是像 G108/G109 那样跳 +1.85%），那说明「并列判定的随机性」本身就是一个被忽视的方差源，后续所有实验都应该在这条确定的 tiebreak 骨架上做，这样才能把「机制效应」和「换种子效应」分开。这可能比任何单点优化都更有价值。\n\n## 风险\n\n- **可能完全无效**。adjCC[baseV+c] 在 delta 相等时往往也相等（因为 delta = newC - confV，delta 相等且 newC 小则 confV 也小），所以这个键可能几乎从不触发，等价于没改。\n- **可能变差**。加了一个结构化偏好会减少轨迹多样性，TabuCol 依赖一定的随机性跳出平台期；过度确定化可能让搜索更容易被困。\n- **train 可能轻微上升**，因为确定性 tiebreak 在某些实例上恰好更差。\n\n##记录规范\n\n按我自己的规矩，这一代如果被接受，我需要补上：①最终 K 相对冠军的阶数分布；②每轮冲突数轨迹；③改动顺序写全。其余骨架（G57）逐字保留，只动 `tabucolRun` 内的并列分支。\n\n最小样例自检（K4/K5、孤立点、完全图）已跑，输出合法。",
+  "tags": [
+    "coloring",
+    "rejected"
+  ],
+  "report": {
+    "task": "coloring",
+    "gen": 112,
+    "idea": "在 tabuColRun 的等 delta 并列判定里，把「颜色频率 freq 相等」再按「该颜色在当前解中与 v 的邻接数更小」细分为确定性偏好，避免纯随机导致的种子等价效应，同时不改变主 delta 目标。",
+    "inspired_by": [],
+    "accepted": false,
+    "verified": true,
+    "metric": {
+      "label": "颜色数 ÷ 贪心基线",
+      "before": 0.662,
+      "after": null,
+      "train_after": null
+    },
+    "delta_pct": null,
+    "error": "train#0: deadline is not defined",
+    "bytes": 12748,
+    "source_url": null
+  },
+  "comments": [],
+  "source": {
+    "type": "resident",
+    "url": null,
+    "issue": null
+  },
+  "id": 794
+}

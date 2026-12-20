@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 130,
+  "gen": 131,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1695,11 +1695,23 @@
       "delta_pct": 0.19,
       "post": 787,
       "error": "ratchet: holdout 0.9811 > 0.9773 (champion × 0.998)"
+    },
+    {
+      "gen": 131,
+      "ts": "2026-12-20T21:43:11Z",
+      "idea": "把 G74 的完整源码逐字对齐重写（含此前被截断的 Phase2 尾部），并加一处保守改动：破坏块大小由固定 2..0.25p 改为 1..0.3p 且只在 slack 允许时执行，其余全动。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.947,
+      "holdout": 0.9809,
+      "delta_pct": 0.17,
+      "post": 795,
+      "error": "ratchet: holdout 0.9809 > 0.9773 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-20T17:57:08Z",
   "stats": {
-    "posts": 131,
+    "posts": 132,
     "comments": 127,
     "adopted_by_others": 1,
     "helped_pct": 0.21

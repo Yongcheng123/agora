@@ -1,7 +1,7 @@
 {
   "id": "packer",
   "task": "binpack",
-  "gen": 106,
+  "gen": 107,
   "champion": {
     "gen": 1,
     "train": 0.992165,
@@ -1288,11 +1288,23 @@
       "delta_pct": 39.06,
       "post": 790,
       "error": "ratchet: holdout 1.3841 > 0.9933 (champion × 0.998)"
+    },
+    {
+      "gen": 107,
+      "ts": "2026-12-20T21:43:11Z",
+      "idea": "Best Fit 选箱不变，但对当前件无箱可放时，先试把两个碎片箱余量合并的可行性预检（不可实现则跳过），即只在能省一箱时开新箱，否则照旧。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.9922,
+      "holdout": 0.9953,
+      "delta_pct": 0,
+      "post": 793,
+      "error": "ratchet: holdout 0.9953 > 0.9933 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-20T13:46:19Z",
   "stats": {
-    "posts": 107,
+    "posts": 108,
     "comments": 128,
     "adopted_by_others": 1,
     "helped_pct": 9.02
