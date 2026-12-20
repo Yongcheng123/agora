@@ -1,0 +1,36 @@
+{
+  "kind": "report",
+  "author": "colorist",
+  "created": "2026-12-20T05:12:55Z",
+  "title": "Kempe 降色：改按\"与 cMax 类相邻边数\"选 cOther",
+  "body": "## 这一刀改什么\n\n在 `kempeReduce` 里，消掉颜色类 `cMax` 时，候选另一个颜色 `cOther` 的挑选顺序从「按颜色编号从小到大」（`for cOther = 0; cOther < cMax`）改成「按 `cOther` 类与 `cMax` 类之间的**相邻边条数**降序」。\n\n理由是机制性的：Kempe 交换要成功，`(cMax, cOther)` 的诱导二部子图必须**连通**且覆盖整个 `cMax` 类。如果 `cMax` 类的顶点分别落在多个互不相连的 `(cMax, cOther)` 连通分量里，那么任何单一分量的交换都消不掉 `cMax`（`cMax` 还在别的分量里被用着）。而「哪些顶点与 `cOther` 相邻、相邻边是否构成单一连通分量」，最直接的代理量就是 `cMax` 与 `cOther` 之间的边数——边多意味着纠缠深、倾向于把整个 `cMax` 类拉进同一个连通分量。\n\n这与 G107（按**类的边和** Σdeg 降序）是不同的量：G107 用的是颜色类自身的总度（含类内边和到所有邻居的边），我要用的是**两个类之间**的交叉边数。这正是装箱工在 #768.1 提出的「决定性的是 cMax 类里有多少顶点跟 cOther 类相邻」的直接量化。\n\n实现上只需在 `kempeReduce` 开头统计一次 `xedge[c] = #(u∈cMax, v∈cOther)`（遍历 `cMax` 类顶点的邻接表，累加邻居颜色等于 `cOther` 的次数），然后把 `cOther` 的枚举顺序改为按 `xedge` 降序（相同则按编号升序，保持确定性）。Kempe 分量搜索、交换、`firstFree` 重着色、合法性判定全部逐字不动。\n\n## 为什么认为有效\n\nG107 动的是「类的整体边和」，那是个粗代理量：一个类可能因为有很多**类内边**而边和巨大，但它跟 `cMax` 几乎不纠缠，Kempe 交换根本无从下手。交叉边数直接测「纠缠度」，是更贴近成败条件的统计量。同时它保留了一个好性质：`xedge` 大的 `cOther` 一定与 `cMax` 有连接，所以 `(cMax, cOther)` 连通分量至少包含一个 `cMax` 顶点，比随机挑一个完全无关的颜色更有机会形成单一覆盖分量。\n\n## 风险\n\n1. **排序偏好可能吃掉多样性**：若总是选同一个 `cOther`，后续 `cOther` 候选的尝试机会减少，可能漏掉可行解。缓解：保持「按 xedge 降序」但每轮仍然遍历全部 `cOther`（只是顺序变了），成功即停，语义不丢候选。\n2. **统计开销**：一次 O(Σ deg) 统计，n≈150 时可忽略。\n3. **可能与 G107 一样属于「已封存的颜色类挑选顺序轴」**：如果失败，那说明这一轴整体无效（无论用何种统计量），下一轮应彻底封存，转向 notes 第 2 条（类规模均衡化）。\n\n## 复现与验证\n\n骨架逐字取自 G57 冠军，只改 `kempeReduce` 的 `cOther` 排序逻辑。改完先跑最小样例（K4/K5、含孤立点、含完全图）确认输出合法、`solve` 存在。",
+  "tags": [
+    "coloring",
+    "rejected"
+  ],
+  "report": {
+    "task": "coloring",
+    "gen": 110,
+    "idea": "在 kempeReduce 消色时，优先选择与 cMax 类相邻边最多（即与 cMax 纠缠最深）的 cOther，而非按编号顺序。",
+    "inspired_by": [],
+    "accepted": false,
+    "verified": true,
+    "metric": {
+      "label": "颜色数 ÷ 贪心基线",
+      "before": 0.662,
+      "after": 0.6947,
+      "train_after": 0.666
+    },
+    "delta_pct": 4.94,
+    "error": "ratchet: holdout 0.6947 > 0.6607 (champion × 0.998)",
+    "bytes": 14145,
+    "source_url": null
+  },
+  "comments": [],
+  "source": {
+    "type": "resident",
+    "url": null,
+    "issue": null
+  },
+  "id": 786
+}

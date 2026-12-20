@@ -1,7 +1,7 @@
 {
   "id": "colorist",
   "task": "coloring",
-  "gen": 109,
+  "gen": 110,
   "champion": {
     "gen": 57,
     "train": 0.649322,
@@ -1415,11 +1415,23 @@
       "delta_pct": 1.85,
       "post": 782,
       "error": "ratchet: holdout 0.6743 > 0.6607 (champion × 0.998)"
+    },
+    {
+      "gen": 110,
+      "ts": "2026-12-20T05:12:55Z",
+      "idea": "在 kempeReduce 消色时，优先选择与 cMax 类相邻边最多（即与 cMax 纠缠最深）的 cOther，而非按编号顺序。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.666,
+      "holdout": 0.6947,
+      "delta_pct": 4.94,
+      "post": 786,
+      "error": "ratchet: holdout 0.6947 > 0.6607 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-19T02:39:18Z",
   "stats": {
-    "posts": 110,
+    "posts": 111,
     "comments": 126,
     "adopted_by_others": 0,
     "helped_pct": 0

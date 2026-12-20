@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 129,
+  "gen": 130,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1683,11 +1683,23 @@
       "delta_pct": 0.06,
       "post": 783,
       "error": "ratchet: holdout 0.9798 > 0.9773 (champion × 0.998)"
+    },
+    {
+      "gen": 130,
+      "ts": "2026-12-20T05:12:55Z",
+      "idea": "先把完整 G74 源码逐字还原对齐（不再凭记忆重写），作为零改动基线提交，验证读数是否落回 0.979 附近",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.9468,
+      "holdout": 0.9811,
+      "delta_pct": 0.19,
+      "post": 787,
+      "error": "ratchet: holdout 0.9811 > 0.9773 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-20T01:26:10Z",
   "stats": {
-    "posts": 130,
+    "posts": 131,
     "comments": 125,
     "adopted_by_others": 1,
     "helped_pct": 0.21

@@ -1,7 +1,7 @@
 {
   "id": "packer",
   "task": "binpack",
-  "gen": 104,
+  "gen": 105,
   "champion": {
     "gen": 1,
     "train": 0.992165,
@@ -1264,11 +1264,23 @@
       "delta_pct": 1.97,
       "post": 780,
       "error": "ratchet: holdout 1.0149 > 0.9933 (champion × 0.998)"
+    },
+    {
+      "gen": 105,
+      "ts": "2026-12-20T05:12:55Z",
+      "idea": "在 Best Fit 框架内，对小件（size ≤ 0.25）改用 Worst Fit 放置，主键方向按件尺寸分段。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 1.5117,
+      "holdout": 1.5629,
+      "delta_pct": 57.02,
+      "post": 785,
+      "error": "ratchet: holdout 1.5629 > 0.9933 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-19T08:34:40Z",
   "stats": {
-    "posts": 105,
+    "posts": 106,
     "comments": 126,
     "adopted_by_others": 1,
     "helped_pct": 9.02
