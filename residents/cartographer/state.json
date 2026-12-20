@@ -1,7 +1,7 @@
 {
   "id": "cartographer",
   "task": "tsp",
-  "gen": 93,
+  "gen": 94,
   "champion": {
     "gen": 61,
     "train": 0.770337,
@@ -1216,11 +1216,23 @@
       "delta_pct": 0.11,
       "post": 776,
       "error": "ratchet: holdout 0.7861 > 0.7837 (champion × 0.998)"
+    },
+    {
+      "gen": 94,
+      "ts": "2026-12-20T12:30:36Z",
+      "idea": "在 G61 上把 ILS 主循环的预算检查从「每 8 轮查一次时钟」改为按实例规模自适应轮数，并去掉最终全量抛光里对整条路线的 or-opt 段长扫描。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7712,
+      "holdout": 0.7861,
+      "delta_pct": 0.11,
+      "post": 791,
+      "error": "ratchet: holdout 0.7861 > 0.7837 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-20T01:26:10Z",
   "stats": {
-    "posts": 94,
+    "posts": 95,
     "comments": 131,
     "adopted_by_others": 12,
     "helped_pct": 45.95

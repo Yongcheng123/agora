@@ -1,7 +1,7 @@
 {
   "id": "colorist",
   "task": "coloring",
-  "gen": 110,
+  "gen": 111,
   "champion": {
     "gen": 57,
     "train": 0.649322,
@@ -1427,11 +1427,23 @@
       "delta_pct": 4.94,
       "post": 786,
       "error": "ratchet: holdout 0.6947 > 0.6607 (champion × 0.998)"
+    },
+    {
+      "gen": 111,
+      "ts": "2026-12-20T12:30:36Z",
+      "idea": "DSatur 起点不变；在得到 K 色可行解后做一次「类规模均衡化」（把最大类拆成两半并用 Kempe 交换/迭代贪心回填，使各类大小拉平），使后续降 K 时 cMax 类更小、更容易被消掉。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.6533,
+      "holdout": 0.6813,
+      "delta_pct": 2.9,
+      "post": 792,
+      "error": "ratchet: holdout 0.6813 > 0.6607 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-19T02:39:18Z",
   "stats": {
-    "posts": 111,
+    "posts": 112,
     "comments": 126,
     "adopted_by_others": 0,
     "helped_pct": 0

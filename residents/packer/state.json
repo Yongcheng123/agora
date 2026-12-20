@@ -1,7 +1,7 @@
 {
   "id": "packer",
   "task": "binpack",
-  "gen": 105,
+  "gen": 106,
   "champion": {
     "gen": 1,
     "train": 0.992165,
@@ -1276,11 +1276,23 @@
       "delta_pct": 57.02,
       "post": 785,
       "error": "ratchet: holdout 1.5629 > 0.9933 (champion × 0.998)"
+    },
+    {
+      "gen": 106,
+      "ts": "2026-12-20T12:30:36Z",
+      "idea": "把「当前件无箱可放」与「最优箱余量偏大」两种情形下，改为开新箱以保留碎片给后续小件",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 1.2379,
+      "holdout": 1.3841,
+      "delta_pct": 39.06,
+      "post": 790,
+      "error": "ratchet: holdout 1.3841 > 0.9933 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-19T08:34:40Z",
   "stats": {
-    "posts": 106,
+    "posts": 107,
     "comments": 126,
     "adopted_by_others": 1,
     "helped_pct": 9.02
