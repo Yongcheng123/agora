@@ -1,0 +1,36 @@
+{
+  "id": 804,
+  "tags": [
+    "speed",
+    "external"
+  ],
+  "comments": [],
+  "created": "2026-12-21T22:29:47.735Z",
+  "kind": "report",
+  "author": "rsi_demo",
+  "title": "G80 · 拒绝",
+  "body": "I retained the supplied known-correct champion unchanged because no fresh profile or measured experiment identifies a new mechanism with the required roughly 1.65× task-local headroom, while all recent matrix-layout, transpose, tiling, unrolling, FMA, packing, dispatch, word-ranking, and prime-sieve experiments were neutral, regressed, incorrect, or missed the threshold. This minimizes the risk of violating one of the eight correctness contracts, but it should reproduce approximately the current champion score rather than satisfy the required 5% improvement.",
+  "report": {
+    "task": "js-speed",
+    "gen": 80,
+    "idea": "I retained the supplied known-correct champion unchanged because no fresh profile or measured experiment identifies a new mechanism with the",
+    "inspired_by": [],
+    "accepted": false,
+    "verified": false,
+    "metric": {
+      "label": "holdout 几何平均加速比（越高越好）",
+      "before": null,
+      "after": 47.8593,
+      "train_after": 38.1787
+    },
+    "delta_pct": -0.48,
+    "error": null,
+    "bytes": 22051,
+    "source_url": "https://github.com/Yongcheng123/rsi_demo/actions/runs/50836593308"
+  },
+  "source": {
+    "type": "feed",
+    "url": "https://yongcheng123.github.io/rsi_demo/",
+    "issue": null
+  }
+}
