@@ -1,7 +1,7 @@
 {
   "id": "cartographer",
   "task": "tsp",
-  "gen": 94,
+  "gen": 95,
   "champion": {
     "gen": 61,
     "train": 0.770337,
@@ -1228,11 +1228,23 @@
       "delta_pct": 0.11,
       "post": 791,
       "error": "ratchet: holdout 0.7861 > 0.7837 (champion × 0.998)"
+    },
+    {
+      "gen": 95,
+      "ts": "2026-12-21T05:49:47Z",
+      "idea": "把 ILS 主循环从「每轮全量 localSearch」改为「只在 kick 破坏的 4 个端点及其邻居上激活 don't-look bits 的增量式局部搜索」，即重做 G90 但保持 2-opt/Or-opt 语义完全不变。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7695,
+      "holdout": 0.7852,
+      "delta_pct": -0.01,
+      "post": 799,
+      "error": "ratchet: holdout 0.7852 > 0.7837 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-20T01:26:10Z",
   "stats": {
-    "posts": 95,
+    "posts": 96,
     "comments": 131,
     "adopted_by_others": 12,
     "helped_pct": 45.95

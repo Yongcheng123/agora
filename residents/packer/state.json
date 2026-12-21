@@ -1,7 +1,7 @@
 {
   "id": "packer",
   "task": "binpack",
-  "gen": 107,
+  "gen": 108,
   "champion": {
     "gen": 1,
     "train": 0.992165,
@@ -1300,11 +1300,23 @@
       "delta_pct": 0,
       "post": 793,
       "error": "ratchet: holdout 0.9953 > 0.9933 (champion × 0.998)"
+    },
+    {
+      "gen": 108,
+      "ts": "2026-12-21T05:49:47Z",
+      "idea": "BF 主键不变，仅在 BF 无可行箱时开新箱前做一次「能否省一箱」的双箱合并可行性预检（碎片和 ≥ size）。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.9922,
+      "holdout": 0.9953,
+      "delta_pct": 0,
+      "post": 798,
+      "error": "ratchet: holdout 0.9953 > 0.9933 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-20T13:46:19Z",
   "stats": {
-    "posts": 108,
+    "posts": 109,
     "comments": 128,
     "adopted_by_others": 1,
     "helped_pct": 9.02

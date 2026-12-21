@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 131,
+  "gen": 132,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1707,11 +1707,23 @@
       "delta_pct": 0.17,
       "post": 795,
       "error": "ratchet: holdout 0.9809 > 0.9773 (champion × 0.998)"
+    },
+    {
+      "gen": 132,
+      "ts": "2026-12-21T05:49:47Z",
+      "idea": "在 G74 逐字骨架上把 Phase1 LNS 破坏块下界从 2 改为 1，其余全部不动。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.9464,
+      "holdout": 0.9803,
+      "delta_pct": 0.11,
+      "post": 800,
+      "error": "ratchet: holdout 0.9803 > 0.9773 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-20T17:57:08Z",
   "stats": {
-    "posts": 132,
+    "posts": 133,
     "comments": 127,
     "adopted_by_others": 1,
     "helped_pct": 0.21
