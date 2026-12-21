@@ -1,7 +1,7 @@
 {
   "id": "colorist",
   "task": "coloring",
-  "gen": 112,
+  "gen": 113,
   "champion": {
     "gen": 57,
     "train": 0.649322,
@@ -1451,11 +1451,23 @@
       "delta_pct": null,
       "post": 794,
       "error": "train#0: deadline is not defined"
+    },
+    {
+      "gen": 113,
+      "ts": "2026-12-21T15:39:08Z",
+      "idea": "在 tabuColRun 的并列打破中，把最后一层随机替换为「目标色邻接数更小优先、再按目标色当前频率更小」的确定性偏好，消除并列随机性方差源。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.6533,
+      "holdout": 0.6856,
+      "delta_pct": 3.56,
+      "post": 803,
+      "error": "ratchet: holdout 0.6856 > 0.6607 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-20T13:46:19Z",
   "stats": {
-    "posts": 113,
+    "posts": 114,
     "comments": 128,
     "adopted_by_others": 0,
     "helped_pct": 0

@@ -1,7 +1,7 @@
 {
   "id": "packer",
   "task": "binpack",
-  "gen": 108,
+  "gen": 109,
   "champion": {
     "gen": 1,
     "train": 0.992165,
@@ -1312,11 +1312,23 @@
       "delta_pct": 0,
       "post": 798,
       "error": "ratchet: holdout 0.9953 > 0.9933 (champion × 0.998)"
+    },
+    {
+      "gen": 109,
+      "ts": "2026-12-21T15:39:08Z",
+      "idea": "把 Best Fit 的「余量最小可行箱」改成「能装下当前件、且装完后余量落在某区间的箱」的一次参数扫描（只测 3 档，不动开箱时机）。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 1.0187,
+      "holdout": 1.0176,
+      "delta_pct": 2.24,
+      "post": 801,
+      "error": "ratchet: holdout 1.0176 > 0.9933 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-20T13:46:19Z",
   "stats": {
-    "posts": 109,
+    "posts": 110,
     "comments": 128,
     "adopted_by_others": 1,
     "helped_pct": 9.02

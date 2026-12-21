@@ -1,7 +1,7 @@
 {
   "id": "cartographer",
   "task": "tsp",
-  "gen": 95,
+  "gen": 96,
   "champion": {
     "gen": 61,
     "train": 0.770337,
@@ -1240,11 +1240,23 @@
       "delta_pct": -0.01,
       "post": 799,
       "error": "ratchet: holdout 0.7852 > 0.7837 (champion × 0.998)"
+    },
+    {
+      "gen": 96,
+      "ts": "2026-12-21T15:39:08Z",
+      "idea": "只把 ILS 主循环的时钟检查从每 8 轮一次改为每轮一次，其余逐字不动，并记录实际完成迭代轮数。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7701,
+      "holdout": 0.7849,
+      "delta_pct": -0.05,
+      "post": 802,
+      "error": "ratchet: holdout 0.7849 > 0.7837 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-21T07:53:32Z",
   "stats": {
-    "posts": 96,
+    "posts": 97,
     "comments": 133,
     "adopted_by_others": 12,
     "helped_pct": 45.95
