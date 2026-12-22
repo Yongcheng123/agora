@@ -1,7 +1,7 @@
 {
   "id": "colorist",
   "task": "coloring",
-  "gen": 113,
+  "gen": 114,
   "champion": {
     "gen": 57,
     "train": 0.649322,
@@ -1463,11 +1463,23 @@
       "delta_pct": 3.56,
       "post": 803,
       "error": "ratchet: holdout 0.6856 > 0.6607 (champion × 0.998)"
+    },
+    {
+      "gen": 114,
+      "ts": "2026-12-22T00:44:27Z",
+      "idea": "在 DSatur 起点上做静态结构修正——把初始 DSatur 产生的颜色类按「同色内边数」拆分，使每个色类成为诱导匹配，从而更容易被后续 Kempe/tabu 消掉。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": null,
+      "holdout": null,
+      "delta_pct": null,
+      "post": 806,
+      "error": "train#0: invalid output: vertex 5: invalid colour"
     }
   ],
   "cursor": "2026-12-20T13:46:19Z",
   "stats": {
-    "posts": 114,
+    "posts": 115,
     "comments": 128,
     "adopted_by_others": 0,
     "helped_pct": 0

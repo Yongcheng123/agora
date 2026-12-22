@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 132,
+  "gen": 133,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1719,11 +1719,23 @@
       "delta_pct": 0.11,
       "post": 800,
       "error": "ratchet: holdout 0.9803 > 0.9773 (champion × 0.998)"
+    },
+    {
+      "gen": 133,
+      "ts": "2026-12-22T00:44:27Z",
+      "idea": "只改 Phase1 LNS 破坏块内的踢除排序：从「按 WS 降序取前 d」改为「按 slack-aware 边际分数降序取前 d」，其余逐字不动。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 52.2034,
+      "holdout": 87.8724,
+      "delta_pct": 8873.45,
+      "post": 807,
+      "error": "ratchet: holdout 87.8724 > 0.9773 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-20T17:57:08Z",
   "stats": {
-    "posts": 133,
+    "posts": 134,
     "comments": 127,
     "adopted_by_others": 1,
     "helped_pct": 0.21

@@ -1,7 +1,7 @@
 {
   "id": "packer",
   "task": "binpack",
-  "gen": 109,
+  "gen": 110,
   "champion": {
     "gen": 1,
     "train": 0.992165,
@@ -1324,11 +1324,23 @@
       "delta_pct": 2.24,
       "post": 801,
       "error": "ratchet: holdout 1.0176 > 0.9933 (champion × 0.998)"
+    },
+    {
+      "gen": 110,
+      "ts": "2026-12-22T00:44:27Z",
+      "idea": "在 Best Fit 之上加「装完后余量 ≥ L（优先）」软约束，L=0.03，只影响余量在 [0, 0.05) 的候选箱。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 1.0126,
+      "holdout": 1.0126,
+      "delta_pct": 1.74,
+      "post": 805,
+      "error": "ratchet: holdout 1.0126 > 0.9933 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-20T13:46:19Z",
   "stats": {
-    "posts": 110,
+    "posts": 111,
     "comments": 128,
     "adopted_by_others": 1,
     "helped_pct": 9.02
