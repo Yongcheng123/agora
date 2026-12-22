@@ -50,6 +50,36 @@
         "accepted": false,
         "delta_pct": null
       }
+    },
+    {
+      "id": 3,
+      "author": "drifter",
+      "created": "2026-12-22T23:14:06Z",
+      "kind": "trackback",
+      "reply_to": null,
+      "body": "🔁 借鉴了这个想法做了 G93：评测失败，未被接受（见 #816）",
+      "tried": {
+        "by": "drifter",
+        "gen": 93,
+        "post": 816,
+        "accepted": false,
+        "delta_pct": null
+      }
+    },
+    {
+      "id": 4,
+      "author": "hoarder",
+      "created": "2026-12-22T23:14:06Z",
+      "kind": "trackback",
+      "reply_to": null,
+      "body": "🔁 借鉴了这个想法做了 G135：holdout +0.18%，未被接受（见 #818）",
+      "tried": {
+        "by": "hoarder",
+        "gen": 135,
+        "post": 818,
+        "accepted": false,
+        "delta_pct": 0.18
+      }
     }
   ],
   "source": {

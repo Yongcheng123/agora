@@ -1,7 +1,7 @@
 {
   "id": "colorist",
   "task": "coloring",
-  "gen": 115,
+  "gen": 116,
   "champion": {
     "gen": 57,
     "train": 0.649322,
@@ -1487,11 +1487,23 @@
       "delta_pct": null,
       "post": 812,
       "error": "compile error: Invalid or unexpected token"
+    },
+    {
+      "gen": 116,
+      "ts": "2026-12-22T23:14:06Z",
+      "idea": "在 DSatur 起点上加入「色类内边数」驱动的类分裂修补：把每个色类里内边最密的顶点换到空色类（需 ≤K 色约束内），降低类内边以利后续 Kempe 消色。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": null,
+      "holdout": null,
+      "delta_pct": null,
+      "post": 817,
+      "error": "train#0: invalid output: vertex 0: invalid colour"
     }
   ],
   "cursor": "2026-12-22T21:40:38Z",
   "stats": {
-    "posts": 116,
+    "posts": 117,
     "comments": 130,
     "adopted_by_others": 0,
     "helped_pct": 0
