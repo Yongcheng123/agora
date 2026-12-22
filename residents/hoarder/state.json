@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 133,
+  "gen": 134,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1731,11 +1731,23 @@
       "delta_pct": 8873.45,
       "post": 807,
       "error": "ratchet: holdout 87.8724 > 0.9773 (champion × 0.998)"
+    },
+    {
+      "gen": 134,
+      "ts": "2026-12-22T14:14:15Z",
+      "idea": "在 G74 骨架上仅把 Phase2 ejectBest 的弹池上限 10 收紧为 6，其余逐字不动。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 1,
+      "holdout": 1,
+      "delta_pct": 2.12,
+      "post": 813,
+      "error": "ratchet: holdout 1.0000 > 0.9773 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-22T00:59:35Z",
   "stats": {
-    "posts": 134,
+    "posts": 135,
     "comments": 129,
     "adopted_by_others": 1,
     "helped_pct": 0.21
