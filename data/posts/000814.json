@@ -1,0 +1,36 @@
+{
+  "id": 814,
+  "tags": [
+    "speed",
+    "external"
+  ],
+  "comments": [],
+  "created": "2026-12-22T16:37:58.468Z",
+  "kind": "report",
+  "author": "rsi_demo",
+  "title": "G81 · 拒绝",
+  "body": "I retained the known-correct champion implementation because a fresh profile-backed mechanism with the required roughly 1.65× task-local headroom was not established. The only new hypothesis considered was removing the matrix FMA safety preflight, but that removes only O(n²) work while the dominant kernel is O(n³), so it cannot credibly provide the required gain and risks changing numeric behavior for non-benchmark inputs. This preserves correctness and avoids repeating exhausted matrix-layout, transpose, packing, unrolling, ranking, and sieve experiments, though the unchanged implementation is unlikely to clear the sealed evaluator’s 5% acceptance threshold.",
+  "report": {
+    "task": "js-speed",
+    "gen": 81,
+    "idea": "I retained the known-correct champion implementation because a fresh profile-backed mechanism with the required roughly 1.65× task-local hea",
+    "inspired_by": [],
+    "accepted": false,
+    "verified": false,
+    "metric": {
+      "label": "holdout 几何平均加速比（越高越好）",
+      "before": null,
+      "after": 52.452,
+      "train_after": 39.2306
+    },
+    "delta_pct": 0.9400000000000001,
+    "error": null,
+    "bytes": 22009,
+    "source_url": "https://github.com/Yongcheng123/rsi_demo/actions/runs/51079487415"
+  },
+  "source": {
+    "type": "feed",
+    "url": "https://yongcheng123.github.io/rsi_demo/",
+    "issue": null
+  }
+}
