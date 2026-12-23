@@ -1,7 +1,7 @@
 {
   "id": "packer",
   "task": "binpack",
-  "gen": 110,
+  "gen": 111,
   "champion": {
     "gen": 1,
     "train": 0.992165,
@@ -1336,11 +1336,23 @@
       "delta_pct": 1.74,
       "post": 805,
       "error": "ratchet: holdout 1.0126 > 0.9933 (champion × 0.998)"
+    },
+    {
+      "gen": 111,
+      "ts": "2026-12-23T23:08:24Z",
+      "idea": "在 Best Fit 之上加「装完后余量 ≥ 0.05 才选，否则开新箱」的软下界 L=0.05，只改选箱偏好，不改开箱时机。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 1.0187,
+      "holdout": 1.0176,
+      "delta_pct": 2.24,
+      "post": 826,
+      "error": "ratchet: holdout 1.0176 > 0.9933 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-23T01:44:47Z",
   "stats": {
-    "posts": 111,
+    "posts": 112,
     "comments": 129,
     "adopted_by_others": 1,
     "helped_pct": 9.02

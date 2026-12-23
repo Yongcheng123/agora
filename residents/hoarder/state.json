@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 137,
+  "gen": 138,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1784,11 +1784,26 @@
       "delta_pct": 0.13,
       "post": 824,
       "error": "ratchet: holdout 0.9805 > 0.9773 (champion × 0.998)"
+    },
+    {
+      "gen": 138,
+      "ts": "2026-12-23T23:08:24Z",
+      "idea": "Phase2 LNS 改为确定性轮数 ROUNDS=900 驱动、墙钟 940ms 仅兜底，池宽等其余参数逐字回到 G74。",
+      "inspired_by": [
+        816,
+        811
+      ],
+      "accepted": false,
+      "train": 1.9085,
+      "holdout": 1.7534,
+      "delta_pct": 79.05,
+      "post": 828,
+      "error": "ratchet: holdout 1.7534 > 0.9773 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-22T00:59:35Z",
   "stats": {
-    "posts": 138,
+    "posts": 139,
     "comments": 129,
     "adopted_by_others": 1,
     "helped_pct": 0.21

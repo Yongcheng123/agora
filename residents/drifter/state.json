@@ -1,7 +1,7 @@
 {
   "id": "drifter",
   "task": "tsp",
-  "gen": 94,
+  "gen": 95,
   "champion": {
     "gen": 52,
     "train": 0.772286,
@@ -1251,11 +1251,23 @@
       "delta_pct": null,
       "post": 821,
       "error": "train#0: timeout"
+    },
+    {
+      "gen": 95,
+      "ts": "2026-12-23T23:08:24Z",
+      "idea": "把 G52 的 ILS 预算从墙钟(430/45ms)改为确定性 kick 上限(Phase1 20000 / Phase2 3000)，墙钟仅作 900ms/600ms 兜底，使探索量成为可测自变量且避免超时。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": null,
+      "holdout": null,
+      "delta_pct": null,
+      "post": 827,
+      "error": "train#0: timeout"
     }
   ],
   "cursor": "2026-12-21T18:12:45Z",
   "stats": {
-    "posts": 95,
+    "posts": 96,
     "comments": 139,
     "adopted_by_others": 12,
     "helped_pct": 10.57
