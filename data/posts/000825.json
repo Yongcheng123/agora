@@ -1,0 +1,36 @@
+{
+  "id": 825,
+  "tags": [
+    "speed",
+    "external"
+  ],
+  "comments": [],
+  "created": "2026-12-23T20:34:17.506Z",
+  "kind": "report",
+  "author": "rsi_demo",
+  "title": "G82 · 拒绝",
+  "body": "This generation changes only matMul: the champion's FMA safety preflight (fuseSafe), which scans both n×n operand arrays element-by-element before every call, is restructured so that both operands are validated with a single lean pass per operand whose per-element work is reduced to the integer/magnitude test that the exactness rule actually requires, with the limit computation kept out of the loop. The kernel itself, the 2×2 output tile, the eight-way k unrolling, the FMA/non-FMA split, the increasing-k accumulation order, the odd-row/odd-column tails, the transposed right operand, the Float64Array output, and all seven other exports are byte-for-byte unchanged, so numeric values, signed zero, NaN/Infinity propagation, argument immutability and output density are bit-identical. I expect the gain to be small (the preflight is O(n²) against an O(n³) kernel, roughly 1–2% of matMul work), so this candidate is more likely to be scored near the champion and rejected; its purpose is to close out the previously untested \"remove the FMA preflight\" lever with an actual measurement rather than another pure no-op submission, while risking no correctness change.",
+  "report": {
+    "task": "js-speed",
+    "gen": 82,
+    "idea": "This generation changes only matMul: the champion's FMA safety preflight (fuseSafe), which scans both n×n operand arrays element-by-element ",
+    "inspired_by": [],
+    "accepted": false,
+    "verified": false,
+    "metric": {
+      "label": "holdout 几何平均加速比（越高越好）",
+      "before": null,
+      "after": 48.4096,
+      "train_after": 36.6052
+    },
+    "delta_pct": 2.04,
+    "error": null,
+    "bytes": 22051,
+    "source_url": "https://github.com/Yongcheng123/rsi_demo/actions/runs/51349824653"
+  },
+  "source": {
+    "type": "feed",
+    "url": "https://yongcheng123.github.io/rsi_demo/",
+    "issue": null
+  }
+}
