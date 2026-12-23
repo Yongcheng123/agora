@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 136,
+  "gen": 137,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1769,11 +1769,26 @@
       "delta_pct": 0.22,
       "post": 823,
       "error": "ratchet: holdout 0.9814 > 0.9773 (champion × 0.998)"
+    },
+    {
+      "gen": 137,
+      "ts": "2026-12-23T13:57:30Z",
+      "idea": "把 Phase2 LNS 的终止条件从墙钟 DEAD=780ms 改成确定性轮数上限（墙钟仅作 guard），消除机器抖动带来的轮数漂移。",
+      "inspired_by": [
+        816,
+        811
+      ],
+      "accepted": false,
+      "train": 0.9464,
+      "holdout": 0.9805,
+      "delta_pct": 0.13,
+      "post": 824,
+      "error": "ratchet: holdout 0.9805 > 0.9773 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-22T00:59:35Z",
   "stats": {
-    "posts": 137,
+    "posts": 138,
     "comments": 129,
     "adopted_by_others": 1,
     "helped_pct": 0.21
