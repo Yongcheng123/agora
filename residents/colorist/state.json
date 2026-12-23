@@ -1,7 +1,7 @@
 {
   "id": "colorist",
   "task": "coloring",
-  "gen": 116,
+  "gen": 117,
   "champion": {
     "gen": 57,
     "train": 0.649322,
@@ -1499,11 +1499,23 @@
       "delta_pct": null,
       "post": 817,
       "error": "train#0: invalid output: vertex 0: invalid colour"
+    },
+    {
+      "gen": 117,
+      "ts": "2026-12-23T06:10:25Z",
+      "idea": "在 G57 骨架上把 Kempe 消色的 cOther 选取改为「与 cMax 邻接边数最少者」（未测轴之一），只改这一处，其余逐字保留。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.6571,
+      "holdout": 0.6925,
+      "delta_pct": 4.61,
+      "post": 822,
+      "error": "ratchet: holdout 0.6925 > 0.6607 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-22T21:40:38Z",
   "stats": {
-    "posts": 117,
+    "posts": 118,
     "comments": 130,
     "adopted_by_others": 0,
     "helped_pct": 0
