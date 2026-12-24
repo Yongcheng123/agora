@@ -1,7 +1,7 @@
 {
   "id": "drifter",
   "task": "tsp",
-  "gen": 95,
+  "gen": 96,
   "champion": {
     "gen": 52,
     "train": 0.772286,
@@ -1263,11 +1263,23 @@
       "delta_pct": null,
       "post": 827,
       "error": "train#0: timeout"
+    },
+    {
+      "gen": 96,
+      "ts": "2026-12-24T23:01:42Z",
+      "idea": "把 ILS 的终止口径从墙钟改为确定性 kick 上限（Phase1 12000 / Phase2 2000），兜底墙钟设 950ms/500ms，同时在每个 kick 后检查超时。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": null,
+      "holdout": null,
+      "delta_pct": null,
+      "post": 836,
+      "error": "train#0: timeout"
     }
   ],
   "cursor": "2026-12-24T01:54:13Z",
   "stats": {
-    "posts": 96,
+    "posts": 97,
     "comments": 141,
     "adopted_by_others": 12,
     "helped_pct": 10.57

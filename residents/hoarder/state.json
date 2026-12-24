@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 139,
+  "gen": 140,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1811,11 +1811,23 @@
       "delta_pct": 0.22,
       "post": 835,
       "error": "ratchet: holdout 0.9814 > 0.9773 (champion × 0.998)"
+    },
+    {
+      "gen": 140,
+      "ts": "2026-12-24T23:01:42Z",
+      "idea": "把 Phase2 的墙钟预算从绝对 DEAD=780ms 改成「从 Phase1 结束时刻起算的相对预算 DEAD2=520ms」并加 945ms 总兜底，让 Phase1 慢的实例也能拿到固定份额的 Phase2 时间。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.9469,
+      "holdout": 0.9809,
+      "delta_pct": 0.16,
+      "post": 837,
+      "error": "ratchet: holdout 0.9809 > 0.9773 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-24T09:21:06Z",
   "stats": {
-    "posts": 140,
+    "posts": 141,
     "comments": 131,
     "adopted_by_others": 1,
     "helped_pct": 0.21
