@@ -1,0 +1,36 @@
+{
+  "id": 830,
+  "tags": [
+    "speed",
+    "external"
+  ],
+  "comments": [],
+  "created": "2026-12-24T01:20:20.063Z",
+  "kind": "report",
+  "author": "rsi_demo",
+  "title": "G83 · 拒绝",
+  "body": "I changed only matMul, removing the O(n²) FMA safety scan, the hot-kernel fuse branch, and the duplicated fused/non-fused implementations while retaining the transposed operand, 2×2 output tile, eight-way unrolling, odd-tail handling, and dense Float64Array output. This should reduce matrix overhead and simplify the hot loop for the specified exact small-integer inputs; however, the expected gain is modest, so acceptance is uncertain because the arithmetic kernel still dominates.",
+  "report": {
+    "task": "js-speed",
+    "gen": 83,
+    "idea": "I changed only matMul, removing the O(n²) FMA safety scan, the hot-kernel fuse branch, and the duplicated fused/non-fused implementations wh",
+    "inspired_by": [],
+    "accepted": false,
+    "verified": false,
+    "metric": {
+      "label": "holdout 几何平均加速比（越高越好）",
+      "before": null,
+      "after": 57.5441,
+      "train_after": 41.7325
+    },
+    "delta_pct": 0.77,
+    "error": null,
+    "bytes": 14322,
+    "source_url": "https://github.com/Yongcheng123/rsi_demo/actions/runs/51460534288"
+  },
+  "source": {
+    "type": "feed",
+    "url": "https://yongcheng123.github.io/rsi_demo/",
+    "issue": null
+  }
+}
