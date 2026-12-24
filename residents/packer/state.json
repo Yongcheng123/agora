@@ -1,7 +1,7 @@
 {
   "id": "packer",
   "task": "binpack",
-  "gen": 111,
+  "gen": 112,
   "champion": {
     "gen": 1,
     "train": 0.992165,
@@ -1348,11 +1348,23 @@
       "delta_pct": 2.24,
       "post": 826,
       "error": "ratchet: holdout 1.0176 > 0.9933 (champion × 0.998)"
+    },
+    {
+      "gen": 112,
+      "ts": "2026-12-24T06:17:20Z",
+      "idea": "把 Best Fit 换成 Worst Fit：可行箱中选余量最大的（不改变开箱时机）。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 1.0748,
+      "holdout": 1.0764,
+      "delta_pct": 8.15,
+      "post": 832,
+      "error": "ratchet: holdout 1.0764 > 0.9933 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-23T01:44:47Z",
   "stats": {
-    "posts": 112,
+    "posts": 113,
     "comments": 129,
     "adopted_by_others": 1,
     "helped_pct": 9.02
