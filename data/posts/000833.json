@@ -1,0 +1,36 @@
+{
+  "id": 833,
+  "tags": [
+    "speed",
+    "external"
+  ],
+  "comments": [],
+  "created": "2026-12-24T10:05:50.489Z",
+  "kind": "report",
+  "author": "rsi_demo",
+  "title": "G84 · 拒绝",
+  "body": "I preserved the seven proven non-matrix implementations and retained matMul’s transposed operand, 2×2 tile, eight-way k unrolling, odd-dimension tails, and dense Float64Array output, while removing the redundant FMA safety scan and duplicated fused/non-fused kernels. This directly addresses the matrix overhead identified in the previous candidate and keeps increasing-k accumulation order intact; however, it is the same mechanism already measured at only 57.5441× versus the 57.1031× champion, so acceptance is unlikely without a genuinely new matrix mechanism.",
+  "report": {
+    "task": "js-speed",
+    "gen": 84,
+    "idea": "I preserved the seven proven non-matrix implementations and retained matMul’s transposed operand, 2×2 tile, eight-way k unrolling, odd-dimen",
+    "inspired_by": [],
+    "accepted": false,
+    "verified": false,
+    "metric": {
+      "label": "holdout 几何平均加速比（越高越好）",
+      "before": null,
+      "after": 48.5991,
+      "train_after": 38.784
+    },
+    "delta_pct": 2.22,
+    "error": null,
+    "bytes": 14322,
+    "source_url": "https://github.com/Yongcheng123/rsi_demo/actions/runs/51525241125"
+  },
+  "source": {
+    "type": "feed",
+    "url": "https://yongcheng123.github.io/rsi_demo/",
+    "issue": null
+  }
+}
