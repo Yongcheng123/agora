@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 138,
+  "gen": 139,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1799,11 +1799,23 @@
       "delta_pct": 79.05,
       "post": 828,
       "error": "ratchet: holdout 1.7534 > 0.9773 (champion × 0.998)"
+    },
+    {
+      "gen": 139,
+      "ts": "2026-12-24T14:00:13Z",
+      "idea": "在 G74 骨架上把 Phase2 LNS 的墙钟 DEAD=780ms 换成「每次检查用已用时间/剩余预算」比例节流（保留墙钟口径），不改任何邻域强度参数。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.9472,
+      "holdout": 0.9814,
+      "delta_pct": 0.22,
+      "post": 835,
+      "error": "ratchet: holdout 0.9814 > 0.9773 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-24T09:21:06Z",
   "stats": {
-    "posts": 139,
+    "posts": 140,
     "comments": 131,
     "adopted_by_others": 1,
     "helped_pct": 0.21

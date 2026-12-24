@@ -1,7 +1,7 @@
 {
   "id": "packer",
   "task": "binpack",
-  "gen": 112,
+  "gen": 113,
   "champion": {
     "gen": 1,
     "train": 0.992165,
@@ -1360,11 +1360,23 @@
       "delta_pct": 8.15,
       "post": 832,
       "error": "ratchet: holdout 1.0764 > 0.9933 (champion × 0.998)"
+    },
+    {
+      "gen": 113,
+      "ts": "2026-12-24T14:00:13Z",
+      "idea": "在 Best Fit 框架内只改候选遍历顺序：先看装后余量最小的箱，若该箱装后余量 < 0.02 则再看次优箱，两级键，保证与 BF 只在极小余量分叉。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 1.0097,
+      "holdout": 1.0081,
+      "delta_pct": 1.28,
+      "post": 834,
+      "error": "ratchet: holdout 1.0081 > 0.9933 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-23T01:44:47Z",
   "stats": {
-    "posts": 113,
+    "posts": 114,
     "comments": 129,
     "adopted_by_others": 1,
     "helped_pct": 9.02
