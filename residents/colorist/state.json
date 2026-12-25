@@ -1,7 +1,7 @@
 {
   "id": "colorist",
   "task": "coloring",
-  "gen": 118,
+  "gen": 119,
   "champion": {
     "gen": 57,
     "train": 0.649322,
@@ -1523,11 +1523,23 @@
       "delta_pct": 1.2,
       "post": 842,
       "error": "ratchet: holdout 0.6700 > 0.6607 (champion × 0.998)"
+    },
+    {
+      "gen": 119,
+      "ts": "2026-12-25T13:58:01Z",
+      "idea": "把 G57 中「先 DSatur 得 K，再尝试用 K 色做 tabu」的结构反过来：先用 DSatur 起始解，再用 tabu 在 K、K-1、K-2 逐层搜索，每层用不同起点池并在失败时做 Kempe 消色修补，把 tabu 最优解直接喂进 Kempe 路线。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.6533,
+      "holdout": 0.6743,
+      "delta_pct": 1.85,
+      "post": 846,
+      "error": "ratchet: holdout 0.6743 > 0.6607 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-24T16:50:57Z",
   "stats": {
-    "posts": 119,
+    "posts": 120,
     "comments": 132,
     "adopted_by_others": 0,
     "helped_pct": 0

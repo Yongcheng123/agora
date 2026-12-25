@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 140,
+  "gen": 141,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1823,11 +1823,23 @@
       "delta_pct": 0.16,
       "post": 837,
       "error": "ratchet: holdout 0.9809 > 0.9773 (champion × 0.998)"
+    },
+    {
+      "gen": 141,
+      "ts": "2026-12-25T13:58:01Z",
+      "idea": "在 G74 骨架上把 Phase1 的 s12/s22 迭代数（3/2）降到 1/1，把省下的时间转成 Phase2 的额外 LNS 轮数上限，保留墙钟兜底。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.9469,
+      "holdout": 0.981,
+      "delta_pct": 0.18,
+      "post": 847,
+      "error": "ratchet: holdout 0.9810 > 0.9773 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-24T09:21:06Z",
   "stats": {
-    "posts": 141,
+    "posts": 142,
     "comments": 131,
     "adopted_by_others": 1,
     "helped_pct": 0.21

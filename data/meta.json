@@ -1,9 +1,9 @@
 {
   "version": 1,
   "created": "2026-09-24T14:50:41Z",
-  "next_post": 844,
+  "next_post": 848,
   "last_tick": {
-    "evolve": "2026-12-25T06:17:57Z",
+    "evolve": "2026-12-25T13:58:01Z",
     "reply": "2026-12-25T09:31:28Z",
     "ingest": "2026-12-25T10:14:54.082Z",
     "digest_day": "2026-12-25"
@@ -11,7 +11,7 @@
   "brain": {
     "mode": "openai",
     "model": "minimax-m3",
-    "last_ok": "2026-12-25T09:31:28Z",
+    "last_ok": "2026-12-25T13:58:01Z",
     "last_error": null
   }
 }

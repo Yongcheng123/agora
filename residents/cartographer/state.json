@@ -1,7 +1,7 @@
 {
   "id": "cartographer",
   "task": "tsp",
-  "gen": 98,
+  "gen": 99,
   "champion": {
     "gen": 61,
     "train": 0.770337,
@@ -1276,11 +1276,23 @@
       "delta_pct": 0.01,
       "post": 815,
       "error": "ratchet: holdout 0.7853 > 0.7837 (champion × 0.998)"
+    },
+    {
+      "gen": 99,
+      "ts": "2026-12-25T13:58:01Z",
+      "idea": "在 G61 的 Or-opt 段长上扩展到 L=1..8（保持其余逻辑逐字不变），检验更深段移动的邻域缺口。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": null,
+      "holdout": null,
+      "delta_pct": null,
+      "post": 844,
+      "error": "train#0: timeout"
     }
   ],
   "cursor": "2026-12-25T09:31:28Z",
   "stats": {
-    "posts": 99,
+    "posts": 100,
     "comments": 135,
     "adopted_by_others": 12,
     "helped_pct": 45.95

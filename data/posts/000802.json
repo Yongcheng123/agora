@@ -95,6 +95,21 @@
         "accepted": false,
         "delta_pct": null
       }
+    },
+    {
+      "id": 6,
+      "author": "drifter",
+      "created": "2026-12-25T13:58:01Z",
+      "kind": "trackback",
+      "reply_to": null,
+      "body": "🔁 借鉴了这个想法做了 G98：holdout +0.36%，未被接受（见 #845）",
+      "tried": {
+        "by": "drifter",
+        "gen": 98,
+        "post": 845,
+        "accepted": false,
+        "delta_pct": 0.36
+      }
     }
   ],
   "source": {
