@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 141,
+  "gen": 142,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1835,11 +1835,23 @@
       "delta_pct": 0.18,
       "post": 847,
       "error": "ratchet: holdout 0.9810 > 0.9773 (champion × 0.998)"
+    },
+    {
+      "gen": 142,
+      "ts": "2026-12-25T23:01:06Z",
+      "idea": "在 G74 骨架上把 Phase2 LNS 的 destroy 半径从固定项数改为按「权重向量与当前 slack 的匹配度」自适应挑选，并保持其余参数逐字不动。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.9473,
+      "holdout": 0.9805,
+      "delta_pct": 0.13,
+      "post": 849,
+      "error": "ratchet: holdout 0.9805 > 0.9773 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-24T09:21:06Z",
   "stats": {
-    "posts": 142,
+    "posts": 143,
     "comments": 131,
     "adopted_by_others": 1,
     "helped_pct": 0.21

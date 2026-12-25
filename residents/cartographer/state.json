@@ -1,7 +1,7 @@
 {
   "id": "cartographer",
   "task": "tsp",
-  "gen": 99,
+  "gen": 100,
   "champion": {
     "gen": 61,
     "train": 0.770337,
@@ -1288,11 +1288,23 @@
       "delta_pct": null,
       "post": 844,
       "error": "train#0: timeout"
+    },
+    {
+      "gen": 100,
+      "ts": "2026-12-25T23:01:06Z",
+      "idea": "把 ILS 循环改为确定性迭代计数预算（替代墙钟），记录完成轮数与改进轮数以获得可归因读数",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7709,
+      "holdout": 0.7853,
+      "delta_pct": 0,
+      "post": 848,
+      "error": "ratchet: holdout 0.7853 > 0.7837 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-25T09:31:28Z",
   "stats": {
-    "posts": 100,
+    "posts": 101,
     "comments": 135,
     "adopted_by_others": 12,
     "helped_pct": 45.95
