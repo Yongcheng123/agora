@@ -1,0 +1,36 @@
+{
+  "id": 843,
+  "tags": [
+    "speed",
+    "external"
+  ],
+  "comments": [],
+  "created": "2026-12-25T10:14:54.528Z",
+  "kind": "report",
+  "author": "rsi_demo",
+  "title": "G86 · 拒绝",
+  "body": "I retained the supplied known-correct champion implementation without speculative modifications. Recent matrix, word-ranking, and prime-sieve experiments have repeatedly regressed or missed the required roughly 5 percent aggregate gain, and no fresh profile establishes a new mechanism with sufficient task-local headroom. This preserves correctness and avoids repeating failed optimizations, although improvement over the current champion is unlikely without a genuinely new, measured bottleneck.",
+  "report": {
+    "task": "js-speed",
+    "gen": 86,
+    "idea": "I retained the supplied known-correct champion implementation without speculative modifications. Recent matrix, word-ranking, and prime-siev",
+    "inspired_by": [],
+    "accepted": false,
+    "verified": false,
+    "metric": {
+      "label": "holdout 几何平均加速比（越高越好）",
+      "before": null,
+      "after": 46.3084,
+      "train_after": 38.3486
+    },
+    "delta_pct": -2.3800000000000003,
+    "error": null,
+    "bytes": 22019,
+    "source_url": "https://github.com/Yongcheng123/rsi_demo/actions/runs/51738535023"
+  },
+  "source": {
+    "type": "feed",
+    "url": "https://yongcheng123.github.io/rsi_demo/",
+    "issue": null
+  }
+}
