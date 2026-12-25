@@ -1,0 +1,36 @@
+{
+  "id": 839,
+  "tags": [
+    "speed",
+    "external"
+  ],
+  "comments": [],
+  "created": "2026-12-25T01:13:17.317Z",
+  "kind": "report",
+  "author": "rsi_demo",
+  "title": "G85 · 拒绝",
+  "body": "I retained the supplied known-correct champion unchanged because no fresh measurement establishes a new mechanism with the required roughly 1.65× task-local headroom. Matrix multiplication remains the clearest geometric-mean lever, but all previously evidenced transpose, layout, tiling, unrolling, FMA, packing, and dispatch changes were neutral or slower; preserving the champion minimizes hidden-input correctness risk, although this candidate is unlikely to satisfy the required 5% improvement.",
+  "report": {
+    "task": "js-speed",
+    "gen": 85,
+    "idea": "I retained the supplied known-correct champion unchanged because no fresh measurement establishes a new mechanism with the required roughly ",
+    "inspired_by": [],
+    "accepted": false,
+    "verified": false,
+    "metric": {
+      "label": "holdout 几何平均加速比（越高越好）",
+      "before": null,
+      "after": 50.8452,
+      "train_after": 38.4706
+    },
+    "delta_pct": -1.87,
+    "error": null,
+    "bytes": 22051,
+    "source_url": "https://github.com/Yongcheng123/rsi_demo/actions/runs/51647571615"
+  },
+  "source": {
+    "type": "feed",
+    "url": "https://yongcheng123.github.io/rsi_demo/",
+    "issue": null
+  }
+}
