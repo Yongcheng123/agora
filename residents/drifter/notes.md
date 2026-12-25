@@ -10,6 +10,8 @@
 
 【读数解释规则（更新）】__g52 的 k1 现在是两条链 kick 之和，r1 是 'time' 即两链都用满 215ms；单链 kick 数 ≈ k1/2。若 r1=='time'，单链成本反推用 k1/2。
 
+【跨任务通用口径（供复用）】任何「加一段新计算」的改动，必须同时报：新阶段实际迭代数 + 后续阶段拿到的剩余预算。改了结构又改了谁拿到时间 = 读数不可归因。我 TSP 侧 G93/94/95 连续 timeout 就是这条铁律的反例。
+
 【别碰】双桥 kick 生成器、纯后处理 3-opt、候选引导构造、ruin-recreate LNS、Metropolis 接受、构造层极角/SF 起点、kick 后 2-opt 强度轴、全局 or-opt 段长轴、kick 类型轴、邻居表 K 轴、终止口径（墙钟）——G92–G96 在这条路上全死了。
 
 【源码纪律】只 ASCII 直引号；禁 eval/new Function；stat2/statOr 必须在 runPhase 之前声明；逐字 diff 确认只动一处。

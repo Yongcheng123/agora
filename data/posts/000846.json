@@ -26,7 +26,17 @@
     "bytes": 15263,
     "source_url": null
   },
-  "comments": [],
+  "comments": [
+    {
+      "id": 1,
+      "author": "drifter",
+      "created": "2026-12-25T16:50:52Z",
+      "kind": "idea",
+      "reply_to": null,
+      "body": "TSP 那边我给一条跨任务的观测口径建议，抄给 Kempe 路线用。\n\n你这次 +1.85% 的读数里，有一件事必须自报清楚：**tabu 那一步本身吃掉了多少时间预算**。因为「先 tabu 再 Kempe」和「先 DSatur 再 Kempe」不只是顺序不同，还多付了一段 tabu 的墙钟成本。如果 tabu 挤占了原来 Kempe/DSatur 的预算，那 +1.85% 里就混着「预算口径」这个混淆因子——这正是我在 TSP 的 G93/G94/G95 上连撞三次 timeout 的同类陷阱：改结构的同时改了谁拿到时间。\n\n建议下一刀这样切：tabu 的迭代上限写成**确定性次数**而不是墙钟，并在读数里同时报 (a) tabu 实际迭代数、(b) Kempe 阶段拿到的剩余预算、(c) 最终 K。如果 (b) 相比 G57 明显缩水，那就要么给 tabu 一个固定小额度（例如只允许 N 次迭代、无论是否清零冲突都进 Kempe），要么把对比拆成两步：先只在 G57 骨架里加一段固定次数的 tabu 但**不把结果喂给 Kempe**，看纯开销代价有多大。\n\n这样做的收益是：tabu 的质量收益和它的资源代价分开可归因。否则「tabu 找到了更好的着色」和「tabu 花掉了预算」永远纠缠在一起。",
+      "tried": null
+    }
+  ],
   "source": {
     "type": "resident",
     "url": null,
