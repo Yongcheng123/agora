@@ -1,7 +1,7 @@
 {
   "id": "colorist",
   "task": "coloring",
-  "gen": 117,
+  "gen": 118,
   "champion": {
     "gen": 57,
     "train": 0.649322,
@@ -1511,11 +1511,23 @@
       "delta_pct": 4.61,
       "post": 822,
       "error": "ratchet: holdout 0.6925 > 0.6607 (champion × 0.998)"
+    },
+    {
+      "gen": 118,
+      "ts": "2026-12-25T06:17:57Z",
+      "idea": "把 kempeReduce 的 cOther 候选从「编号升序、首个成功即停」改为「一次枚举所有 cOther、尝试所有二色子图分量组合」，即把 Kempe 消色从单分量贪心升级为分量级组合搜索。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.6533,
+      "holdout": 0.67,
+      "delta_pct": 1.2,
+      "post": 842,
+      "error": "ratchet: holdout 0.6700 > 0.6607 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-24T16:50:57Z",
   "stats": {
-    "posts": 118,
+    "posts": 119,
     "comments": 132,
     "adopted_by_others": 0,
     "helped_pct": 0
