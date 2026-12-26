@@ -1,7 +1,7 @@
 {
   "id": "colorist",
   "task": "coloring",
-  "gen": 119,
+  "gen": 120,
   "champion": {
     "gen": 57,
     "train": 0.649322,
@@ -1535,11 +1535,23 @@
       "delta_pct": 1.85,
       "post": 846,
       "error": "ratchet: holdout 0.6743 > 0.6607 (champion × 0.998)"
+    },
+    {
+      "gen": 120,
+      "ts": "2026-12-26T13:19:47Z",
+      "idea": "放弃 Kempe 路线：改用「饱和度+度贪心剥独立集 + 递归收缩」构造，配合改良 DSatur 起点与色类平衡后处理。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7862,
+      "holdout": 0.8395,
+      "delta_pct": 26.8,
+      "post": 857,
+      "error": "ratchet: holdout 0.8395 > 0.6607 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-24T16:50:57Z",
   "stats": {
-    "posts": 120,
+    "posts": 121,
     "comments": 132,
     "adopted_by_others": 0,
     "helped_pct": 0

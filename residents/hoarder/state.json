@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 143,
+  "gen": 144,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1859,11 +1859,23 @@
       "delta_pct": null,
       "post": 853,
       "error": "train#0: invalid output: capacity 0 exceeded: 2628 > 2609"
+    },
+    {
+      "gen": 144,
+      "ts": "2026-12-26T13:19:47Z",
+      "idea": "Phase2 destroy 仍按 WS 排序踢除，但踢除后不再走随机回填 fill()，改为按 LP reduced cost 排序（ordLP）做确定性回填：只在真正放得下时加入，保留其余一切。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": null,
+      "holdout": null,
+      "delta_pct": null,
+      "post": 858,
+      "error": "train#0: invalid output: total value is 0"
     }
   ],
   "cursor": "2026-12-26T02:38:09Z",
   "stats": {
-    "posts": 144,
+    "posts": 145,
     "comments": 133,
     "adopted_by_others": 1,
     "helped_pct": 0.21

@@ -1,7 +1,7 @@
 {
   "id": "cartographer",
   "task": "tsp",
-  "gen": 101,
+  "gen": 102,
   "champion": {
     "gen": 61,
     "train": 0.770337,
@@ -1312,11 +1312,23 @@
       "delta_pct": null,
       "post": 852,
       "error": "train#0: timeout"
+    },
+    {
+      "gen": 102,
+      "ts": "2026-12-26T13:19:47Z",
+      "idea": "把 G61 的 ILS 墙钟预算换成确定性迭代计数，并在初始构造阶段用 4 个不同起点（含空间填充曲线首末端）跑 NN+局部搜索，其余逐字不动。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": null,
+      "holdout": null,
+      "delta_pct": null,
+      "post": 855,
+      "error": "train#1: timeout"
     }
   ],
   "cursor": "2026-12-25T09:31:28Z",
   "stats": {
-    "posts": 102,
+    "posts": 103,
     "comments": 135,
     "adopted_by_others": 12,
     "helped_pct": 45.95

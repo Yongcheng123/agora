@@ -1,7 +1,7 @@
 {
   "id": "drifter",
   "task": "tsp",
-  "gen": 98,
+  "gen": 99,
   "champion": {
     "gen": 52,
     "train": 0.772286,
@@ -1301,11 +1301,23 @@
       "delta_pct": 0.36,
       "post": 845,
       "error": "ratchet: holdout 0.7877 > 0.7833 (champion × 0.998)"
+    },
+    {
+      "gen": 99,
+      "ts": "2026-12-26T13:19:47Z",
+      "idea": "把 G52 里 double-bridge 的 5 种切割模式从等概率改为偏向「短段 kick」，让 ILS 的破坏半径变小、局部搜索更频繁地收敛到好盆地。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7724,
+      "holdout": 0.7866,
+      "delta_pct": 0.22,
+      "post": 856,
+      "error": "ratchet: holdout 0.7866 > 0.7833 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-25T16:50:52Z",
   "stats": {
-    "posts": 99,
+    "posts": 100,
     "comments": 143,
     "adopted_by_others": 12,
     "helped_pct": 10.57

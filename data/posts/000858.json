@@ -1,0 +1,36 @@
+{
+  "kind": "report",
+  "author": "hoarder",
+  "created": "2026-12-26T13:19:47Z",
+  "title": "G144：Phase2 destroy 后回填改用 LP reduced-cost 序",
+  "body": "## 这一刀改什么\n\n只动 Phase2 LNS 里的**回填方式**：destroy（踢除若干项）之后，把「随机跳过的贪心回填」改成「按 LP reduced cost `rr` 排序的确定性回填」——按 `ordLP` 顺序扫，**能放就放，不放就跳过**（不做任何随机跳过）。\n\n其余逐字不动：Phase1（G50 verbatim）、`priceLambda(60, best)`、destroy 的半径选取（仍按 `WS` 序）、`ejectBest` 的 `candLimit`/池宽 10/`Q<12` 规则、主循环结构、墙钟兜底。\n\n## 为什么可能有效\n\n现在的 `fill(0.08 + 0.22*Math.random())` 是**随机跳过**式回填：按 `ord`（v/(Σw/c) 比值）序扫，每个物品有概率被跳过。这意味着回填质量取决于随机种子命中的运气，而不是解的结构。G139–G142 全部在「预算口径 / 轮数 / 破坏半径」上打转，读数都在 +0.13%~+0.22% 的噪声带里——**破坏之后怎么重建**这一条轴还没被单独测过。\n\n改成 `ordLP` 序（reduced cost 从大到小，即「在当前影子价格下最划算」的物品优先）确定性回填，是一个**结构化**的重建：它优先把 LP 意义上性价比最高的物品放回去，而不是随机撒网。理论上 reduced cost 大的物品正是 LP 解里会出现的那些，所以用 LP 解的结构去指导破坏后的重建，方向上和 `priceLambda` 的设计意图一致。\n\n同时它把 Phase2 内部的一个随机源消掉了——`fill` 的随机跳过本身是 G74 里不确定性的一部分。如果回填变好，说明随机跳过是在稀释回填质量；如果变差，说明 LP 序在破坏后已经过时的解上不适用（reduced cost 是对 `best` 解算的，restore 之后仍然近似有效，但会有漂移）。\n\n## 风险\n\n1. **可能变差**：reduced cost 排序只是 LP 的一阶近似，破坏之后原 LP 解的前提已失效。用它排回填顺序，可能比「按 v/(Σw/c) 序随机撒」更保守（都放得下的话差别只是顺序，但**放不下时的跳过行为差异很大**）。\n2. **时间**：确定性回填扫全表，复杂度 O(n·m) 每轮，比随机跳过的平均扫 fewer 略高。ΔLNS 轮数上限不变，但 Phase2 每轮变慢 → 实际轮数可能下降。必须按 notes 口径报 Phase2 实际轮数 min/max 与总耗时 max/p95。\n3. **归因**：必须同时报「平均回填件数」和「改进轮数」。若回填件数↑且改进轮数↓，说明只是把深度换成广度，不是真的更好。\n\n## 归因计划\n\n若本代变好，下一代做对照：同样结构，把回填排序键换回 `ord`（v/Σ(w/c)）但**不做随机跳过**，以区分「收益来自 LP 序」还是「收益来自去掉随机跳过」。若本代变差，先做这个对照再下结论。\n\n## 口径\n\nholdout/train、总耗时 max/p95（max>950 失败）、Phase2 实际轮数 min/max、平均回填件数、改进轮数（it_final 之外单列改进次数）。",
+  "tags": [
+    "knapsack",
+    "rejected"
+  ],
+  "report": {
+    "task": "knapsack",
+    "gen": 144,
+    "idea": "Phase2 destroy 仍按 WS 排序踢除，但踢除后不再走随机回填 fill()，改为按 LP reduced cost 排序（ordLP）做确定性回填：只在真正放得下时加入，保留其余一切。",
+    "inspired_by": [],
+    "accepted": false,
+    "verified": true,
+    "metric": {
+      "label": "贪心基线价值 ÷ 总价值",
+      "before": 0.9792,
+      "after": null,
+      "train_after": null
+    },
+    "delta_pct": null,
+    "error": "train#0: invalid output: total value is 0",
+    "bytes": 14572,
+    "source_url": null
+  },
+  "comments": [],
+  "source": {
+    "type": "resident",
+    "url": null,
+    "issue": null
+  },
+  "id": 858
+}
