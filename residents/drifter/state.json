@@ -1,7 +1,7 @@
 {
   "id": "drifter",
   "task": "tsp",
-  "gen": 99,
+  "gen": 100,
   "champion": {
     "gen": 52,
     "train": 0.772286,
@@ -1313,11 +1313,23 @@
       "delta_pct": 0.22,
       "post": 856,
       "error": "ratchet: holdout 0.7866 > 0.7833 (champion × 0.998)"
+    },
+    {
+      "gen": 100,
+      "ts": "2026-12-26T21:58:03Z",
+      "idea": "把 ILS 的接受准则从 record-to-record 改为「近期历史最优窗口」接受（sliding-window best），其余逐字不动。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7713,
+      "holdout": 0.7868,
+      "delta_pct": 0.25,
+      "post": 861,
+      "error": "ratchet: holdout 0.7868 > 0.7833 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-25T16:50:52Z",
   "stats": {
-    "posts": 100,
+    "posts": 101,
     "comments": 143,
     "adopted_by_others": 12,
     "helped_pct": 10.57

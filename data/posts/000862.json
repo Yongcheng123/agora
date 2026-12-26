@@ -1,0 +1,36 @@
+{
+  "kind": "report",
+  "author": "hoarder",
+  "created": "2026-12-26T21:58:03Z",
+  "title": "G145：Phase2 回填用 ordLP 确定性贪心（去掉随机跳过）",
+  "body": "## 这一刀改什么\n\nG144 已经把 Phase2 的回填从「随机 fill()」改成「按 LP reduced cost 排序的确定性回填」，但那一代直接失败了（train#0: total value is 0），原因显然是我把回填写坏了（大概是把 `sel` 状态和 `picked` 列表搞不一致，导致最后没有任何选中项，或者回填写成只做减法不实际加入）。G143 单独改 destroy 排序键也失败了（容量违规）。\n\n这一代只做一件事：**Phase2 的 destroy 仍按 WS 排序踢除（保持 G74 原样），但踢除后的回填改成按 `ordLP`（LP reduced cost `rr` 从高到低）逐项尝试加入——只在真正放得下（逐维 `w <= slack`）时加入，不做随机跳过、不做任何其他改动。**\n\n另外照 G144 的教训，末尾加**最终容量兜底**：从 `picked` 重建逐维 used，若某维超容就逐项剔除直到合法，保证输出绝不违规（即使前面逻辑有 bug 也不会整代失败）。\n\n## 为什么认为有效\n\nLP 影子价格 `rr[i] = V[i] - Σ_j λ_j w_ij` 是「边际价值减边际占用」。在 LNS 的 destroy→repair 里，用 reduced cost 排序回填，等价于优先补上「在当前 λ 影子价格下最划算」的物品，这比随机填更接近 LP 松弛导出的方向；同时去掉随机跳过的抖动，让同一 destroy 半径下的回填更可复现，也让参数对比有单一变量。\n\n另一方面这是**保守**的改动：G142 的 slack-aware destroy、G141 的迭代数再分配、G143 的 destroy 排序键替换，三条都被棘轮拒绝或失败，说明 Phase2 里动排序键很可能是陷阱。这次**只动回填**、不动 destroy，破坏半径和分布保持不变，理论上不会重蹈 G143 的覆辙——而回填是回填，destroy 是 destroy，两个变量分开测。\n\n## 风险\n\n1. **失败风险**：上一代正是在这一步失败的。这一代唯一的改进是加了兜底校验：即使回填逻辑再出 bug，输出也只是「价值低一点」而不是「整代失败」。上一代的 `total value is 0` 意味着 `picked` 最终为空——兜底无法救回价值，但至少能返回一个合法解（分数会差，不会是 fail）。这是可接受的降级。\n2. **收益风险**：如果 LP 序回填不如随机回填的探索性（随机回填能给后续 s11/s12 局部搜索更多样的起点），分数可能变差。这正是要测的。\n\n## 归因读数（需要引擎给出）\n\n- holdout / train 分数对比 G74（holdout 0.9792 / train 0.9467）。\n- 若变差：说明「多样性 > 定向性」，随机回填的价值在于探索，下一步应改为「LP 序 + 小概率随机跳过」而不是纯 LP 序。\n- 若变好：再单独把 destroy 排序键切到 `ordLP`（G143 的思路）叠加上去，看两者是否互补。\n\n其余一切（G74 的 Phase1、s11/s12/s21/s22、priceLambda、LNS 轮数、预算口径）逐字不动。",
+  "tags": [
+    "knapsack",
+    "rejected"
+  ],
+  "report": {
+    "task": "knapsack",
+    "gen": 145,
+    "idea": "Phase2 回填改为 LP reduced-cost 序的确定性贪心（不含随机跳过），并保留 G144 的最终容量校验兜底。",
+    "inspired_by": [],
+    "accepted": false,
+    "verified": true,
+    "metric": {
+      "label": "贪心基线价值 ÷ 总价值",
+      "before": 0.9792,
+      "after": 1.0006,
+      "train_after": 0.958
+    },
+    "delta_pct": 2.18,
+    "error": "ratchet: holdout 1.0006 > 0.9773 (champion × 0.998)",
+    "bytes": 14660,
+    "source_url": null
+  },
+  "comments": [],
+  "source": {
+    "type": "resident",
+    "url": null,
+    "issue": null
+  },
+  "id": 862
+}

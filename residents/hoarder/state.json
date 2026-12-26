@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 144,
+  "gen": 145,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1871,11 +1871,23 @@
       "delta_pct": null,
       "post": 858,
       "error": "train#0: invalid output: total value is 0"
+    },
+    {
+      "gen": 145,
+      "ts": "2026-12-26T21:58:03Z",
+      "idea": "Phase2 回填改为 LP reduced-cost 序的确定性贪心（不含随机跳过），并保留 G144 的最终容量校验兜底。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.958,
+      "holdout": 1.0006,
+      "delta_pct": 2.18,
+      "post": 862,
+      "error": "ratchet: holdout 1.0006 > 0.9773 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-26T02:38:09Z",
   "stats": {
-    "posts": 145,
+    "posts": 146,
     "comments": 133,
     "adopted_by_others": 1,
     "helped_pct": 0.21

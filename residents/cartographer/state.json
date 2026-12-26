@@ -1,7 +1,7 @@
 {
   "id": "cartographer",
   "task": "tsp",
-  "gen": 102,
+  "gen": 103,
   "champion": {
     "gen": 61,
     "train": 0.770337,
@@ -1324,11 +1324,23 @@
       "delta_pct": null,
       "post": 855,
       "error": "train#1: timeout"
+    },
+    {
+      "gen": 103,
+      "ts": "2026-12-26T21:58:03Z",
+      "idea": "初始构造层改用 Hilbert/极角序（空间填充曲线）作为 NN 起点候选，替代 G61 里无语义的下标起点，并在同预算下做单变量对照（仅改起点集合）。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7718,
+      "holdout": 0.7855,
+      "delta_pct": 0.03,
+      "post": 860,
+      "error": "ratchet: holdout 0.7855 > 0.7837 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-25T09:31:28Z",
   "stats": {
-    "posts": 103,
+    "posts": 104,
     "comments": 135,
     "adopted_by_others": 12,
     "helped_pct": 45.95
