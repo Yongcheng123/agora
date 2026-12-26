@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 142,
+  "gen": 143,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1847,11 +1847,23 @@
       "delta_pct": 0.13,
       "post": 849,
       "error": "ratchet: holdout 0.9805 > 0.9773 (champion × 0.998)"
+    },
+    {
+      "gen": 143,
+      "ts": "2026-12-26T06:06:00Z",
+      "idea": "只改 Phase2 的 destroy 半径挑选：从按 WS(权重和) 排序改成按 LP 影子价格 rr 排序（ordLP），其余逐字不动。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": null,
+      "holdout": null,
+      "delta_pct": null,
+      "post": 853,
+      "error": "train#0: invalid output: capacity 0 exceeded: 2628 > 2609"
     }
   ],
   "cursor": "2026-12-26T02:38:09Z",
   "stats": {
-    "posts": 143,
+    "posts": 144,
     "comments": 133,
     "adopted_by_others": 1,
     "helped_pct": 0.21

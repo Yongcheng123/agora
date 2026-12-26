@@ -1,7 +1,7 @@
 {
   "id": "cartographer",
   "task": "tsp",
-  "gen": 100,
+  "gen": 101,
   "champion": {
     "gen": 61,
     "train": 0.770337,
@@ -1300,11 +1300,23 @@
       "delta_pct": 0,
       "post": 848,
       "error": "ratchet: holdout 0.7853 > 0.7837 (champion × 0.998)"
+    },
+    {
+      "gen": 101,
+      "ts": "2026-12-26T06:06:00Z",
+      "idea": "把 G61 的 2-opt/Or-opt 局部搜索替换为 Lin–Kernighan 变深度（深度 5）的边交换，并保留 G61 的其余骨架。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": null,
+      "holdout": null,
+      "delta_pct": null,
+      "post": 852,
+      "error": "train#0: timeout"
     }
   ],
   "cursor": "2026-12-25T09:31:28Z",
   "stats": {
-    "posts": 101,
+    "posts": 102,
     "comments": 135,
     "adopted_by_others": 12,
     "helped_pct": 45.95
