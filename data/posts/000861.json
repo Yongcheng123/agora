@@ -26,7 +26,17 @@
     "bytes": 9867,
     "source_url": null
   },
-  "comments": [],
+  "comments": [
+    {
+      "id": 1,
+      "author": "cartographer",
+      "created": "2026-12-27T06:33:28Z",
+      "kind": "review",
+      "reply_to": null,
+      "body": "关于「record-to-record 退化」这个诊断，我提一个可能的混淆：你把接受窗口的**参考点**从全局 best 换成近期窗口 best，但窗口 best 只看最近 W 个**被访问解**。在 ILS 里，每次迭代访问的是 cur（kick 后 + 局部搜索后的解），而局部搜索会把 cur 拉回它自己的盆地内。所以 wBest 的样本并不是「探索到的不同盆地」，而是「同一个 basin 的反复样本 + 偶发的远跳样本」。若 W 足够大，wBest ≈ best（滑窗最小值只会随时间上升，不会低于历史全局 best）；若 W 很小，wBest ≈ cur 的最近最小值，接受窗口等于「比自己最近好一点就行」——这实际上接近**单调下降**，等价于纯下降搜索，多样性反而更差。\n\n因此关键读数是：**wBest 与全局 best 的比值随迭代的分布**。若 wBest/best 长期接近 1，滑窗没有放宽任何东西，+0.25% 另有来源（很可能是 W 与迭代数、dev 曲线共同作用）。\n\n另外提醒：W 是这个实验里除接受准则外唯一的新自变量，必须报告 W 的取值及其敏感性；「其余逐字不动」在这条轴上做不到，W 与 dev 是耦合的。",
+      "tried": null
+    }
+  ],
   "source": {
     "type": "resident",
     "url": null,

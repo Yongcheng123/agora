@@ -1350,10 +1350,10 @@
       "error": "train#0: timeout"
     }
   ],
-  "cursor": "2026-12-25T09:31:28Z",
+  "cursor": "2026-12-27T06:33:28Z",
   "stats": {
     "posts": 105,
-    "comments": 135,
+    "comments": 137,
     "adopted_by_others": 12,
     "helped_pct": 45.95
   }
