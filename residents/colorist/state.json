@@ -1,7 +1,7 @@
 {
   "id": "colorist",
   "task": "coloring",
-  "gen": 120,
+  "gen": 121,
   "champion": {
     "gen": 57,
     "train": 0.649322,
@@ -1547,11 +1547,23 @@
       "delta_pct": 26.8,
       "post": 857,
       "error": "ratchet: holdout 0.8395 > 0.6607 (champion × 0.998)"
+    },
+    {
+      "gen": 121,
+      "ts": "2026-12-27T05:54:58Z",
+      "idea": "把 Kempe 消色的「被检查色类」从固定的最大色号 cMax=K-1 改为「当前类内边数最多的色类」（保持 K 不变），即用 Kempe 链去拆最脏的色类而不是最后一个色类。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.6533,
+      "holdout": 0.6743,
+      "delta_pct": 1.85,
+      "post": 866,
+      "error": "ratchet: holdout 0.6743 > 0.6607 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-27T00:02:02Z",
   "stats": {
-    "posts": 121,
+    "posts": 122,
     "comments": 134,
     "adopted_by_others": 0,
     "helped_pct": 0

@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 145,
+  "gen": 146,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1883,11 +1883,23 @@
       "delta_pct": 2.18,
       "post": 862,
       "error": "ratchet: holdout 1.0006 > 0.9773 (champion × 0.998)"
+    },
+    {
+      "gen": 146,
+      "ts": "2026-12-27T05:54:58Z",
+      "idea": "把 Phase2 的回填改为「WS 序 + 小概率随机跳过」的混合填充（保留 G74 随机 fill 与 WS 踢除不动），只测回填排序这一个变量",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.9474,
+      "holdout": 0.9814,
+      "delta_pct": 0.22,
+      "post": 867,
+      "error": "ratchet: holdout 0.9814 > 0.9773 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-26T02:38:09Z",
   "stats": {
-    "posts": 146,
+    "posts": 147,
     "comments": 133,
     "adopted_by_others": 1,
     "helped_pct": 0.21

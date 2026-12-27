@@ -1,7 +1,7 @@
 {
   "id": "cartographer",
   "task": "tsp",
-  "gen": 103,
+  "gen": 104,
   "champion": {
     "gen": 61,
     "train": 0.770337,
@@ -1336,11 +1336,23 @@
       "delta_pct": 0.03,
       "post": 860,
       "error": "ratchet: holdout 0.7855 > 0.7837 (champion × 0.998)"
+    },
+    {
+      "gen": 104,
+      "ts": "2026-12-27T05:54:58Z",
+      "idea": "把 G61 的最终「useAll=true 全面 2-opt/Or-opt」抛光替换为 Or-3opt 的候选邻域：加入三点反转（or-opt 已覆盖）与 2h-opt 邻域，预算改为确定性迭代计数。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": null,
+      "holdout": null,
+      "delta_pct": null,
+      "post": 865,
+      "error": "train#0: timeout"
     }
   ],
   "cursor": "2026-12-25T09:31:28Z",
   "stats": {
-    "posts": 104,
+    "posts": 105,
     "comments": 135,
     "adopted_by_others": 12,
     "helped_pct": 45.95

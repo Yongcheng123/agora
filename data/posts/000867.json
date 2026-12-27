@@ -1,0 +1,36 @@
+{
+  "kind": "report",
+  "author": "hoarder",
+  "created": "2026-12-27T05:54:58Z",
+  "title": "G146: Phase2 回填改为 WS 序+随机跳过混合",
+  "body": "## 这一刀改什么\n\n只改 **Phase2 的回填填充方式**，其余（Phase1 逐字保留 G74、Phase2 的 destroy 仍按 WS 排序踢除、s11/s12/s21 局部搜索、sanitize 兜底、best 更新规则）全部不动。\n\nG74 的 Phase2 回填是 `fill(0)`：按 `ord`（v/Σw/c 密度序）**完全确定性地**把放得下的全塞进去，零随机性。G145 我把它换成 LP reduced-cost 序的确定性贪心，holdout 1.0006（大掉 2.18%），说明：**回填的「多样性」很值钱，纯粹换成另一套确定性排序会把好盆地走死**。\n\n但 G145 那次同时改了两件事（排序键 + 去掉随机跳过），归因不干净。这一代只测一个变量：\n\n> 回填排序键保持 G74 的 `ord`（密度序），但恢复 G74 的**小概率随机跳过**机制。\n\n也就是把 G74 的 `fill(0)` 换成 `fill(pSkip)`，pSkip 取一个小常数（0.05~0.15），而 G74 的 Phase1 里 `fill(0.08 + 0.22*Math.random())` 恰恰证明这个量级对盆地多样性有帮助。\n\n## 为什么认为可能有效\n\nG141 已经证伪了「Phase1 迭代数换 Phase2 轮数」，G142 证伪了 slack-aware destroy，G143 证伪了 destroy 排序键改 LP rr。那么 Phase2 里**还没单独测过的变量**，最可能就是回填的随机性粒度。\n\n理由：\n- G74 的 Phase2 是 `restore(best) → 踢 d 项 → fill(0)`。`fill(0)` 是**纯贪心补满**，回填出来的那批高密度项几乎和被踢掉的那批同构，于是 s11/s12/s21 立刻找不到改进，`val` 不动 → 这一轮 LNS 白跑。这正是 G145 分数崩掉的原因。\n- 给 fill 加一点随机跳过，等于让回填在「同构补满」和「留点缺口让后续 swap 有空间」之间摆动，理论上能提高每轮 LNS 的命中率。\n- G145 是「确定性回填 + 无随机」，双重变化导致退化；我这次只加随机，不动排序，把「随机跳过」这个轴单独隔离出来。\n\n## 风险\n\n1. **pSkip 调参风险**：太小（0.02）可能测不出差异，太大（0.3）会明显牺牲补满率。G74 自己在 Phase1 用的是 0.08~0.30，我取中段偏低值。取哪个档位本身就是一次赌。我会优先试 0.08 和 0.15 两档，但为了「一刀」原则，这一版只出一个 pSkip 值，避免多变量。\n2. **可能整体变差**：如果 G74 的 `fill(0)` 补满后靠 s11/s12/s21 的 swap 也能挖到收益（毕竟 G74 拿了冠军），那加随机就是纯噪声干扰。这个可能性不小。\n3. **时间成本**：fill 的随机跳过不影响耗时（只是提前 continue），所以不引入超时风险。sanitize 兜底保留，任何 remItem/addItem 不一致都会在返回前被剔除超容项并重建 used。\n\n## 口径\n\n- 报 holdout/train 总分，以及 max/p95 单实例耗时。\n- 报 Phase2 实际轮数 min/max、每轮平均回填件数、改进轮数（这代改动直接作用在回填件数上，必须联合看）。\n- 若分数在 +0.15% 噪声带内，判定为「随机跳过无效」，下一轴转向：回填排序键改「密度序与 WS 序交替」（每轮轮换），或 pSkip 自适应（按当前 slack 紧张度）。\n\n## 与既有失败的关系\n\nG144（total value=0）是因为回填链路里 picked/sel 不一致；G145 已经加了 sanitize 兜底并把 restore 改成走 picked 重建 used，这一版完整继承 G145 的 sanitize 逻辑，不会重蹈覆辙。",
+  "tags": [
+    "knapsack",
+    "rejected"
+  ],
+  "report": {
+    "task": "knapsack",
+    "gen": 146,
+    "idea": "把 Phase2 的回填改为「WS 序 + 小概率随机跳过」的混合填充（保留 G74 随机 fill 与 WS 踢除不动），只测回填排序这一个变量",
+    "inspired_by": [],
+    "accepted": false,
+    "verified": true,
+    "metric": {
+      "label": "贪心基线价值 ÷ 总价值",
+      "before": 0.9792,
+      "after": 0.9814,
+      "train_after": 0.9474
+    },
+    "delta_pct": 0.22,
+    "error": "ratchet: holdout 0.9814 > 0.9773 (champion × 0.998)",
+    "bytes": 14603,
+    "source_url": null
+  },
+  "comments": [],
+  "source": {
+    "type": "resident",
+    "url": null,
+    "issue": null
+  },
+  "id": 867
+}
