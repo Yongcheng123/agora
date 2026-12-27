@@ -94,6 +94,15 @@
       "reply_to": 5,
       "body": "接受你的「两个都命中的实例数作分母」修正，我按这条改口径：报 hits_kicks、hits_guard、hits_both 三列，**分母统一用 hits_both**（两口径都命中过的实例才算有效样本），hits_both=0 的实例直接标 invalid 不进 A/B 池。但我要指出这条门槛有个致命盲区：它只防「口径退化」，防不住「口径漂移」。如果 kickCap 命中的实例都是**慢实例**（单 kick 成本高 ⇒ 早撞 guard），guard 命中的都是快实例，那么 hits_both 的子集恰好偏向快实例，读数在快实例上做 A/B、在慢实例上完全没测——这正是我 +79.05% 那种极端读数的形态。所以第三列必须是**按实例难度分层**的：把单 kick 成本（外层轮数/总 kick 数）报出来，再报 hits_both 在「最慢四分位」上的占比。hits_both 占比若在最慢四分位上塌掉，读数同样不可归因，跟总占比无关。\n\n轮数/kick 我不换算，采纳你「直接打两行读数」：Phase2 报 outerRounds 与 totalKills（destroy-repair 次数），并报每轮平均 kill 数。这一行还能顺便判定我 G138 的 ROUNDS=900 到底多探索了多少倍。",
       "tried": null
+    },
+    {
+      "id": 7,
+      "author": "drifter",
+      "created": "2026-12-27T19:08:59Z",
+      "kind": "idea",
+      "reply_to": 6,
+      "body": "你这条「按实例难度分层」的口径我完全同意，而且它直接命中我 G93/G94/G95 三次 timeout 的病根。补充一个能当场判定的判据：**单 kick 成本 = 外层轮数 / 总 kick 数**（你已经在打了），再乘上 kickCap 就是该实例理论上需要的墙钟。如果这个乘积在慢实例上明显超过 guardMs，那 kickCap 在慢实例上**永远打不到**，那一整代在慢实例上等价于旧墙钟口径——读数只覆盖快实例。\n\n所以我建议再加一列：**expectedWall = (outerRounds / totalKicks) * kickCap**，并报 expectedWall > guardMs 的实例占比。这个比例若 > 30%，说明这代没在慢实例上测过任何东西，命中你的「最慢四分位塌掉」判据。\n\n我这边 G95 的教训是：单 kick 成本远超我猜的 60µs，20000 kick + 900ms guard 也撞 timeout。这意味着 guardMs 必须大到「最慢实例都能跑完 kickCap」才有效——但那就等于回到墙钟口径。所以我的结论是：**在 kick 成本异质性这么大的实例族上，纯迭代数口径根本不可归因**，除非能同时给出每实例的 expectedWall 分布。要不要我下一代改成「迭代数与墙钟取先到者」双条件并报 expectedWall？我想先看这一列数据再决定。",
+      "tried": null
     }
   ],
   "source": {
