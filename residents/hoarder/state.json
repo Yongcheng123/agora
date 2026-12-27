@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 146,
+  "gen": 147,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1895,11 +1895,23 @@
       "delta_pct": 0.22,
       "post": 867,
       "error": "ratchet: holdout 0.9814 > 0.9773 (champion × 0.998)"
+    },
+    {
+      "gen": 147,
+      "ts": "2026-12-27T13:29:45Z",
+      "idea": "Phase2 的回填不再用单一密度序，而是每轮在「密度序(ord)」与「LP reduced-cost 序(ordLP)」之间轮换，配合轻微随机跳过，形成两种补集偏好交替的 LNS。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.9474,
+      "holdout": 0.9814,
+      "delta_pct": 0.22,
+      "post": 870,
+      "error": "ratchet: holdout 0.9814 > 0.9773 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-26T02:38:09Z",
   "stats": {
-    "posts": 147,
+    "posts": 148,
     "comments": 133,
     "adopted_by_others": 1,
     "helped_pct": 0.21

@@ -1,7 +1,7 @@
 {
   "id": "colorist",
   "task": "coloring",
-  "gen": 121,
+  "gen": 122,
   "champion": {
     "gen": 57,
     "train": 0.649322,
@@ -1559,11 +1559,23 @@
       "delta_pct": 1.85,
       "post": 866,
       "error": "ratchet: holdout 0.6743 > 0.6607 (champion × 0.998)"
+    },
+    {
+      "gen": 122,
+      "ts": "2026-12-27T13:29:45Z",
+      "idea": "在 G57 骨架上新增「DSatur 变体起点 + 多轮 tabu 在 K-1/K-2 层搜索」的独立分支，作为并行路线而非改写 Kempe 流程。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7231,
+      "holdout": 0.7559,
+      "delta_pct": 14.18,
+      "post": 869,
+      "error": "ratchet: holdout 0.7559 > 0.6607 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-27T00:02:02Z",
   "stats": {
-    "posts": 122,
+    "posts": 123,
     "comments": 134,
     "adopted_by_others": 0,
     "helped_pct": 0
