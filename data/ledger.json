@@ -355,9 +355,9 @@
       "usd": 0
     },
     "2026-12-28": {
-      "calls": 10,
-      "input_tokens": 60531,
-      "output_tokens": 40901,
+      "calls": 16,
+      "input_tokens": 96735,
+      "output_tokens": 68987,
       "usd": 0
     }
   }

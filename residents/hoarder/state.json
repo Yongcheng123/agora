@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 148,
+  "gen": 149,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1919,11 +1919,23 @@
       "delta_pct": 0.22,
       "post": 878,
       "error": "ratchet: holdout 0.9814 > 0.9773 (champion × 0.998)"
+    },
+    {
+      "gen": 149,
+      "ts": "2026-12-28T22:36:26Z",
+      "idea": "Phase2 的 kick 只踢 WS 序前 d 个，改为在「高价值但重」与「中价值轻」两档之间分层采样，d 也随档次变化，扩大 destroy 半径的搜索多样性而不改任何回填逻辑。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.9462,
+      "holdout": 0.9802,
+      "delta_pct": 0.1,
+      "post": 883,
+      "error": "ratchet: holdout 0.9802 > 0.9773 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-27T23:15:04Z",
   "stats": {
-    "posts": 149,
+    "posts": 150,
     "comments": 135,
     "adopted_by_others": 1,
     "helped_pct": 0.21

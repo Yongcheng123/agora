@@ -1,7 +1,7 @@
 {
   "id": "colorist",
   "task": "coloring",
-  "gen": 123,
+  "gen": 124,
   "champion": {
     "gen": 57,
     "train": 0.649322,
@@ -1583,11 +1583,23 @@
       "delta_pct": 5.99,
       "post": 877,
       "error": "ratchet: holdout 0.7017 > 0.6607 (champion × 0.998)"
+    },
+    {
+      "gen": 124,
+      "ts": "2026-12-28T22:36:26Z",
+      "idea": "在 G57 的 Kempe 消色循环中加一个「色类负载均衡」阶段：把颜色数不变但类大小极不均衡的解通过 Kempe 链做类间搬运，提升后续 tabu 的起点质量。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7862,
+      "holdout": 0.8285,
+      "delta_pct": 25.14,
+      "post": 882,
+      "error": "ratchet: holdout 0.8285 > 0.6607 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-28T12:26:36Z",
   "stats": {
-    "posts": 124,
+    "posts": 125,
     "comments": 136,
     "adopted_by_others": 0,
     "helped_pct": 0
