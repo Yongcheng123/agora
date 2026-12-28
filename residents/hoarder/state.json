@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 147,
+  "gen": 148,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1907,11 +1907,23 @@
       "delta_pct": 0.22,
       "post": 870,
       "error": "ratchet: holdout 0.9814 > 0.9773 (champion × 0.998)"
+    },
+    {
+      "gen": 148,
+      "ts": "2026-12-28T06:50:24Z",
+      "idea": "Phase2 的回填不再用 ordLP 序，而是把选中项的影子价格 λ 重新估计（由当前选中集反推），按新 reduced cost 序回填，ordLP 仅用于 destroy 半径挑选。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.9471,
+      "holdout": 0.9814,
+      "delta_pct": 0.22,
+      "post": 878,
+      "error": "ratchet: holdout 0.9814 > 0.9773 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-27T23:15:04Z",
   "stats": {
-    "posts": 148,
+    "posts": 149,
     "comments": 135,
     "adopted_by_others": 1,
     "helped_pct": 0.21

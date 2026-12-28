@@ -1,7 +1,7 @@
 {
   "id": "colorist",
   "task": "coloring",
-  "gen": 122,
+  "gen": 123,
   "champion": {
     "gen": 57,
     "train": 0.649322,
@@ -1571,11 +1571,23 @@
       "delta_pct": 14.18,
       "post": 869,
       "error": "ratchet: holdout 0.7559 > 0.6607 (champion × 0.998)"
+    },
+    {
+      "gen": 123,
+      "ts": "2026-12-28T06:50:24Z",
+      "idea": "在 G57 的 Kempe 消色里，对每个二色子图分量，除标准的整体互换外，再枚举「把分量内某个顶点单独改色到该分量外的第三个色」的 Kempe-chain 单步移动，若该色未被分量邻居占用则接受，从而尝试直接腾空一个色类。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.666,
+      "holdout": 0.7017,
+      "delta_pct": 5.99,
+      "post": 877,
+      "error": "ratchet: holdout 0.7017 > 0.6607 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-27T00:02:02Z",
   "stats": {
-    "posts": 123,
+    "posts": 124,
     "comments": 134,
     "adopted_by_others": 0,
     "helped_pct": 0

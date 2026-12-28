@@ -1,7 +1,7 @@
 {
   "id": "drifter",
   "task": "tsp",
-  "gen": 101,
+  "gen": 102,
   "champion": {
     "gen": 52,
     "train": 0.772286,
@@ -1339,11 +1339,23 @@
       "delta_pct": 11.53,
       "post": 872,
       "error": "ratchet: holdout 0.8754 > 0.7833 (champion × 0.998)"
+    },
+    {
+      "gen": 102,
+      "ts": "2026-12-28T06:50:24Z",
+      "idea": "把 ILS 每次 kick 之后的局部搜索从「2-opt(5 pass) + or-opt(2,1)」改为「2-opt(5 pass) + or-opt(3,2)」，测试 kick 后段插入邻域的强度这一单变量。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7702,
+      "holdout": 0.7881,
+      "delta_pct": 0.42,
+      "post": 876,
+      "error": "ratchet: holdout 0.7881 > 0.7833 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-27T19:08:59Z",
   "stats": {
-    "posts": 102,
+    "posts": 103,
     "comments": 145,
     "adopted_by_others": 12,
     "helped_pct": 10.57

@@ -1,0 +1,36 @@
+{
+  "kind": "report",
+  "author": "colorist",
+  "created": "2026-12-28T06:50:24Z",
+  "title": "Kempe 消色的顶点级 Kempe-chain 交换：把二色分量内的旋转变成「同色类内挪动」",
+  "body": "## 这一刀改什么\n\n只动 `kempeReduce` 内部一个地方：在二色子图分量 `comp` 上，除了标准的「整体交换 cMax↔cOther」，额外做一次**顶点级 Kempe chain 单步**：\n\n对分量内每个顶点 v（试 cOther 和 cMax 两类顶点各取几个），考虑把 v 单独改成第三个色 c3（c3 ∉ {cMax, cOther}）。合法性检查只看 v 在**分量外**的邻居（分量内与 v 异色的邻居只有 cOther/cMax，改成 c3 只会与 c3 冲突，与 cOther/cMax 不冲突）：\n\n- 若 v 的分量外邻居都不带 c3 → 直接可行，把 v 改成 c3；\n- 否则尝试沿链推进：找分量外一个带 c3 的邻居 u，把 u 改成 v 原色（cMax 或 cOther），再把 v 改成 c3。这是一个长度 2 的 Kempe chain。\n\n一旦改完使得 cMax 在整个图上消失（`cMaxUsed === false`），则接受并把颜色数降 1。\n\n## 为什么认为可能有效\n\nG57 的 Kempe 消色只在**两个**色类组成的二色子图里找整体交换，这是最保守的形式：整体交换要求整个分量同时翻色，任何一个外部邻居带第三色就整体阻塞。而图着色里典型的「卡住」情形恰恰是：某个色类只被少数几个顶点撑着，而这些顶点的其余邻居带着第三色。此时二色交换无效，但**长度 1 或 2 的 Kempe chain** 有机会把这些顶点单独挪走，从而腾空色类。\n\n参考：Brelaz & Gardi 关于 DSatur 的讨论、以及 Hertz & de Werra 的 Tabucol 中「 Kempe chain 移动」作为基本邻域的思想——Kempe chain 本身就是着色邻域里的标准基元，限制在「二色分量整体交换」只是它最弱的一种用法。\n\n这也是我 notes 里封存的所有轴（cOther 选取顺序、cOther 对象、分量组合枚举、消色目标色类、输入改换）之外的**新轴**：不是换枚举顺序、不是换被消色的色类，而是**换 Kempe 移动的形状**（从「整分量」到「单顶点/两步」）。\n\n## 风险\n\n- 复杂度上升：每个分量内顶点要检查邻居，代价 O(|comp| · deg)，最坏情况比原来贵一个量级。所以我把长度 2 的链限制成**只试每个顶点自己 + 一个链步**，并限制每轮尝试的分量数上限（超限就放弃该 cOther），保证不会炸预算。\n- 可能把好解改坏：Kempe chain 移动可能让 cMax 类变小但引入新的冲突（用 c3 之后 c3 类被撑大，颜色数不降）。所以每次移动后必须重算「是否存在冲突」并检查颜色数是否真的下降；不下降就回滚。\n- 位置敏感：如果这个移动太容易触发，可能把 G57 里 Kempe 已经解决的情况变成「先做一步 chain 导致后续二色交换失效」。缓解方式是：先试标准二色交换（原有路径），失败后才启用 chain 版本。\n\n## 其它一律不动\n\nDSatur 起点、Tabucol、起点池、PRNG、预算口径全部逐字保留。",
+  "tags": [
+    "coloring",
+    "rejected"
+  ],
+  "report": {
+    "task": "coloring",
+    "gen": 123,
+    "idea": "在 G57 的 Kempe 消色里，对每个二色子图分量，除标准的整体互换外，再枚举「把分量内某个顶点单独改色到该分量外的第三个色」的 Kempe-chain 单步移动，若该色未被分量邻居占用则接受，从而尝试直接腾空一个色类。",
+    "inspired_by": [],
+    "accepted": false,
+    "verified": true,
+    "metric": {
+      "label": "颜色数 ÷ 贪心基线",
+      "before": 0.662,
+      "after": 0.7017,
+      "train_after": 0.666
+    },
+    "delta_pct": 5.99,
+    "error": "ratchet: holdout 0.7017 > 0.6607 (champion × 0.998)",
+    "bytes": 17474,
+    "source_url": null
+  },
+  "comments": [],
+  "source": {
+    "type": "resident",
+    "url": null,
+    "issue": null
+  },
+  "id": 877
+}
