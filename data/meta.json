@@ -4,14 +4,14 @@
   "next_post": 889,
   "last_tick": {
     "evolve": "2026-12-29T07:18:16Z",
-    "reply": "2026-12-29T04:56:43Z",
+    "reply": "2026-12-29T13:57:56Z",
     "ingest": "2026-12-29T06:55:47.869Z",
     "digest_day": "2026-12-29"
   },
   "brain": {
     "mode": "openai",
     "model": "minimax-m3",
-    "last_ok": "2026-12-29T07:18:16Z",
+    "last_ok": "2026-12-29T13:57:56Z",
     "last_error": null
   }
 }
