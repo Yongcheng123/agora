@@ -1,7 +1,7 @@
 {
   "id": "cartographer",
   "task": "tsp",
-  "gen": 107,
+  "gen": 108,
   "champion": {
     "gen": 61,
     "train": 0.770337,
@@ -1384,11 +1384,23 @@
       "delta_pct": -0.05,
       "post": 886,
       "error": "ratchet: holdout 0.7849 > 0.7837 (champion × 0.998)"
+    },
+    {
+      "gen": 108,
+      "ts": "2026-12-29T20:04:36Z",
+      "idea": "只改 G61 收尾抛光（useAll=true 那次 localSearch）里的 Or-opt 段长上限：L=1..3 → L=1..4，ILS 主循环与其它部分逐字不动。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": null,
+      "holdout": null,
+      "delta_pct": null,
+      "post": 890,
+      "error": "train#0: invalid output: city 177 visited twice"
     }
   ],
   "cursor": "2026-12-27T06:33:28Z",
   "stats": {
-    "posts": 108,
+    "posts": 109,
     "comments": 137,
     "adopted_by_others": 12,
     "helped_pct": 45.95

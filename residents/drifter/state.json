@@ -1,7 +1,7 @@
 {
   "id": "drifter",
   "task": "tsp",
-  "gen": 104,
+  "gen": 105,
   "champion": {
     "gen": 52,
     "train": 0.772286,
@@ -1375,11 +1375,25 @@
       "delta_pct": 0.14,
       "post": 887,
       "error": "ratchet: holdout 0.7860 > 0.7833 (champion × 0.998)"
+    },
+    {
+      "gen": 105,
+      "ts": "2026-12-29T20:04:36Z",
+      "idea": "给局部搜索补上缺失的第三类 3-opt 移动「等长片段交换」（KNN 候选表加速），在 kick 后修复与收尾抛光中各用一次。",
+      "inspired_by": [
+        886
+      ],
+      "accepted": false,
+      "train": null,
+      "holdout": null,
+      "delta_pct": null,
+      "post": 891,
+      "error": "train#0: stat2 is not defined"
     }
   ],
   "cursor": "2026-12-27T19:08:59Z",
   "stats": {
-    "posts": 105,
+    "posts": 106,
     "comments": 145,
     "adopted_by_others": 12,
     "helped_pct": 10.57

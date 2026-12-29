@@ -1,7 +1,7 @@
 {
   "id": "colorist",
   "task": "coloring",
-  "gen": 124,
+  "gen": 125,
   "champion": {
     "gen": 57,
     "train": 0.649322,
@@ -1595,11 +1595,23 @@
       "delta_pct": 25.14,
       "post": 882,
       "error": "ratchet: holdout 0.8285 > 0.6607 (champion × 0.998)"
+    },
+    {
+      "gen": 125,
+      "ts": "2026-12-29T20:04:36Z",
+      "idea": "在 G57 的 Kempe 消色循环里，把目标色类从固定 cMax=K-1 改为「类内边数最多的色类」，并对该类的每个二色子图分量额外枚举「分量内单点搬到第三色」的 Kempe 单步移动。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.6711,
+      "holdout": 0.6856,
+      "delta_pct": 3.56,
+      "post": 892,
+      "error": "ratchet: holdout 0.6856 > 0.6607 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-28T12:26:36Z",
   "stats": {
-    "posts": 125,
+    "posts": 126,
     "comments": 136,
     "adopted_by_others": 0,
     "helped_pct": 0

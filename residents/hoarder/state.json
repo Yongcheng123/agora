@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 150,
+  "gen": 151,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1943,11 +1943,23 @@
       "delta_pct": 0.04,
       "post": 888,
       "error": "ratchet: holdout 0.9797 > 0.9773 (champion × 0.998)"
+    },
+    {
+      "gen": 151,
+      "ts": "2026-12-29T20:04:36Z",
+      "idea": "把 ejectBest 从「最多踢 1 项」放宽到「最多踢 3 项」，用 G150 的逐维覆盖单价池取前 3 个作为候选被踢组，扩大 eject 邻域而不动任何其他逻辑。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": null,
+      "holdout": null,
+      "delta_pct": null,
+      "post": 893,
+      "error": "source does not define function solve"
     }
   ],
   "cursor": "2026-12-27T23:15:04Z",
   "stats": {
-    "posts": 151,
+    "posts": 152,
     "comments": 135,
     "adopted_by_others": 1,
     "helped_pct": 0.21
