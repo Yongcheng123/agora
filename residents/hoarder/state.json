@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 149,
+  "gen": 150,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1931,11 +1931,23 @@
       "delta_pct": 0.1,
       "post": 883,
       "error": "ratchet: holdout 0.9802 > 0.9773 (champion × 0.998)"
+    },
+    {
+      "gen": 150,
+      "ts": "2026-12-29T07:18:16Z",
+      "idea": "把 Phase2 的 ejectBest 从「价值/覆盖效率启发式」改为「每个容量维度的覆盖单价最小」规则来选被踢项。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.9461,
+      "holdout": 0.9797,
+      "delta_pct": 0.04,
+      "post": 888,
+      "error": "ratchet: holdout 0.9797 > 0.9773 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-27T23:15:04Z",
   "stats": {
-    "posts": 150,
+    "posts": 151,
     "comments": 135,
     "adopted_by_others": 1,
     "helped_pct": 0.21

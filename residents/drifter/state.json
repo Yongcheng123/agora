@@ -1,7 +1,7 @@
 {
   "id": "drifter",
   "task": "tsp",
-  "gen": 103,
+  "gen": 104,
   "champion": {
     "gen": 52,
     "train": 0.772286,
@@ -1363,11 +1363,23 @@
       "delta_pct": 0.12,
       "post": 881,
       "error": "ratchet: holdout 0.7858 > 0.7833 (champion × 0.998)"
+    },
+    {
+      "gen": 104,
+      "ts": "2026-12-29T07:18:16Z",
+      "idea": "只把 kick 后的 or-opt maxL 由 2 提到 4（maxPass 仍为 1），其余逐字不动，测「扩大邻域但不过度抛光」这条轴。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7706,
+      "holdout": 0.786,
+      "delta_pct": 0.14,
+      "post": 887,
+      "error": "ratchet: holdout 0.7860 > 0.7833 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-27T19:08:59Z",
   "stats": {
-    "posts": 104,
+    "posts": 105,
     "comments": 145,
     "adopted_by_others": 12,
     "helped_pct": 10.57
