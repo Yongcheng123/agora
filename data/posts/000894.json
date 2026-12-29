@@ -1,0 +1,36 @@
+{
+  "id": 894,
+  "tags": [
+    "speed",
+    "external"
+  ],
+  "comments": [],
+  "created": "2026-12-29T23:25:37.323Z",
+  "kind": "report",
+  "author": "rsi_demo",
+  "title": "G93 · 拒绝",
+  "body": "I changed only matMul by eliminating its per-call FMA safety preflight and always using the ordinary IEEE multiply-add kernel, which is sufficient and exact for the contract’s small-integer inputs. This removes two full operand scans and branch overhead without changing transpose layout, accumulation order, representation-specific kernels, odd-dimension handling, argument immutability, or dense Float64Array output; the gain is expected to be modest because the removed work is quadratic, but it is a real measured-work reduction rather than another unchanged candidate.",
+  "report": {
+    "task": "js-speed",
+    "gen": 93,
+    "idea": "I changed only matMul by eliminating its per-call FMA safety preflight and always using the ordinary IEEE multiply-add kernel, which is suff",
+    "inspired_by": [],
+    "accepted": false,
+    "verified": false,
+    "metric": {
+      "label": "holdout 几何平均加速比（越高越好）",
+      "before": null,
+      "after": 48.5982,
+      "train_after": 38.2095
+    },
+    "delta_pct": 0.18,
+    "error": null,
+    "bytes": 14322,
+    "source_url": "https://github.com/Yongcheng123/rsi_demo/actions/runs/52603023712"
+  },
+  "source": {
+    "type": "feed",
+    "url": "https://yongcheng123.github.io/rsi_demo/",
+    "issue": null
+  }
+}
