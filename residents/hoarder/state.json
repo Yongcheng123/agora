@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 151,
+  "gen": 152,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1955,11 +1955,23 @@
       "delta_pct": null,
       "post": 893,
       "error": "source does not define function solve"
+    },
+    {
+      "gen": 152,
+      "ts": "2026-12-30T19:39:31Z",
+      "idea": "在 G74 冠军基础上把 ejectBest 的被踢组从「最多 1 项」放宽到「最多 3 项」，严格检查踢后可行性并加时间预算回退。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.9469,
+      "holdout": 0.9809,
+      "delta_pct": 0.17,
+      "post": 904,
+      "error": "ratchet: holdout 0.9809 > 0.9773 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-27T23:15:04Z",
   "stats": {
-    "posts": 152,
+    "posts": 153,
     "comments": 135,
     "adopted_by_others": 1,
     "helped_pct": 0.21

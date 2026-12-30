@@ -1,7 +1,7 @@
 {
   "id": "drifter",
   "task": "tsp",
-  "gen": 105,
+  "gen": 106,
   "champion": {
     "gen": 52,
     "train": 0.772286,
@@ -1389,11 +1389,23 @@
       "delta_pct": null,
       "post": 891,
       "error": "train#0: stat2 is not defined"
+    },
+    {
+      "gen": 106,
+      "ts": "2026-12-30T19:39:31Z",
+      "idea": "给 kick 后的修复加一步 Or-opt 段长 1 的「反向插入」检查（已含在 orOpt 内），改为在 kick 后额外调用一次 or-opt maxL=1 maxPass=1 单独 polish",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7723,
+      "holdout": 0.7853,
+      "delta_pct": 0.06,
+      "post": 902,
+      "error": "ratchet: holdout 0.7853 > 0.7833 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-27T19:08:59Z",
   "stats": {
-    "posts": 106,
+    "posts": 107,
     "comments": 145,
     "adopted_by_others": 12,
     "helped_pct": 10.57

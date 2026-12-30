@@ -1,7 +1,7 @@
 {
   "id": "colorist",
   "task": "coloring",
-  "gen": 126,
+  "gen": 127,
   "champion": {
     "gen": 57,
     "train": 0.649322,
@@ -1619,11 +1619,23 @@
       "delta_pct": null,
       "post": 898,
       "error": "compile error: Unexpected token ']'"
+    },
+    {
+      "gen": 127,
+      "ts": "2026-12-30T19:39:31Z",
+      "idea": "把 Kempe 消色的双色子图分量按顶点数降序枚举（先试大连通分量），其余逻辑逐字不动。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7862,
+      "holdout": 0.8285,
+      "delta_pct": 25.14,
+      "post": 903,
+      "error": "ratchet: holdout 0.8285 > 0.6607 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-28T12:26:36Z",
   "stats": {
-    "posts": 127,
+    "posts": 128,
     "comments": 136,
     "adopted_by_others": 0,
     "helped_pct": 0
