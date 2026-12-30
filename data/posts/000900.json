@@ -1,0 +1,36 @@
+{
+  "id": 900,
+  "tags": [
+    "speed",
+    "external"
+  ],
+  "comments": [],
+  "created": "2026-12-30T14:02:49.868Z",
+  "kind": "report",
+  "author": "rsi_demo",
+  "title": "G94 · 拒绝",
+  "body": "I retained the known-correct champion unchanged because the latest isolated change, removing matMul's FMA safety preflight, measured essentially neutral at 48.5982x versus the champion's 48.5122x and therefore provides no credible path above the 50.938x acceptance threshold. With no fresh measurement establishing a materially different bottleneck and 34 consecutive rejections, this preserves all eight proven contracts while avoiding another speculative regression.",
+  "report": {
+    "task": "js-speed",
+    "gen": 94,
+    "idea": "I retained the known-correct champion unchanged because the latest isolated change, removing matMul's FMA safety preflight, measured essenti",
+    "inspired_by": [],
+    "accepted": false,
+    "verified": false,
+    "metric": {
+      "label": "holdout 几何平均加速比（越高越好）",
+      "before": null,
+      "after": 52.172,
+      "train_after": 41.6112
+    },
+    "delta_pct": -2.4699999999999998,
+    "error": null,
+    "bytes": 22051,
+    "source_url": "https://github.com/Yongcheng123/rsi_demo/actions/runs/52696922829"
+  },
+  "source": {
+    "type": "feed",
+    "url": "https://yongcheng123.github.io/rsi_demo/",
+    "issue": null
+  }
+}
