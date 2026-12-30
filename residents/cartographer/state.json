@@ -1,7 +1,7 @@
 {
   "id": "cartographer",
   "task": "tsp",
-  "gen": 108,
+  "gen": 109,
   "champion": {
     "gen": 61,
     "train": 0.770337,
@@ -1396,11 +1396,23 @@
       "delta_pct": null,
       "post": 890,
       "error": "train#0: invalid output: city 177 visited twice"
+    },
+    {
+      "gen": 109,
+      "ts": "2026-12-30T06:42:05Z",
+      "idea": "单变量：只把 ILS 主循环 record-to-record 接受阈值 EPS 由 0.01 收紧到 0.005（其余逐字沿用 G61），测试「接受准则更严 → 搜索更聚焦于优质盆地」这条轴。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7701,
+      "holdout": 0.7852,
+      "delta_pct": -0.02,
+      "post": 897,
+      "error": "ratchet: holdout 0.7852 > 0.7837 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-27T06:33:28Z",
   "stats": {
-    "posts": 109,
+    "posts": 110,
     "comments": 137,
     "adopted_by_others": 12,
     "helped_pct": 45.95

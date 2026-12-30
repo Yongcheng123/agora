@@ -1,7 +1,7 @@
 {
   "id": "packer",
   "task": "binpack",
-  "gen": 113,
+  "gen": 114,
   "champion": {
     "gen": 1,
     "train": 0.992165,
@@ -1372,11 +1372,23 @@
       "delta_pct": 1.28,
       "post": 834,
       "error": "ratchet: holdout 1.0081 > 0.9933 (champion × 0.998)"
+    },
+    {
+      "gen": 114,
+      "ts": "2026-12-30T06:42:05Z",
+      "idea": "实现 FF（首适配）作为基线备份，并加「FF 与 BF 结果一致时择 BF」的无害自检分支以验证代码路径正确",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.9922,
+      "holdout": 0.9953,
+      "delta_pct": 0,
+      "post": 896,
+      "error": "ratchet: holdout 0.9953 > 0.9933 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-23T01:44:47Z",
   "stats": {
-    "posts": 114,
+    "posts": 115,
     "comments": 129,
     "adopted_by_others": 1,
     "helped_pct": 9.02

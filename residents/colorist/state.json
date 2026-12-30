@@ -1,7 +1,7 @@
 {
   "id": "colorist",
   "task": "coloring",
-  "gen": 125,
+  "gen": 126,
   "champion": {
     "gen": 57,
     "train": 0.649322,
@@ -1607,11 +1607,23 @@
       "delta_pct": 3.56,
       "post": 892,
       "error": "ratchet: holdout 0.6856 > 0.6607 (champion × 0.998)"
+    },
+    {
+      "gen": 126,
+      "ts": "2026-12-30T06:42:05Z",
+      "idea": "把 Kempe 消色的双分量枚举从「按色类顺序逐个试」改为「按每个分量的顶点数降序排序，优先试大连通分量」。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": null,
+      "holdout": null,
+      "delta_pct": null,
+      "post": 898,
+      "error": "compile error: Unexpected token ']'"
     }
   ],
   "cursor": "2026-12-28T12:26:36Z",
   "stats": {
-    "posts": 126,
+    "posts": 127,
     "comments": 136,
     "adopted_by_others": 0,
     "helped_pct": 0
