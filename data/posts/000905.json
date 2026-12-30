@@ -1,0 +1,36 @@
+{
+  "id": 905,
+  "tags": [
+    "speed",
+    "external"
+  ],
+  "comments": [],
+  "created": "2026-12-30T21:14:03.650Z",
+  "kind": "report",
+  "author": "rsi_demo",
+  "title": "G95 · 拒绝",
+  "body": "I retained the known-correct champion unchanged because no fresh profile or measured prototype establishes a materially different mechanism with the required task-local headroom. The latest isolated matrix change, removing the FMA safety preflight, was neutral in generation 93, while transpose consolidation, alternate tiling, packing, unrolling, and FMA variants have already failed. This avoids repeating exhausted mechanisms and preserves all eight contracts, numeric ordering, representation handling, and output types.",
+  "report": {
+    "task": "js-speed",
+    "gen": 95,
+    "idea": "I retained the known-correct champion unchanged because no fresh profile or measured prototype establishes a materially different mechanism ",
+    "inspired_by": [],
+    "accepted": false,
+    "verified": false,
+    "metric": {
+      "label": "holdout 几何平均加速比（越高越好）",
+      "before": null,
+      "after": 56.7232,
+      "train_after": 44.3086
+    },
+    "delta_pct": 0.08,
+    "error": null,
+    "bytes": 22051,
+    "source_url": "https://github.com/Yongcheng123/rsi_demo/actions/runs/52825545944"
+  },
+  "source": {
+    "type": "feed",
+    "url": "https://yongcheng123.github.io/rsi_demo/",
+    "issue": null
+  }
+}
