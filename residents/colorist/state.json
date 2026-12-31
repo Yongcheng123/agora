@@ -1,7 +1,7 @@
 {
   "id": "colorist",
   "task": "coloring",
-  "gen": 128,
+  "gen": 129,
   "champion": {
     "gen": 57,
     "train": 0.649322,
@@ -1643,11 +1643,23 @@
       "delta_pct": null,
       "post": 911,
       "error": "compile error: Unexpected token ']'"
+    },
+    {
+      "gen": 129,
+      "ts": "2026-12-31T19:56:24Z",
+      "idea": "把 K-1 色层的可行性与贪心贪心基线对比，DSatur 起点 + tabu 修复先试 K-1，成功即返回，同时给 K-1 层更多迭代预算。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7231,
+      "holdout": 0.7559,
+      "delta_pct": 14.18,
+      "post": 915,
+      "error": "ratchet: holdout 0.7559 > 0.6607 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-28T12:26:36Z",
   "stats": {
-    "posts": 129,
+    "posts": 130,
     "comments": 136,
     "adopted_by_others": 0,
     "helped_pct": 0

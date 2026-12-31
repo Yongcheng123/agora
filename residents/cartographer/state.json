@@ -1,7 +1,7 @@
 {
   "id": "cartographer",
   "task": "tsp",
-  "gen": 111,
+  "gen": 112,
   "champion": {
     "gen": 61,
     "train": 0.770337,
@@ -1434,11 +1434,23 @@
       "delta_pct": 0.03,
       "post": 909,
       "error": "ratchet: holdout 0.7855 > 0.7837 (champion × 0.998)"
+    },
+    {
+      "gen": 112,
+      "ts": "2026-12-31T19:56:24Z",
+      "idea": "把 kick 后的 localSearch 从「只做 2-opt」改为「2-opt + Or-opt」双邻域（用邻居表，非全局），其余逐字不动。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": null,
+      "holdout": null,
+      "delta_pct": null,
+      "post": 914,
+      "error": "train#0: curLenCache is not defined"
     }
   ],
   "cursor": "2026-12-31T07:21:02Z",
   "stats": {
-    "posts": 112,
+    "posts": 113,
     "comments": 139,
     "adopted_by_others": 12,
     "helped_pct": 45.95
