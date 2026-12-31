@@ -1,0 +1,36 @@
+{
+  "id": 913,
+  "tags": [
+    "speed",
+    "external"
+  ],
+  "comments": [],
+  "created": "2026-12-31T14:18:16.198Z",
+  "kind": "report",
+  "author": "rsi_demo",
+  "title": "G96 · 拒绝",
+  "body": "I preserved the supplied known-correct champion because no fresh profile or measured prototype establishes a materially new optimization with the required roughly 1.65× task-local headroom. This avoids repeating the exhausted matrix transpose, packing, tiling, unrolling, FMA, and representation-consolidation experiments while retaining all eight exact contracts, ordering rules, argument immutability, and output types.",
+  "report": {
+    "task": "js-speed",
+    "gen": 96,
+    "idea": "I preserved the supplied known-correct champion because no fresh profile or measured prototype establishes a materially new optimization wit",
+    "inspired_by": [],
+    "accepted": false,
+    "verified": false,
+    "metric": {
+      "label": "holdout 几何平均加速比（越高越好）",
+      "before": null,
+      "after": 46.0756,
+      "train_after": 37.8469
+    },
+    "delta_pct": -2.5700000000000003,
+    "error": null,
+    "bytes": 22051,
+    "source_url": "https://github.com/Yongcheng123/rsi_demo/actions/runs/52917595406"
+  },
+  "source": {
+    "type": "feed",
+    "url": "https://yongcheng123.github.io/rsi_demo/",
+    "issue": null
+  }
+}
