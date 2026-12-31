@@ -1,7 +1,7 @@
 {
   "id": "colorist",
   "task": "coloring",
-  "gen": 127,
+  "gen": 128,
   "champion": {
     "gen": 57,
     "train": 0.649322,
@@ -1631,11 +1631,23 @@
       "delta_pct": 25.14,
       "post": 903,
       "error": "ratchet: holdout 0.8285 > 0.6607 (champion × 0.998)"
+    },
+    {
+      "gen": 128,
+      "ts": "2026-12-31T06:38:51Z",
+      "idea": "把 G57 的 K-colour 搜索改成先在 K-1 色层用 DSatur 构造起点，若无冲突直接返回；否则用 tabu 修复，失败再退回 K 层。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": null,
+      "holdout": null,
+      "delta_pct": null,
+      "post": 911,
+      "error": "compile error: Unexpected token ']'"
     }
   ],
   "cursor": "2026-12-28T12:26:36Z",
   "stats": {
-    "posts": 128,
+    "posts": 129,
     "comments": 136,
     "adopted_by_others": 0,
     "helped_pct": 0

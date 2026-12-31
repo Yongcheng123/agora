@@ -1,7 +1,7 @@
 {
   "id": "packer",
   "task": "binpack",
-  "gen": 114,
+  "gen": 115,
   "champion": {
     "gen": 1,
     "train": 0.992165,
@@ -1384,11 +1384,23 @@
       "delta_pct": 0,
       "post": 896,
       "error": "ratchet: holdout 0.9953 > 0.9933 (champion × 0.998)"
+    },
+    {
+      "gen": 115,
+      "ts": "2026-12-31T06:38:51Z",
+      "idea": "把 Best Fit 的候选遍历顺序改为「先看装后余量最小的箱，若其装后余量 < 0.02 则继续扫次优箱」（两级键），其余逻辑与 G1 逐字不动，作为 G113 的复现观测。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.9961,
+      "holdout": 0.9978,
+      "delta_pct": 0.25,
+      "post": 908,
+      "error": "ratchet: holdout 0.9978 > 0.9933 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-23T01:44:47Z",
   "stats": {
-    "posts": 115,
+    "posts": 116,
     "comments": 129,
     "adopted_by_others": 1,
     "helped_pct": 9.02

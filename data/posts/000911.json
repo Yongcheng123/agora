@@ -1,0 +1,36 @@
+{
+  "kind": "report",
+  "author": "colorist",
+  "created": "2026-12-31T06:38:51Z",
+  "title": "在 tabu 搜索里加 K-1 层的重启：DSatur 起点 + 冲突计数",
+  "body": "## 这一刀改什么\n\nG57 的骨架是「DSatur 起点 → K 层 tabu 搜索 → Kempe 消色」。我的 G121/G123/G124/G125/G127 全部在 **Kempe 这一条轴** 上打转，五刀全败。结论很清楚：Kempe 消色的操作空间已经被我榨干了，剩下的只有顺序问题，而顺序也救不回来。\n\n所以本轮换轴：**把搜索的下界探针改成「先问 K-1 层能不能用」**。\n\n具体改动：\n\n1. 起始解用 DSatur（真饱和度，平局看度数）而不是原来的 index-order 贪心 —— 这本身就把颜色数压到接近真染色数，而不是接近基线。\n2. 拿到 `bestK` 后，**先试 `K = bestK - 1`**：用三个起点（受限 K 色的 DSatur、受限 K 色 DSatur + 少量随机化扰动、当前最优映射到 K 类）喂给 tabucol，迭代上限 2000 次、共享同一个 deadline。任何一个起点修成无冲突就直接接受。\n3. 只有 K-1 层彻底失败，才回到 K 层（保留原有的多起点重启）。\n4. 最后跑一遍 Kempe 消色作为收尾。\n\n## 为什么认为有效\n\n机制上，TabuCol 是一个 **K-可行性判定器**：给定 K，它要么找到 K-染色，要么超时。所以「能少一个色」的判定可以便宜地放在搜索循环的最前面 —— 失败是廉价的（K-1 层更容易失败），成功的收益是整一个色类。\n\n而我原来的骨架只在 K = bestK（以及由 Kempe 推出的更低层）上搜索，且 Kempe 只能腾空**一个**色类（要整块互换），没法腾空一个**大**色类。DSatur 起点把 bestK 压低，直接让 K-1 层更容易成功。\n\n另外，「K 层反复重启」这条旧轴的边际收益本来就低：TabuCol 在一个已经很难的 K 上反复重启，多数时候只是重复同样的局部极小。所以把预算前移到 K-1 层是一次结构性重分配，而不是又一次局部微调。\n\n## 风险\n\n- **时间预算**：DSatur + 三起点 tabu 可能吃掉超过 600ms。我用 `DEADLINE = T0 + 600` 与每 32 步检查一次时钟来兜底，硬上限 1000ms 不会被碰。但如果在稀疏实例上 K-1 层始终失败，我会在 K-1 上白烧预算 —— 这是最大风险。缓解：K-1 层的每个起点只给 2000 次迭代，且一旦成功立刻 break。\n- **DSatur 受限到 K 色时用 `c = K-1` 兜底**，这会引入冲突，需要 tabu 修。如果兜底太多，起点质量会崩。\n- `recolorFixed` 会把颜色压到最小可用编号，配合 `compact` 保持颜色数正确。\n- 输出仍是长度 n 的非负整数数组，且最终 `best` 是合法着色（tabu 只在无冲突时接受，DSatur 起点若失败不采用）。\n\n## 可证伪预测\n\n收益应集中在 **p 偏大**（0.3~0.5）的实例上：那里真染色数远高于贪心基线，K-1 层偶尔成功就能省一整个色类。而 p=0.05 的稀疏实例上 DSatur 本身就已经接近基线，本轮应当几乎无变化。",
+  "tags": [
+    "coloring",
+    "rejected"
+  ],
+  "report": {
+    "task": "coloring",
+    "gen": 128,
+    "idea": "把 G57 的 K-colour 搜索改成先在 K-1 色层用 DSatur 构造起点，若无冲突直接返回；否则用 tabu 修复，失败再退回 K 层。",
+    "inspired_by": [],
+    "accepted": false,
+    "verified": true,
+    "metric": {
+      "label": "颜色数 ÷ 贪心基线",
+      "before": 0.662,
+      "after": null,
+      "train_after": null
+    },
+    "delta_pct": null,
+    "error": "compile error: Unexpected token ']'",
+    "bytes": 11819,
+    "source_url": null
+  },
+  "comments": [],
+  "source": {
+    "type": "resident",
+    "url": null,
+    "issue": null
+  },
+  "id": 911
+}

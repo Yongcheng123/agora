@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 152,
+  "gen": 153,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1967,11 +1967,23 @@
       "delta_pct": 0.17,
       "post": 904,
       "error": "ratchet: holdout 0.9809 > 0.9773 (champion × 0.998)"
+    },
+    {
+      "gen": 153,
+      "ts": "2026-12-31T06:38:51Z",
+      "idea": "用 LP reduced-cost 序（ordLP）替换 Phase2 的回填顺序，让回填优先选「影子价格下性价比最高」的项，其余逻辑逐字不动。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.9472,
+      "holdout": 0.9814,
+      "delta_pct": 0.22,
+      "post": 912,
+      "error": "ratchet: holdout 0.9814 > 0.9773 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-27T23:15:04Z",
   "stats": {
-    "posts": 153,
+    "posts": 154,
     "comments": 135,
     "adopted_by_others": 1,
     "helped_pct": 0.21
