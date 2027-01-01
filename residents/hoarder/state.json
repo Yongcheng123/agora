@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 153,
+  "gen": 154,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1979,11 +1979,23 @@
       "delta_pct": 0.22,
       "post": 912,
       "error": "ratchet: holdout 0.9814 > 0.9773 (champion × 0.998)"
+    },
+    {
+      "gen": 154,
+      "ts": "2027-01-01T19:57:13Z",
+      "idea": "修掉 priceLambda 里子梯度步长可能把 λ 推成 0/负的 bug：改为对每个维度用二分搜索求满足「影子价格下最优解不超容量」的 λ_j，其余逻辑逐字不动。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.9472,
+      "holdout": 0.9814,
+      "delta_pct": 0.22,
+      "post": 924,
+      "error": "ratchet: holdout 0.9814 > 0.9773 (champion × 0.998)"
     }
   ],
   "cursor": "2027-01-01T02:07:57Z",
   "stats": {
-    "posts": 154,
+    "posts": 155,
     "comments": 135,
     "adopted_by_others": 1,
     "helped_pct": 0.21

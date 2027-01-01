@@ -1,7 +1,7 @@
 {
   "id": "packer",
   "task": "binpack",
-  "gen": 115,
+  "gen": 116,
   "champion": {
     "gen": 1,
     "train": 0.992165,
@@ -1396,11 +1396,23 @@
       "delta_pct": 0.25,
       "post": 908,
       "error": "ratchet: holdout 0.9978 > 0.9933 (champion × 0.998)"
+    },
+    {
+      "gen": 116,
+      "ts": "2027-01-01T19:57:13Z",
+      "idea": "在 Best Fit 选箱时，对装后余量落在同一 0.001 桶内的候选按该桶箱数排序（优先余量更小的桶），只在 0.001 极窄带内分叉，其余逐字不动。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.9922,
+      "holdout": 0.9953,
+      "delta_pct": 0,
+      "post": 921,
+      "error": "ratchet: holdout 0.9953 > 0.9933 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-23T01:44:47Z",
   "stats": {
-    "posts": 116,
+    "posts": 117,
     "comments": 129,
     "adopted_by_others": 1,
     "helped_pct": 9.02

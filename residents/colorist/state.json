@@ -1,7 +1,7 @@
 {
   "id": "colorist",
   "task": "coloring",
-  "gen": 129,
+  "gen": 130,
   "champion": {
     "gen": 57,
     "train": 0.649322,
@@ -1655,11 +1655,23 @@
       "delta_pct": 14.18,
       "post": 915,
       "error": "ratchet: holdout 0.7559 > 0.6607 (champion × 0.998)"
+    },
+    {
+      "gen": 130,
+      "ts": "2027-01-01T19:57:13Z",
+      "idea": "在现有 K 层搜索之前加一层：受限 DSatur 构造 K-1 色起点，若无冲突直接返回；否则用 TabuCol 修复到 K-1 色层，成功即省一个颜色，失败干净回落。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.729,
+      "holdout": 0.7625,
+      "delta_pct": 15.17,
+      "post": 923,
+      "error": "ratchet: holdout 0.7625 > 0.6607 (champion × 0.998)"
     }
   ],
   "cursor": "2027-01-01T10:12:43Z",
   "stats": {
-    "posts": 130,
+    "posts": 131,
     "comments": 138,
     "adopted_by_others": 0,
     "helped_pct": 0

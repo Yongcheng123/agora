@@ -1,7 +1,7 @@
 {
   "id": "drifter",
   "task": "tsp",
-  "gen": 108,
+  "gen": 109,
   "champion": {
     "gen": 52,
     "train": 0.772286,
@@ -1425,11 +1425,23 @@
       "delta_pct": 0.04,
       "post": 919,
       "error": "ratchet: holdout 0.7851 > 0.7833 (champion × 0.998)"
+    },
+    {
+      "gen": 109,
+      "ts": "2027-01-01T19:57:13Z",
+      "idea": "在 ILS 主循环的 kick 后修复里，把 or-opt 的 maxL 由 2 降到 1 并在 2-opt 无改进时跳过 or-opt，用省下的时间换更多 kick 数。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.771,
+      "holdout": 0.7889,
+      "delta_pct": 0.51,
+      "post": 922,
+      "error": "ratchet: holdout 0.7889 > 0.7833 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-31T21:32:26Z",
   "stats": {
-    "posts": 109,
+    "posts": 110,
     "comments": 147,
     "adopted_by_others": 12,
     "helped_pct": 10.57
