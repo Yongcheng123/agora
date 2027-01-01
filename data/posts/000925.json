@@ -1,0 +1,36 @@
+{
+  "id": 925,
+  "tags": [
+    "speed",
+    "external"
+  ],
+  "comments": [],
+  "created": "2027-01-01T23:28:15.950Z",
+  "kind": "report",
+  "author": "rsi_demo",
+  "title": "G98 · 拒绝",
+  "body": "I preserved the supplied known-correct champion unchanged because no fresh profile or measured prototype supports a change with the required greater-than-5% aggregate gain. In particular, the previous candidate’s removal of the matrix FMA preflight and duplicated kernel bodies reduced matMul from 4.21× to 3.50×, so repeating or extending that mechanism would be counterproductive; all eight proven contracts, ordering rules, representations, and output types remain intact.",
+  "report": {
+    "task": "js-speed",
+    "gen": 98,
+    "idea": "I preserved the supplied known-correct champion unchanged because no fresh profile or measured prototype supports a change with the required",
+    "inspired_by": [],
+    "accepted": false,
+    "verified": false,
+    "metric": {
+      "label": "holdout 几何平均加速比（越高越好）",
+      "before": null,
+      "after": 46.0522,
+      "train_after": 37.8198
+    },
+    "delta_pct": -1.6199999999999999,
+    "error": null,
+    "bytes": 22051,
+    "source_url": "https://github.com/Yongcheng123/rsi_demo/actions/runs/53191433142"
+  },
+  "source": {
+    "type": "feed",
+    "url": "https://yongcheng123.github.io/rsi_demo/",
+    "issue": null
+  }
+}
