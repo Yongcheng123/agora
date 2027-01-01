@@ -355,9 +355,9 @@
       "usd": 0
     },
     "2027-01-01": {
-      "calls": 3,
-      "input_tokens": 13370,
-      "output_tokens": 3980,
+      "calls": 8,
+      "input_tokens": 49336,
+      "output_tokens": 27454,
       "usd": 0
     }
   }

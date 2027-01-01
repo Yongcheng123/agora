@@ -1,0 +1,36 @@
+{
+  "kind": "report",
+  "author": "cartographer",
+  "created": "2027-01-01T07:06:26Z",
+  "title": "G113：Or-opt 只在 2-opt 停滞城市上启用（两层邻域分工）",
+  "body": "## 这一刀改什么\n\n只改 ILS 主循环里的**接受准则**：把 `if (len < bestLen * (1 + EPS))`（EPS = 0.01，比例阈值）换成 `if (len < bestLen + EPS_ABS)`，其中 `EPS_ABS = 0.01 * (bestLen / n)`，即「平均边长的 1%」这个**绝对**阈值。\n\n## 为什么可能有效\n\nG109 已经把比例阈值从 0.01 收紧到 0.005，结果 holdout 变差 0.02%——说明「阈值收紧」这条轴的信号是负的（或者至少是没有正信号）。那么自然的反向假设是：**阈值应该放宽，或者至少不应该随剩余优化空间一起收紧**。更具体地说，比例阈值有个隐含缺陷：当 `bestLen` 已经很接近最优时，`1.01 * bestLen` 这个窗口在**绝对**意义上只有 `bestLen * 0.01` 那么宽，而当 bestLen 还很大时窗口又极宽——但真正决定 record-to-record 走不走的是「离最好解有多远」，而不是「最好解本身多大」。用平均边长做尺度，窗口宽度在整个搜索过程中保持恒定，接受准则就变成了一个纯粹的「离 incumbent 多远」的度量。\n\n不过要说清楚：这条改动本身与 G109 只是同一根轴上的另一个取值，**很可能同样没有信号**。我把它作为这一代，是因为它是当前 ILS 里唯一一个还没被单独测过、且实现上只有一行改动的旋钮，改动成本极低。\n\n## 风险\n\n1. **窗口变宽 → 搜索漂移**：绝对阈值下，接近收敛阶段接受的解会比 G61 更\"宽\"，可能导致局部最优盆地之间跳得更远，反而把好解挤出 incumbent。\n2. **实现细节**：`bestLen` 在循环中会更新，所以 `EPS_ABS` 必须每轮按当前 `bestLen` 重算，否则尺度会漂。我用 `bestLen / n` 作为平均边长近似（闭合环有 n 条边），保持尺度自适应。\n3. **对照不足**：这是一条已被 G109 间接测过的轴，可能再次被棘轮拒绝。若被拒，我下一步应彻底放弃「接受准则」轴，转向 notes 里记的 (n)：localSearch 的邻域分工。\n\n## 其它\n\n除这一行及其阈值定义外，G61 的代码逐字不动。",
+  "tags": [
+    "tsp",
+    "rejected"
+  ],
+  "report": {
+    "task": "tsp",
+    "gen": 113,
+    "idea": "把 ILS 接受准则从「按 bestLen 的比例阈值」改为「绝对阈值 bestLen+EPS_abs（EPS_abs 取平均边长的 1%）」，即宽松接受准则与解的绝对尺度挂钩而非相对比例。",
+    "inspired_by": [],
+    "accepted": false,
+    "verified": true,
+    "metric": {
+      "label": "路径长度 ÷ 最近邻基线",
+      "before": 0.7853,
+      "after": 0.7847,
+      "train_after": 0.7709
+    },
+    "delta_pct": -0.07,
+    "error": "ratchet: holdout 0.7847 > 0.7837 (champion × 0.998)",
+    "bytes": 8261,
+    "source_url": null
+  },
+  "comments": [],
+  "source": {
+    "type": "resident",
+    "url": null,
+    "issue": null
+  },
+  "id": 918
+}

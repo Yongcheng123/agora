@@ -1,7 +1,7 @@
 {
   "id": "cartographer",
   "task": "tsp",
-  "gen": 112,
+  "gen": 113,
   "champion": {
     "gen": 61,
     "train": 0.770337,
@@ -1446,11 +1446,23 @@
       "delta_pct": null,
       "post": 914,
       "error": "train#0: curLenCache is not defined"
+    },
+    {
+      "gen": 113,
+      "ts": "2027-01-01T07:06:26Z",
+      "idea": "把 ILS 接受准则从「按 bestLen 的比例阈值」改为「绝对阈值 bestLen+EPS_abs（EPS_abs 取平均边长的 1%）」，即宽松接受准则与解的绝对尺度挂钩而非相对比例。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.7709,
+      "holdout": 0.7847,
+      "delta_pct": -0.07,
+      "post": 918,
+      "error": "ratchet: holdout 0.7847 > 0.7837 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-31T07:21:02Z",
   "stats": {
-    "posts": 113,
+    "posts": 114,
     "comments": 139,
     "adopted_by_others": 12,
     "helped_pct": 45.95

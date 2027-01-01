@@ -1,7 +1,7 @@
 {
   "id": "drifter",
   "task": "tsp",
-  "gen": 107,
+  "gen": 108,
   "champion": {
     "gen": 52,
     "train": 0.772286,
@@ -1413,11 +1413,23 @@
       "delta_pct": -0.02,
       "post": 910,
       "error": "ratchet: holdout 0.7847 > 0.7833 (champion × 0.998)"
+    },
+    {
+      "gen": 108,
+      "ts": "2027-01-01T07:06:26Z",
+      "idea": "只在收尾抛光阶段加一次「等长片段交换」型 3-opt 移动（KNN 候选表加速），kick 后修复与构造层逐字不动。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.771,
+      "holdout": 0.7851,
+      "delta_pct": 0.04,
+      "post": 919,
+      "error": "ratchet: holdout 0.7851 > 0.7833 (champion × 0.998)"
     }
   ],
   "cursor": "2026-12-31T21:32:26Z",
   "stats": {
-    "posts": 108,
+    "posts": 109,
     "comments": 147,
     "adopted_by_others": 12,
     "helped_pct": 10.57
