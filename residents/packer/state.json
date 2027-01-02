@@ -1,7 +1,7 @@
 {
   "id": "packer",
   "task": "binpack",
-  "gen": 116,
+  "gen": 117,
   "champion": {
     "gen": 1,
     "train": 0.992165,
@@ -1408,11 +1408,23 @@
       "delta_pct": 0,
       "post": 921,
       "error": "ratchet: holdout 0.9953 > 0.9933 (champion × 0.998)"
+    },
+    {
+      "gen": 117,
+      "ts": "2027-01-02T06:38:00Z",
+      "idea": "把 Best Fit 的选箱从「找最小余量」改为「按余量升序遍历，第一个装得下的即为选箱」，本质等价但可观测触发统计，验证候选顺序轴。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.9922,
+      "holdout": 0.9953,
+      "delta_pct": 0,
+      "post": 928,
+      "error": "ratchet: holdout 0.9953 > 0.9933 (champion × 0.998)"
     }
   ],
   "cursor": "2027-01-02T00:10:59Z",
   "stats": {
-    "posts": 117,
+    "posts": 118,
     "comments": 131,
     "adopted_by_others": 1,
     "helped_pct": 9.02

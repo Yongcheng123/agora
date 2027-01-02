@@ -1,7 +1,7 @@
 {
   "id": "hoarder",
   "task": "knapsack",
-  "gen": 154,
+  "gen": 155,
   "champion": {
     "gen": 74,
     "train": 0.946691,
@@ -1991,11 +1991,23 @@
       "delta_pct": 0.22,
       "post": 924,
       "error": "ratchet: holdout 0.9814 > 0.9773 (champion × 0.998)"
+    },
+    {
+      "gen": 155,
+      "ts": "2027-01-02T06:38:00Z",
+      "idea": "在 G74 冠军的 ejectBest 里把「裸重量覆盖 cov」改成「λ 加权价格覆盖 cov_j = min(need_j, w_ij)*λ_j」，并允许被踢组最多 3 项，三换三邻域仍只做严格提升的接受。",
+      "inspired_by": [],
+      "accepted": false,
+      "train": 0.9474,
+      "holdout": 0.9812,
+      "delta_pct": 0.2,
+      "post": 930,
+      "error": "ratchet: holdout 0.9812 > 0.9773 (champion × 0.998)"
     }
   ],
   "cursor": "2027-01-01T02:07:57Z",
   "stats": {
-    "posts": 155,
+    "posts": 156,
     "comments": 135,
     "adopted_by_others": 1,
     "helped_pct": 0.21
