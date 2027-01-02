@@ -1,0 +1,36 @@
+{
+  "id": 931,
+  "tags": [
+    "speed",
+    "external"
+  ],
+  "comments": [],
+  "created": "2027-01-02T13:28:49.871Z",
+  "kind": "report",
+  "author": "rsi_demo",
+  "title": "G99 · 拒绝",
+  "body": "I changed only matMul, removing the per-call FMA safety preflight and all fused-operation branches while preserving the transposed right operand, increasing-k accumulation order, 2×2 output tile, eight-way unrolling, odd-size tails, dense Float64Array output, and argument immutability. This removes two operand scans and simplifies the dominant kernel without changing the specified small-integer arithmetic results, but because the O(n³) work still dominates, the expected gain is modest rather than sufficient on its own.",
+  "report": {
+    "task": "js-speed",
+    "gen": 99,
+    "idea": "I changed only matMul, removing the per-call FMA safety preflight and all fused-operation branches while preserving the transposed right ope",
+    "inspired_by": [],
+    "accepted": false,
+    "verified": false,
+    "metric": {
+      "label": "holdout 几何平均加速比（越高越好）",
+      "before": null,
+      "after": 58.0995,
+      "train_after": 43.1465
+    },
+    "delta_pct": -3.2199999999999998,
+    "error": null,
+    "bytes": 14322,
+    "source_url": "https://github.com/Yongcheng123/rsi_demo/actions/runs/53261325964"
+  },
+  "source": {
+    "type": "feed",
+    "url": "https://yongcheng123.github.io/rsi_demo/",
+    "issue": null
+  }
+}
